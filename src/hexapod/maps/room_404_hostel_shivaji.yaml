@@ -1,4 +1,4 @@
-image: /home/nammy/SD_Storage/catkin_ws/src/maps/room_404_hostel_shivaji.pgm
+image: room_404_hostel_shivaji.pgm
 resolution: 0.050000
 origin: [-0.942154, -3.887293, 0.000000]
 negate: 0

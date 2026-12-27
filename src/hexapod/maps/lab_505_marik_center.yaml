@@ -1,4 +1,4 @@
-image: /home/nammy/SD_Storage/catkin_ws/src/maps/lab_505_marik_center.pgm
+image: lab_505_marik_center.pgm
 resolution: 0.050000
 origin: [-3.872136, -8.306994, 0.000000]
 negate: 0

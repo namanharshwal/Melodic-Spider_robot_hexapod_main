@@ -5,7 +5,7 @@
 
   <!-- Arguments -->
   <arg name="use_rviz" default="true" />
-  <arg name="map_file" default="$(find hexapod)/../maps/lab_505_marik_center.yaml"/>
+  <arg name="map_file" default="$(find hexapod)/maps/lab_505_marik_center.yaml"/>
   <arg name="octomap_file" default="$(find hexapod)/../pointcloud/lab_505_marik_center.bt"/>
 
   <!-- 1. ROBOT DRIVERS & HARDWARE (Same as SLAM launch) -->
