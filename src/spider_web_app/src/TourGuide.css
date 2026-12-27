@@ -1,0 +1,65 @@
+.swarmy-driver-popover {
+  background: rgba(15, 23, 42, 0.95) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(34, 211, 238, 0.4) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 0 30px rgba(34, 211, 238, 0.2) !important;
+  color: #f8fafc !important;
+  font-family: 'Rajdhani', sans-serif !important;
+  padding: 20px !important;
+  max-width: 350px !important;
+}
+
+.swarmy-driver-popover .driver-popover-title {
+  font-size: 20px !important;
+  color: #22d3ee !important;
+  font-weight: 700 !important;
+  margin-bottom: 8px !important;
+  letter-spacing: 0.5px !important;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+  padding-bottom: 12px;
+}
+
+.swarmy-driver-popover .driver-popover-description {
+  font-size: 16px !important;
+  color: #cbd5e1 !important;
+  line-height: 1.5 !important;
+  margin-bottom: 15px !important;
+}
+
+.swarmy-driver-popover .driver-popover-footer {
+  margin-top: 15px !important;
+}
+
+.swarmy-driver-popover .driver-popover-progress-text {
+  color: #94a3b8 !important;
+  font-weight: 600 !important;
+}
+
+.swarmy-driver-popover button.driver-popover-btn-next,
+.swarmy-driver-popover button.driver-popover-btn-prev {
+  background: #22d3ee !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  border: none !important;
+  text-shadow: none !important;
+  border-radius: 8px !important;
+  padding: 8px 16px !important;
+  text-transform: uppercase !important;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.3) !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer;
+}
+
+.swarmy-driver-popover button.driver-popover-btn-prev {
+  background: transparent !important;
+  color: #94a3b8 !important;
+  box-shadow: none !important;
+  border: 1px solid #334155 !important;
+}
+
+.swarmy-driver-popover button.driver-popover-btn-next:hover {
+  background: #06b6d4 !important;
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.6) !important;
+}
+\n.driver-popover { z-index: 999999 !important; }\n.driver-overlay { z-index: 999998 !important; }

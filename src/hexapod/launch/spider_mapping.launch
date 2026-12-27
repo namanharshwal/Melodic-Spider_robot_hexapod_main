@@ -31,4 +31,6 @@
     
     <remap from="cloud_in" to="/cloud_unstructured_fullframe" />
   </node>
+  <!-- RViz for Web VNC -->
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find hexapod)/rviz/spider.rviz" />
 </launch>

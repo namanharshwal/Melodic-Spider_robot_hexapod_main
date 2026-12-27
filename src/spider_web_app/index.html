@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spider Robot OS</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/roslib@1/build/roslib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/ColladaLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ros3d@1/build/ros3d.min.js"></script>
+    
+    <style>
+        body { margin: 0; overflow: hidden; background-color: #0b120c; }
+        #canvas-bg { display: block; position: fixed; top: 0; left: 0; z-index: -999; width: 100vw; height: 100vh; }
+        #root { position: relative; z-index: 1; }
+    </style>
+  </head>
+  <body>
+    <script>window.process = { env: { NODE_ENV: 'production' } };</script>
+    <div id="canvas-bg"></div>
+    <div id="root"></div>
+
+    <script>
+        // SPIDER 3D BACKGROUND
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.Fog(0x0b120c, 30, 100); 
+
+        const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 15, 25);
+        camera.lookAt(0, 0, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = true;
+        document.getElementById('canvas-bg').appendChild(renderer.domElement);
+
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.maxPolarAngle = Math.PI / 2 - 0.05; 
+        // Disable scroll zoom so the web page scrolling isn't blocked by 3D
+        controls.enableZoom = false;
+
+        scene.add(new THREE.AmbientLight(0xdcedc8, 0.5)); 
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+        dirLight.position.set(10, 20, 10);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.width = 2048;
+        dirLight.shadow.mapSize.height = 2048;
+        scene.add(dirLight);
+
+        const starsGeometry = new THREE.BufferGeometry();
+        const starsCount = 3000;
+        const posArray = new Float32Array(starsCount * 3);
+        for(let i = 0; i < starsCount; i++) {
+            posArray[i*3] = (Math.random() - 0.5) * 600; 
+            posArray[i*3+1] = Math.random() * 300 + 20; 
+            posArray[i*3+2] = (Math.random() - 0.5) * 600; 
+        }
+        starsGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const starsMaterial = new THREE.PointsMaterial({
+            size: 0.8, color: 0xffffff, transparent: true, opacity: 0.9, fog: false 
+        });
+        const starField = new THREE.Points(starsGeometry, starsMaterial);
+        scene.add(starField);
+
+        function createLeafyTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1024; canvas.height = 1024;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#0a1708'; ctx.fillRect(0, 0, 1024, 1024);
+            for(let i=0; i<6000; i++) {
+                const x = Math.random() * 1024; const y = Math.random() * 1024;
+                const rx = Math.random() * 10 + 5; const ry = Math.random() * 20 + 10; 
+                const angle = Math.random() * Math.PI * 2;
+                const green = Math.floor(Math.random() * 100 + 60); 
+                const red = Math.floor(green * 0.4); const blue = Math.floor(green * 0.1);
+                ctx.fillStyle = `rgb(${red},${green},${blue})`;
+                ctx.beginPath(); ctx.ellipse(x, y, rx, ry, angle, 0, 2 * Math.PI); ctx.fill();
+                ctx.strokeStyle = `rgba(0, 0, 0, 0.3)`; ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.moveTo(x - Math.cos(angle)*ry*0.8, y - Math.sin(angle)*ry*0.8);
+                ctx.lineTo(x + Math.cos(angle)*ry*0.8, y + Math.sin(angle)*ry*0.8); ctx.stroke();
+            }
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(12, 12); 
+            return tex;
+        }
+        const floor = new THREE.Mesh(
+            new THREE.PlaneGeometry(250, 250),
+            new THREE.MeshStandardMaterial({ map: createLeafyTexture(), roughness: 0.95, metalness: 0.0 })
+        );
+        floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+        const matYellowPCB = new THREE.MeshStandardMaterial({ color: 0xcccc22, roughness: 0.9 });
+        const matBlackServo = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.5 });
+        const matSilverBracket = new THREE.MeshStandardMaterial({ color: 0xaaaaaa, metalness: 0.8, roughness: 0.2 });
+        const matGreenWire = new THREE.MeshStandardMaterial({ color: 0x22aa33, roughness: 0.4 });
+        const matRedDisplay = new THREE.MeshBasicMaterial({ color: 0xff0000 });
+        const matWhiteFoot = new THREE.MeshStandardMaterial({ color: 0xffffff });
+
+        const robotGrp = new THREE.Group(); scene.add(robotGrp);
+
+        const hexGeo = new THREE.CylinderGeometry(3.5, 3.5, 0.1, 6);
+        const bottomPlate = new THREE.Mesh(hexGeo, matYellowPCB); bottomPlate.position.y = 4; bottomPlate.castShadow = true; robotGrp.add(bottomPlate);
+        const midPlate = new THREE.Mesh(hexGeo, matYellowPCB); midPlate.position.y = 5; midPlate.castShadow = true; robotGrp.add(midPlate);
+        const topPlate = new THREE.Mesh(hexGeo, matYellowPCB); topPlate.position.y = 6; topPlate.castShadow = true; robotGrp.add(topPlate);
+
+        for(let i=0; i<6; i++) {
+            const angle = (i / 6) * Math.PI * 2;
+            const standoff = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 2, 8), matSilverBracket);
+            standoff.position.set(Math.cos(angle)*3, 5, Math.sin(angle)*3); robotGrp.add(standoff);
+        }
+
+        const display1 = new THREE.Mesh(new THREE.BoxGeometry(1, 0.4, 0.2), matRedDisplay); display1.position.set(0, 5.5, 3.4); robotGrp.add(display1);
+        const display2 = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.3, 0.2), matRedDisplay); display2.position.set(1.5, 4.5, 3.0); display2.rotation.y = Math.PI / 6; robotGrp.add(display2);
+
+        for(let i=0; i<4; i++) {
+            const coil = new THREE.Mesh(new THREE.TorusGeometry(1.8, 0.15, 8, 32), matGreenWire); coil.rotation.x = Math.PI / 2; coil.position.set(0, 6.2 + (i*0.2), 0); robotGrp.add(coil);
+        }
+
+        const lidarGrp = new THREE.Group(); lidarGrp.position.y = 7.5; robotGrp.add(lidarGrp);
+        const lidarBase = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 2, 32), matBlackServo); lidarBase.castShadow = true; lidarGrp.add(lidarBase);
+        const lidarRing = new THREE.Mesh(new THREE.TorusGeometry(1.52, 0.1, 16, 64), new THREE.MeshBasicMaterial({color: 0x0088ff})); lidarRing.rotation.x = Math.PI / 2; lidarRing.position.y = -0.5; lidarGrp.add(lidarRing);
+        const lidarLED = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 8), new THREE.MeshBasicMaterial({color: 0x00ff00})); lidarLED.position.set(0, -0.2, 1.45); lidarGrp.add(lidarLED);
+
+        function createLeg(angle) {
+            const legGrp = new THREE.Group(); legGrp.position.set(Math.cos(angle)*3.5, 4, Math.sin(angle)*3.5); legGrp.rotation.y = -angle;
+            const coxa = new THREE.Group(); const coxaServo = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.8, 0.8), matBlackServo); coxaServo.position.x = 0.6; coxa.add(coxaServo); legGrp.add(coxa);
+            const femur = new THREE.Group(); femur.position.x = 1.2; femur.rotation.z = Math.PI / 4; 
+            const femurBracket = new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.0, 1.0), matSilverBracket); femur.add(femurBracket); const femurServo = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.8, 0.8), matBlackServo); femurServo.position.x = 1.25; femur.add(femurServo); coxa.add(femur);
+            const tibia = new THREE.Group(); tibia.position.x = 2.5; tibia.rotation.z = -Math.PI / 1.5; 
+            const tibiaBracket = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.8, 0.8), matSilverBracket); tibia.add(tibiaBracket);
+            const frameGrp = new THREE.Group(); frameGrp.position.x = 2.0; const longRail = new THREE.BoxGeometry(4.0, 0.2, 0.8); const rail1 = new THREE.Mesh(longRail, matBlackServo); rail1.position.y = 0.4; const rail2 = new THREE.Mesh(longRail, matBlackServo); rail2.position.y = -0.4;
+            const crossBar = new THREE.BoxGeometry(0.2, 0.8, 0.8); const cross1 = new THREE.Mesh(crossBar, matBlackServo); cross1.position.x = -1.8; const cross2 = new THREE.Mesh(crossBar, matBlackServo); cross2.position.x = 1.8;
+            frameGrp.add(rail1); frameGrp.add(rail2); frameGrp.add(cross1); frameGrp.add(cross2);
+            const foot = new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.0, 0.8), matWhiteFoot); foot.position.x = 2.0; frameGrp.add(foot);
+            tibia.add(frameGrp); femur.add(tibia);
+            return legGrp;
+        }
+        for(let i=0; i<6; i++) { robotGrp.add(createLeg((i / 6) * Math.PI * 2)); }
+
+        function animate() { 
+            requestAnimationFrame(animate); 
+            controls.update(); 
+            starField.rotation.y += 0.0005; 
+            renderer.render(scene, camera); 
+        }
+        animate();
+        window.addEventListener('resize', () => { 
+            camera.aspect = window.innerWidth / window.innerHeight; 
+            camera.updateProjectionMatrix(); 
+            renderer.setSize(window.innerWidth, window.innerHeight); 
+        });
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
