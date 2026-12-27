@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IEEE Paper 6: Inertial-Kinematic Odometry & State Fusion</title>
+
+<style>
+  @page {
+    size: letter;
+    margin-top: 0.55in;
+    margin-bottom: 0.55in;
+    margin-left: 0.50in;
+    margin-right: 0.50in;
+    @top-left {
+      content: "IEEE SENSORS JOURNAL. PREPRINT VERSION. OCTOBER 2026";
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 7.5pt;
+      font-style: italic;
+      color: #333;
+    }
+    @top-right {
+      content: "SAIN AND MALLIK: INERTIAL-KINEMATIC ODOMETRY & MULTIPLEXED PROPRIOCEPTION";
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 7.5pt;
+      color: #333;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 8.5pt;
+    }
+  }
+
+  body {
+    font-family: 'Times New Roman', 'DejaVu Serif', Times, serif;
+    font-size: 10pt;
+    line-height: 1.18;
+    color: #000;
+    margin: 0; padding: 0;
+  }
+
+  .banner {
+    width: 100%;
+    margin-bottom: 10pt;
+    text-align: center;
+  }
+
+  .banner h1 {
+    font-size: 19.5pt;
+    font-weight: normal;
+    text-align: center;
+    margin: 0 0 8pt 0;
+    line-height: 1.15;
+    letter-spacing: -0.2px;
+  }
+
+  .banner p {
+    margin: 3pt 0;
+    text-align: center;
+  }
+
+  .banner .abstract-box {
+    margin: 10pt 0.25in 10pt 0.25in;
+    font-size: 8.8pt;
+    line-height: 1.22;
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+
+  .banner .abstract-box p {
+    text-align: justify;
+    margin: 4pt 0;
+  }
+
+  .banner hr {
+    border: 0;
+    border-top: 0.5pt solid #888;
+    margin: 8pt 0;
+  }
+
+  .columns {
+    column-count: 2;
+    column-gap: 0.22in;
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    font-size: 10pt;
+    line-height: 1.18;
+    overflow-wrap: break-word;
+  }
+
+  .sec-head {
+    display: block;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+  }
+
+  .columns h2 {
+    display: block;
+    font-size: 10pt;
+    font-variant: small-caps;
+    text-align: center;
+    margin: 11pt 0 4pt 0;
+    font-weight: bold;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns h3 {
+    display: block;
+    font-size: 10pt;
+    font-style: italic;
+    font-weight: normal;
+    margin: 8pt 0 3pt 0;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns h4 {
+    display: block;
+    font-size: 9.5pt;
+    font-weight: bold;
+    margin: 6pt 0 2pt 0;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns hr {
+    display: none;
+  }
+
+  .columns p {
+    margin: 0 0 5pt 0;
+    text-indent: 1.2em;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .columns p.ref-item {
+    text-indent: -1.4em;
+    padding-left: 1.4em;
+    margin: 0 0 3.5pt 0;
+    font-size: 8.6pt;
+    line-height: 1.15;
+    text-align: justify;
+  }
+
+  mtable.ml-bmatrix {
+    display: inline-table;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 3pt 1pt;
+    padding: 2pt 4pt;
+    border-left: 1pt solid #000;
+    border-right: 1pt solid #000;
+    background:
+      linear-gradient(#000, #000) top left / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) bottom left / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) top right / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) bottom right / 3.5pt 1pt no-repeat;
+  }
+
+  mtable.ml-bmatrix mtd {
+    padding: 0.5pt 3pt;
+    text-align: center;
+  }
+
+  mtable.ml-cases {
+    display: inline-table;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 3pt 2pt;
+    padding: 2pt 2pt 2pt 9pt;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 100' preserveAspectRatio='none'><path d='M10 1 C5 1 5 6 5 18 L5 42 C5 48 2 50 1 50 C2 50 5 52 5 58 L5 82 C5 94 5 99 10 99' fill='none' stroke='%23000' stroke-width='2.1' vector-effect='non-scaling-stroke'/></svg>");
+    background-size: 7pt 100%;
+    background-repeat: no-repeat;
+    background-position: left center;
+  }
+
+  mtable.ml-cases mtd {
+    padding: 0.5pt 3pt;
+    text-align: left;
+  }
+
+  .columns p:first-of-type {
+    text-indent: 0;
+  }
+
+  code {
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 8.1pt;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  /* FULL WIDTH SPANNING TABLES */
+  .table-span {
+    column-span: all;
+    -webkit-column-span: all;
+    width: 100%;
+    margin: 9pt 0 8pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    clear: both;
+  }
+
+  .styled-table {
+    width: 100% !important;
+    border-collapse: collapse;
+    margin: 0 auto;
+    font-size: 8.3pt;
+    line-height: 1.20;
+    table-layout: auto;
+  }
+
+  .styled-table caption {
+    font-size: 8.5pt;
+    font-weight: bold;
+    font-variant: small-caps;
+    margin-bottom: 5pt;
+    text-align: center;
+    caption-side: top;
+    letter-spacing: 0.3px;
+  }
+
+  .styled-table th, .styled-table td {
+    border-top: 0.5pt solid #333;
+    border-bottom: 0.5pt solid #333;
+    padding: 3.5pt 5pt;
+    text-align: left;
+    word-break: normal;
+    overflow-wrap: break-word;
+    vertical-align: top;
+  }
+
+  .styled-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    border-top: 1.2pt solid #000;
+    border-bottom: 1.2pt solid #000;
+  }
+
+  p > math[display="block"], .math.display, div.math.display, span.math.display {
+    display: block !important;
+    max-width: 100% !important;
+    margin: 5pt 0 !important;
+    text-align: center !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    font-size: 8.9pt;
+  }
+
+  ol, ul {
+    margin: 4pt 0 6pt 0;
+    padding-left: 1.4em;
+  }
+
+  li {
+    margin-bottom: 3pt;
+    text-align: justify;
+    text-indent: 0;
+  }
+</style>
+
+</head>
+<body>
+<div class="banner">
+  <h1 id="magnetically-immune-inertial-kinematic-odometry-and-multiplexed-proprioceptive-state-fusion-for-drift-free-legged-slam">Magnetically Immune Inertial-Kinematic Odometry and Multiplexed Proprioceptive State Fusion for Drift-Free Legged SLAM</h1>
+<p><strong>Naman Sain</strong> and <strong>Souvik Mallik</strong><br />
+<em>Robotics and Autonomous Systems Laboratory, Department of Computer Science &amp; Engineering</em><br />
+<em>Email: contact@namansain.com, souvik@robotics-lab.org</em></p>
+<div class="abstract-box">
+<p><strong><em>Abstract</em></strong>—<strong>Reliable pose dead reckoning on small-to-medium articulated walking robots is routinely compromised by two coupled electromagnetic and kinematic failure mechanisms: (i) hard-iron magnetic contamination induced by multi-ampere motor armature currents corrupting onboard 9-DOF chassis magnetometers, and (ii) stationary gyroscopic micro-bias jitter that continuously rotates pose estimates while standing still, smearing planar Simultaneous Localization and Mapping (SLAM) occupancy grids. Simultaneously, scaling closed-loop proprioceptive sensing across 18 independent servo joints exhausts fixed 4-address I2C analog-to-digital converter (ADC) buses unless bus multiplexing is deterministically timed. This paper presents a dual-subsystem inertial-kinematic odometry and multiplexed proprioceptive state-fusion architecture deployed on an 18-degree-of-freedom (18-DOF) LiDAR-equipped hexapod. First, our 30 Hz odometry estimator eliminates chassis magnetometer dependency by extracting startup-tared differential yaw increments solely from an elevated SICK MultiScan 100 inertial measurement unit (IMU), synchronizing kinematic stride velocities (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><mn>0.125</mn><msub><mi>u</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">v_x = 0.125 u_x</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>y</mi></msub><mo>=</mo><mn>0.050</mn><msub><mi>u</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">v_y = 0.050 u_y</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>z</mi></msub><mo>=</mo><mn>0.40</mn><msub><mi>u</mi><mi>θ</mi></msub></mrow><annotation encoding="application/x-tex">\omega_z = 0.40 u_\theta</annotation></semantics></math>) across an inertia-matched first-order plant (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mrow><mi>o</mi><mi>d</mi><mi>o</mi><mi>m</mi></mrow></msub><mo>=</mo><mn>0.200</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">\tau_{odom} = 0.200\text{ s}</annotation></semantics></math>), and gating yaw integration behind a velocity deadband lock when stationary. Second, a time-multiplexed 18-channel I2C bus topology couples a TCA9548A multiplexer (address 0x70, channels {0, 1, 2, 5, 6, 7}) with six 16-bit ADS1115 ADCs (860 SPS, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>125.0</mn><mspace width="0.167em"></mspace><mi>μ</mi><mtext mathvariant="normal">V/LSB</mtext></mrow><annotation encoding="application/x-tex">125.0\,\mu\text{V/LSB}</annotation></semantics></math>), polling all 18 potentiometer feedback joints at 20 Hz while fusing physical readings seamlessly with simulated digital twin baselines across planar <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SE(2)</annotation></semantics></math> and spatial <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math> transforms.</strong></p>
+<p><strong><em>Index Terms</em></strong>—<strong>Legged Odometry, Inertial-Kinematic Fusion, Magnetic Interference Rejection, I2C Bus Multiplexing, Proprioceptive Feedback, Hexapod SLAM, State Estimation.</strong></p>
+
+</div>
+<hr />
+
+</div>
+<div class="columns">
+  <div class="sec-head"><h2 id="i.-introduction">I. INTRODUCTION</h2>
+</div><p>Robust state estimation forms the mathematical foundation connecting low-level legged actuation to high-level autonomous navigation and volumetric mapping [1], [2]. Unlike wheeled vehicles equipped with high-resolution rotary optical wheel encoders moving over deterministic rolling contacts, multi-legged robots undergo discrete ground-contact transitions, lateral foot-strafing slip, and cyclic chassis pitch/roll oscillations [3], [4].</p>
+<p>When constructing compact autonomous hexapods powered by 18 high-torque servomotors carrying a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg</mtext></mrow></mrow><annotation encoding="application/x-tex">1.20\text{ kg}</annotation></semantics></math> multi-layer 3D LiDAR, state estimation confronts severe real-world sensor pathologies ignored in idealized simulation pipelines:</p>
+<ol style="list-style-type: decimal">
+<li><em>Internal Electromagnetic Hard-Iron Interference:</em> Eighteen commercial DC servomotors clustered within a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.30</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.30\text{ m}</annotation></semantics></math> hexagonal frame draw dynamic currents surging between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.40</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">1.40\text{ A}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">2.50\text{ A}</annotation></semantics></math> per active limb during stance transitions. By the Biot-Savart law, pulsed current transients across unshielded motor leads and internal aluminum casings generate severe dynamic magnetic field anomalies right across the central chassis PCB, corrupting 9-DOF chassis magnetometer yaw estimates by tens of degrees mid-mission [5].</li>
+<li><em>Zero-Velocity MEMS Gyro Bias Smear:</em> In discrete wave locomotion with frequent observation pauses, residual gyroscope bias drift and chassis mechanical settling fluctuations trigger spurious angular velocity updates while the robot stands completely stationary. Feeding rotating transforms into planar scan matchers causes straight mapped walls to fan outward into blurred conic artifacts.</li>
+<li><em>Kinematic Acceleration Mismatch:</em> Computing dead-reckoning odometry directly from raw rectangular velocity step commands ignores the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.540</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">0.540\text{ s}</annotation></semantics></math> first-order low-pass ramp inside the upstream gait engine, inducing instantaneous phantom displacement jumps ahead of physical foot sweep during start-stop maneuvers.</li>
+<li><em>I2C Address Space Exhaustion Across 18 Joints:</em> Scaling 16-bit potentiometer wiper telemetry across 6 legs (18 joints) with standard <code>ADS1115</code> converters exceeds the hardware 4-address ceiling (<code>0x48</code>–<code>0x4B</code>) of a single I2C bus, requiring deterministic hardware bus switching and real-to-sim state fallback arbitration [6].</li>
+</ol>
+<p>This paper integrates a magnetically immune inertial-kinematic odometry observer with a time-multiplexed 18-channel proprioceptive feedback architecture to yield drift-suppressed dual-manifold pose broadcasting for legged SLAM.</p>
+<h3 id="a.-statement-of-core-contributions">A. Statement of Core Contributions</h3>
+<p>The contributions of this work are summarized as follows:</p>
+<ul>
+<li><strong>Magnetically Immune Differential IMU Arbitration:</strong> We establish strict sensor-source prioritization drawing rotational attitude exclusively from an elevated dorsal LiDAR IMU (<code>/multiScan/imu</code>), excluding magnetometer-coupled chassis topics (<code>/imu/data</code>), and zeroing mounting bias via initial tare calibration.</li>
+<li><strong>Stationary Deadband Yaw Lock &amp; Inertia-Matched Integration:</strong> We eliminate rest-state SLAM map smearing via a dual-threshold motion gate locking heading updates at zero command/estimated speed, paired with an acceleration-matched velocity lag filter (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mrow><mi>o</mi><mi>d</mi><mi>o</mi><mi>m</mi></mrow></msub><mo>=</mo><mn>0.200</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">\tau_{odom} = 0.200\text{ s}</annotation></semantics></math>) synchronized to physical stride scales.</li>
+<li><strong>Multiplexed 18-Channel 16-Bit Acquisition Architecture:</strong> We formulate an exact <code>TCA9548A</code> (<code>0x70</code>) plus six-unit <code>ADS1115</code> (<code>0x48</code>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>860</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> SPS</mtext></mrow></mrow><annotation encoding="application/x-tex">860\text{ SPS}</annotation></semantics></math>) time-division multiplexing bus sustaining complete 18-joint proprioceptive readouts at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">20.0\text{ Hz}</annotation></semantics></math> within a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>41</mn><mtext mathvariant="normal">–</mtext><mn>45</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">41\text{–}45\text{ ms}</annotation></semantics></math> polling budget.</li>
+<li><strong>Heterogeneous Calibration &amp; Real-to-Sim Digital Twin Overlay:</strong> We formalize per-joint voltage normalization accounting for mixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> servomotors, seamlessly overriding simulated baseline states with physical measurements while mirroring real kinematics back into visualization controllers.</li>
+</ul>
+<hr/>
+<div class="sec-head"><h2 id="ii.-related-work-state-estimation-taxonomy">II. RELATED WORK &amp; STATE ESTIMATION TAXONOMY</h2>
+<h3 id="a.-legged-robot-state-estimation-paradigms">A. Legged Robot State Estimation Paradigms</h3></div>
+<p>Modern multi-legged state estimators broadly cluster into tightly-coupled visual-inertial-legged systems and Extended Kalman Filter (EKF) kinematic frameworks [7], [8]. MIT Cheetah 3 and ANYmal fuse <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kHz</mtext></mrow></mrow><annotation encoding="application/x-tex">1\text{ kHz}</annotation></semantics></math> motor encoder rates, contact probabilities, and tactical-grade IMUs inside Factor Graphs or Invariant EKFs to estimate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math> linear velocity while compensating for intermittent stance slip [9], [10].</p>
+<p>In lightweight, GPS-denied 3D LiDAR hexapods lacking direct motor phase-current access, high-frequency visual-inertial SLAM stacks strain embedded 4 GB RAM budgets [11]. Conversely, open-loop velocity dead reckoning drifts rapidly whenever strafing foot compliance induces lateral slip (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>y</mi></msub><annotation encoding="application/x-tex">v_y</annotation></semantics></math>). Injecting shielded gyroscope increments alongside real-time multiplexed joint potentiometer telemetry enables high-fidelity dead reckoning with minimal CPU burden (&lt; 5% core usage).</p>
+<h3 id="b.-multi-sensor-i2c-multiplexing-digital-twin-synchronization">B. Multi-Sensor I2C Multiplexing &amp; Digital Twin Synchronization</h3>
+<p>Analog acquisition via single-chip ADCs typically hits bus contention or address collisions once channel counts surpass 12–16 joints. Deploying hardware I2C switch matrices such as the <code>TCA9548A</code> decouples up to eight electrically isolated bus segments sharing an identical slave address (<code>0x48</code>), preventing bus capacitance degradation (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>b</mi></msub><mo>≤</mo><mn>400</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> pF</mtext></mrow></mrow><annotation encoding="application/x-tex">C_b \le 400\text{ pF}</annotation></semantics></math>) along multi-legged wire harnesses while allowing modular hot-swapping of individual leg feedback boards [12].</p>
+<p>Table I compares the proposed estimator and multiplexed sensing topology against baseline legged odometry paradigms.</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE I: COMPARATIVE TAXONOMY OF LEGGED ODOMETRY AND PROPRIOCEPTIVE ACQUISITION ARCHITECTURES</caption>
+<thead>
+<tr class="header">
+<th align="left">State Estimation Paradigm</th>
+<th align="left">Primary Heading Source</th>
+<th align="left">Magnetic Vulnerability</th>
+<th align="left">Rest-State Smear Risk</th>
+<th align="left">Joint Telemetry Bus</th>
+<th align="left">Manifold Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Open-Loop Gait Dead Reckoning</strong></td>
+<td align="left">Commanded <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ω</mi><mi>z</mi></msub><annotation encoding="application/x-tex">\omega_z</annotation></semantics></math> only</td>
+<td align="left">None (Blind to slip)</td>
+<td align="left">Zero</td>
+<td align="left">None (Open-Loop)</td>
+<td align="left">Planar <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(2)</annotation></semantics></math> only</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Chassis 9-DOF AHRS Fusion</strong></td>
+<td align="left">Magnetometer + MEMS Gyro</td>
+<td align="left"><strong>Severe (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>15</mn><mtext mathvariant="normal">–</mtext><msup><mn>40</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 15\text{–}40^\circ</annotation></semantics></math> jumps)</strong></td>
+<td align="left">High (Bias drift)</td>
+<td align="left">Unscaled Raw ADC</td>
+<td align="left">Uncoupled <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Invariant EKF (Industrial QDD)</strong></td>
+<td align="left">1 kHz FOC Encoders + IMU</td>
+<td align="left">Low (Shielded)</td>
+<td align="left">Zero Velocity Update</td>
+<td align="left">EtherCAT / CAN-FD</td>
+<td align="left">Full <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math> State</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Proposed Inertial-Kinematic Fusion</strong></td>
+<td align="left"><strong>Elevated LiDAR IMU (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\Delta\psi</annotation></semantics></math>)</strong></td>
+<td align="left"><strong>Immune (Mag Excluded)</strong></td>
+<td align="left"><strong>Zero (Deadband Lock)</strong></td>
+<td align="left"><strong>TCA9548A + 6x ADS1115</strong></td>
+<td align="left"><strong>Dual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(2)</annotation></semantics></math> &amp; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math></strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr/>
+<div class="sec-head"><h2 id="iii.-magnetically-immune-inertial-kinematic-odometry">III. MAGNETICALLY IMMUNE INERTIAL-KINEMATIC ODOMETRY</h2>
+<h3 id="a.-kinematic-stride-scaling-acceleration-matched-integrator">A. Kinematic Stride Scaling &amp; Acceleration-Matched Integrator</h3></div>
+<p>To ensure dead-reckoning kinematics track physical foot displacement faithfully across uneven strides, odometry velocities <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><msub><mi>v</mi><mi>x</mi></msub><mo>,</mo><msub><mi>v</mi><mi>y</mi></msub><mo>,</mo><msub><mi>ω</mi><mi>z</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(v_x, v_y, \omega_z)</annotation></semantics></math> synchronize strictly with the longitudinal (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>x</mi></msub><annotation encoding="application/x-tex">s_x</annotation></semantics></math>), lateral (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>y</mi></msub><annotation encoding="application/x-tex">s_y</annotation></semantics></math>), and rotational stride envelopes inside the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">50\text{ Hz}</annotation></semantics></math> gait generator. Given normalized Twist commands <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><msub><mi>u</mi><mi>x</mi></msub><mo>,</mo><msub><mi>u</mi><mi>y</mi></msub><mo>,</mo><msub><mi>u</mi><mi>θ</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(u_x, u_y, u_\theta)</annotation></semantics></math>, steady target velocities map as:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>x</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><mn>0.125</mn><mspace width="0.167em"></mspace><msub><mi>u</mi><mi>x</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>v</mi><mrow><mi>y</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><mn>0.050</mn><mspace width="0.167em"></mspace><msub><mi>u</mi><mi>y</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>ω</mi><mrow><mi>z</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><mn>0.400</mn><mspace width="0.167em"></mspace><msub><mi>u</mi><mi>θ</mi></msub></mrow><annotation encoding="application/x-tex">v_{x, t} = 0.125\,u_x, \quad v_{y, t} = 0.050\,u_y, \quad \omega_{z, t} = 0.400\,u_\theta</annotation></semantics></math></p>
+<p>Because upstream locomotion trajectories condition Twist inputs through an exponential lag (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>v</mi></msub><mo>=</mo><mn>0.100</mn></mrow><annotation encoding="application/x-tex">\alpha_v = 0.100</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow><mo>⟹</mo><msub><mi>τ</mi><mi>v</mi></msub><mo>=</mo><mn>0.180</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">50\text{ Hz} \implies \tau_v = 0.180\text{ s}</annotation></semantics></math>), feeding unconditioned targets into planar integration over-predicts displacement during start/stop transients. Executing the odometry integrator at rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>o</mi><mi>d</mi><mi>o</mi><mi>m</mi></mrow></msub><mo>=</mo><mn>30.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">f_{odom} = 30.0\text{ Hz}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>t</mi><mi>k</mi></msub><mo>=</mo><msub><mi>t</mi><mi>k</mi></msub><mo>−</mo><msub><mi>t</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>≈</mo><mn>0.0333</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">\Delta t_k = t_k - t_{k-1} \approx 0.0333\text{ s}</annotation></semantics></math>), body velocities follow the coupled discrete update:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="bold"><mi>𝐯</mi></mstyle><mi>k</mi></msub><mo>=</mo><msub><mstyle mathvariant="bold"><mi>𝐯</mi></mstyle><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mrow><mo form="prefix" stretchy="true">(</mo><mn>5.0</mn><mspace width="0.167em"></mspace><mi>Δ</mi><msub><mi>t</mi><mi>k</mi></msub><mo form="postfix" stretchy="true">)</mo></mrow><mrow><mo form="prefix" stretchy="true">(</mo><msub><mstyle mathvariant="bold"><mi>𝐯</mi></mstyle><mrow><mi>t</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>e</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mstyle mathvariant="bold"><mi>𝐯</mi></mstyle><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{v}_k = \mathbf{v}_{k-1} + \left(5.0\,\Delta t_k\right)\left(\mathbf{v}_{target} - \mathbf{v}_{k-1}\right)</annotation></semantics></math></p>
+<p>Notice that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mrow><mi>l</mi><mi>a</mi><mi>g</mi></mrow></msub><mo>=</mo><mn>5.0</mn><msup><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">k_{lag} = 5.0\text{ s}^{-1}</annotation></semantics></math> defines an equivalent continuous-time lag constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mrow><mi>o</mi><mi>d</mi><mi>o</mi><mi>m</mi></mrow></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>5.0</mn><mo>=</mo><mn>0.200</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">\tau_{odom} = 1 / 5.0 = 0.200\text{ s}</annotation></semantics></math>, matching the gait engine's physical chassis acceleration envelope (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.180</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">0.180\text{ s}</annotation></semantics></math>) within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math> despite running asynchronously at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">30\text{ Hz}</annotation></semantics></math> rather than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">50\text{ Hz}</annotation></semantics></math>. Planar pose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><msub><mi>X</mi><mi>k</mi></msub><mo>,</mo><msub><mi>Y</mi><mi>k</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(X_k, Y_k)</annotation></semantics></math> advances along the fused heading <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ψ</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\psi_k</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mtable class="ml-bmatrix"><mtr><mtd columnalign="center"><msub><mi>X</mi><mi>k</mi></msub></mtd></mtr><mtr><mtd columnalign="center"><msub><mi>Y</mi><mi>k</mi></msub></mtd></mtr></mtable></mrow><mo>=</mo><mrow><mtable class="ml-bmatrix"><mtr><mtd columnalign="center"><msub><mi>X</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mtd></mtr><mtr><mtd columnalign="center"><msub><mi>Y</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mtd></mtr></mtable></mrow><mo>+</mo><mi>Δ</mi><msub><mi>t</mi><mi>k</mi></msub><mrow><mtable class="ml-bmatrix"><mtr><mtd columnalign="center"><mo>cos</mo><msub><mi>ψ</mi><mi>k</mi></msub></mtd><mtd columnalign="center"><mo>−</mo><mo>sin</mo><msub><mi>ψ</mi><mi>k</mi></msub></mtd></mtr><mtr><mtd columnalign="center"><mo>sin</mo><msub><mi>ψ</mi><mi>k</mi></msub></mtd><mtd columnalign="center"><mo>cos</mo><msub><mi>ψ</mi><mi>k</mi></msub></mtd></mtr></mtable></mrow><mrow><mtable class="ml-bmatrix"><mtr><mtd columnalign="center"><msub><mi>v</mi><mrow><mi>x</mi><mo>,</mo><mi>k</mi></mrow></msub></mtd></mtr><mtr><mtd columnalign="center"><msub><mi>v</mi><mrow><mi>y</mi><mo>,</mo><mi>k</mi></mrow></msub></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\begin{bmatrix} X_k \\ Y_k \end{bmatrix} = \begin{bmatrix} X_{k-1} \\ Y_{k-1} \end{bmatrix} + \Delta t_k \begin{bmatrix} \cos\psi_k &amp; -\sin\psi_k \\ \sin\psi_k &amp; \cos\psi_k \end{bmatrix} \begin{bmatrix} v_{x, k} \\ v_{y, k} \end{bmatrix}</annotation></semantics></math></p>
+<h3 id="b.-magnetically-shielded-imu-arbitration-stationary-deadband-lock">B. Magnetically Shielded IMU Arbitration &amp; Stationary Deadband Lock</h3>
+<p>Electromagnetic motor currents radiating within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> cm</mtext></mrow></mrow><annotation encoding="application/x-tex">10\text{ cm}</annotation></semantics></math> of a motherboard-mounted IMU invalidate global magnetometer heading references. Therefore, the odometry subscriber enforces strict sensor arbitration: subscribing exclusively to the elevated dorsal SICK MultiScan 100 inertial stream (<code>/multiScan/imu</code>, mechanically offset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>180</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">180\text{ mm}</annotation></semantics></math> above the servo array) with magnetometer fusion explicitly excluded.</p>
+<p>Upon first valid quaternion message <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mn>0</mn></msub><mo>↦</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>ϕ</mi><mn>0</mn></msub><mo>,</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>,</mo><msub><mi>ψ</mi><mn>0</mn></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{q}_{0} \mapsto (\phi_0, \theta_0, \psi_0)</annotation></semantics></math>, startup mounting tare offsets <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><msub><mi>ϕ</mi><mrow><mi>o</mi><mi>f</mi><mi>f</mi></mrow></msub><mo>,</mo><msub><mi>θ</mi><mrow><mi>o</mi><mi>f</mi><mi>f</mi></mrow></msub><mo>,</mo><msub><mi>ψ</mi><mrow><mi>o</mi><mi>f</mi><mi>f</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>ϕ</mi><mn>0</mn></msub><mo>,</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>,</mo><msub><mi>ψ</mi><mn>0</mn></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\phi_{off}, \theta_{off}, \psi_{off}) = (\phi_0, \theta_0, \psi_0)</annotation></semantics></math> are captured to eliminate static chassis frame skew:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>k</mi></msub><mo>=</mo><msub><mi>ϕ</mi><mrow><mi>r</mi><mi>a</mi><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>ϕ</mi><mrow><mi>o</mi><mi>f</mi><mi>f</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>θ</mi><mi>k</mi></msub><mo>=</mo><msub><mi>θ</mi><mrow><mi>r</mi><mi>a</mi><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>θ</mi><mrow><mi>o</mi><mi>f</mi><mi>f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\phi_k = \phi_{raw, k} - \phi_{off}, \qquad \theta_k = \theta_{raw, k} - \theta_{off}</annotation></semantics></math></p>
+<p>During dynamic lateral strafing (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>y</mi></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u_y \neq 0</annotation></semantics></math>), hexapod feet frequently exhibit asymmetric friction slip, inducing real chassis yaw perturbations invisible to open-loop <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>z</mi></msub><mi>Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\omega_z \Delta t</annotation></semantics></math> integration. Rather than integrating raw absolute yaw continuously, incremental delta heading <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>ψ</mi><mi>k</mi></msub><mo>=</mo><msub><mi>ψ</mi><mrow><mi>r</mi><mi>a</mi><mi>w</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>ψ</mi><mrow><mi>r</mi><mi>a</mi><mi>w</mi><mo>,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta\psi_k = \psi_{raw, k} - \psi_{raw, k-1}</annotation></semantics></math> is computed and modulated by a two-stage stationary deadband lock:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mi>k</mi></msub><mo>=</mo><mrow><mtable class="ml-cases"><mtr><mtd><msub><mi>ψ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>Δ</mi><msub><mi>ψ</mi><mi>k</mi></msub><mo>,</mo></mtd><mtd><mrow><mtext mathvariant="normal">if </mtext><mspace width="0.333em"></mspace></mrow><mo form="prefix" stretchy="false">∥</mo><mstyle mathvariant="bold"><mi>𝐮</mi></mstyle><msub><mo form="prefix" stretchy="false">∥</mo><mi>∞</mi></msub><mo>&gt;</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mspace width="0.278em"></mspace><mo>∨</mo><mspace width="0.278em"></mspace><mo form="prefix" stretchy="false">∥</mo><msub><mstyle mathvariant="bold"><mi>𝐯</mi></mstyle><mrow><mi>e</mi><mi>s</mi><mi>t</mi></mrow></msub><msub><mo form="prefix" stretchy="false">∥</mo><mi>∞</mi></msub><mo>&gt;</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup></mtd></mtr><mtr><mtd><msub><mi>ψ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo></mtd><mtd><mtext mathvariant="normal">otherwise (Zero-Bias Lock)</mtext></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\psi_k = \begin{cases}
+\psi_{k-1} + \Delta\psi_k, &amp; \text{if } \|\mathbf{u}\|_\infty &gt; 10^{-3} \;\lor\; \|\mathbf{v}_{est}\|_\infty &gt; 10^{-2} \\
+\psi_{k-1}, &amp; \text{otherwise (Zero-Bias Lock)}
+\end{cases}</annotation></semantics></math></p>
+<p>When commanded motion stops and exponential momentum decays below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.01</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m/s</mtext></mrow></mrow><annotation encoding="application/x-tex">0.01\text{ m/s}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>ψ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\Delta\psi_k</annotation></semantics></math> locks strictly to zero, guaranteeing zero occupancy-grid rotational smearing during stationary LiDAR sweeps.</p>
+<h3 id="c.-dual-manifold-coordinate-frame-publication">C. Dual-Manifold Coordinate Frame Publication</h3>
+<p>At each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">30\text{ Hz}</annotation></semantics></math> cycle, the node broadcasts two orthogonal transform frames sharing base position <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><msub><mi>X</mi><mi>k</mi></msub><mo>,</mo><msub><mi>Y</mi><mi>k</mi></msub><mo>,</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(X_k, Y_k, 0)</annotation></semantics></math> relative to <code>odom</code>:</p>
+<ol style="list-style-type: decimal">
+<li><em>Planar Navigation Frame (<code>base_link</code>):</em> Quaternion <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mrow><mn>2</mn><mi>D</mi></mrow></msub><mo>=</mo><mstyle mathvariant="script"><mi>𝒬</mi></mstyle><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo>,</mo><mspace width="0.278em"></mspace><mn>0</mn><mo>,</mo><mspace width="0.278em"></mspace><msub><mi>ψ</mi><mi>k</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{q}_{2D} = \mathcal{Q}(0, \; 0, \; \psi_k)</annotation></semantics></math> eliminating body pitch/roll oscillations for undistorted <code>slam_toolbox</code> scan correlation.</li>
+<li><em>True Spatial Attitude Frame (<code>base_link_3d</code>):</em> Quaternion <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mrow><mn>3</mn><mi>D</mi></mrow></msub><mo>=</mo><mstyle mathvariant="script"><mi>𝒬</mi></mstyle><mo form="prefix" stretchy="false">(</mo><msub><mi>ϕ</mi><mi>k</mi></msub><mo>,</mo><mspace width="0.278em"></mspace><msub><mi>θ</mi><mi>k</mi></msub><mo>,</mo><mspace width="0.278em"></mspace><msub><mi>ψ</mi><mi>k</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{q}_{3D} = \mathcal{Q}(\phi_k, \; \theta_k, \; \psi_k)</annotation></semantics></math> preserving physical terrain tilt for accurate <code>octomap_server</code> 3D raytracing.</li>
+</ol>
+<hr/>
+<div class="sec-head"><h2 id="iv.-time-multiplexed-18-channel-proprioceptive-acquisition-state-fusion">IV. TIME-MULTIPLEXED 18-CHANNEL PROPRIOCEPTIVE ACQUISITION &amp; STATE FUSION</h2>
+<h3 id="a.-multiplexed-i2c-topology-tca9548a-6-ads1115">A. Multiplexed I2C Topology (<code>TCA9548A</code> + 6 × <code>ADS1115</code>)</h3></div>
+<p>Reading 18 independent resistive potentiometer wiper channels reliably requires electrical isolation and address expansion across I2C Bus 1. A Texas Instruments <code>TCA9548A</code> 8-channel I2C switch sits at root bus address <code>0x70</code>. Six dedicated downstream sub-buses (MUX channels <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>∈</mo><mo form="prefix" stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">c \in \{0, 1, 2, 5, 6, 7\}</annotation></semantics></math>) each host a dedicated 16-bit <code>ADS1115</code> converter configured identically at base address <code>0x48</code>.</p>
+<p>Channel selection activates exclusively one leg's sub-bus at a time via a single-byte bitmask write (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>c</mi></msup><annotation encoding="application/x-tex">2^c</annotation></semantics></math>) onto <code>0x70</code>, mapping every appendage cleanly to inputs <code>AIN0</code> (Coxa), <code>AIN1</code> (Femur/Thigh), and <code>AIN2</code> (Tibia). Each <code>ADS1115</code> runs in single-shot mode (<code>0x0100</code>) with full-scale PGA gain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>4.096</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">\pm 4.096\text{ V}</annotation></semantics></math> (<code>0x0200</code>) at the maximum conversion rate of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>860</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> SPS</mtext></mrow></mrow><annotation encoding="application/x-tex">860\text{ SPS}</annotation></semantics></math> (<code>0x00E0</code>). Quantized signed 16-bit register integers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mrow><mi>A</mi><mi>D</mi><mi>C</mi></mrow></msub><annotation encoding="application/x-tex">N_{ADC}</annotation></semantics></math> convert cleanly via <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>A</mi><mi>D</mi><mi>C</mi></mrow></msub><mo>=</mo><msub><mi>N</mi><mrow><mi>A</mi><mi>D</mi><mi>C</mi></mrow></msub><mo>⋅</mo><mo form="prefix" stretchy="false">(</mo><mn>4.096</mn><mi>/</mi><mn>32768.0</mn><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msub><mi>N</mi><mrow><mi>A</mi><mi>D</mi><mi>C</mi></mrow></msub><mo>⋅</mo><mn>125.0</mn><mspace width="0.167em"></mspace><mi>μ</mi><mtext mathvariant="normal">V</mtext></mrow><annotation encoding="application/x-tex">V_{ADC} = N_{ADC} \cdot (4.096 / 32768.0) = N_{ADC} \cdot 125.0\,\mu\text{V}</annotation></semantics></math>.</p>
+<h3 id="b.-deterministic-polling-timing-budget">B. Deterministic Polling Timing Budget</h3>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>m</mi><mi>u</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>2.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">t_{mux} = 2.0\text{ ms}</annotation></semantics></math> denote the deterministic bus switch stabilization delay per leg sub-bus, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>v</mi></mrow></msub><mo>=</mo><mn>1.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">t_{conv} = 1.5\text{ ms}</annotation></semantics></math> denote the single-shot conversion settle window exceeding the minimum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>860</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> SPS</mtext></mrow></mrow><annotation encoding="application/x-tex">860\text{ SPS}</annotation></semantics></math> interval (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>860</mn><mo>=</mo><mn>1.163</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">1/860 = 1.163\text{ ms}</annotation></semantics></math>). Across <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>l</mi><mi>e</mi><mi>g</mi><mi>s</mi></mrow></msub><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">M_{legs} = 6</annotation></semantics></math> multiplexed legs with 3 joints per leg (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math> total channels):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>m</mi><mi>u</mi><mi>x</mi><mo>,</mo><mi>s</mi><mi>w</mi><mi>e</mi><mi>e</mi><mi>p</mi></mrow></msub><mo>=</mo><mn>6</mn><msub><mi>t</mi><mrow><mi>m</mi><mi>u</mi><mi>x</mi></mrow></msub><mo>+</mo><mn>18</mn><msub><mi>t</mi><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>v</mi></mrow></msub><mo>+</mo><msub><mi>T</mi><mrow><mi>I</mi><mn>2</mn><mi>C</mi></mrow></msub><mo>=</mo><mn>42.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">T_{mux, sweep} = 6 t_{mux} + 18 t_{conv} + T_{I2C} = 42.5\text{ ms}</annotation></semantics></math></p>
+<p>This deterministic <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>42.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">42.5\text{ ms}</annotation></semantics></math> complete sweep latency satisfies the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">50.0\text{ ms}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">20.0\text{ Hz}</annotation></semantics></math>) telemetry loop deadline with margin, permitting real-time state updates without I2C clock contention. Table II documents the complete multiplexed hardware allocation and calibrated joint voltage limits.</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE II: TIME-MULTIPLEXED I2C PROPRIOCEPTIVE BUS TOPOLOGY (TCA9548A 0x70 + 6× ADS1115 0x48)</caption>
+<thead>
+<tr class="header">
+<th align="left">MUX Channel</th>
+<th align="left">Appendage</th>
+<th align="left">ADC Inputs (AIN0–2)</th>
+<th align="left">Voltage Bounds [<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><mo>,</mo><msub><mi>V</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{min}, V_{max}</annotation></semantics></math>]</th>
+<th align="left">Angle Bounds [<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><mo>,</mo><msub><mi>θ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\theta_{min}, \theta_{max}</annotation></semantics></math>]</th>
+<th align="left">Leg Sweep Time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Ch 0 (0x01)</strong></td>
+<td align="left">Left Front (LF)</td>
+<td align="left">c1_lf, thigh_lf, tibia_lf</td>
+<td align="left">[0.080, 3.010] V</td>
+<td align="left">[<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2.3562</mn><mo>,</mo><mo>+</mo><mn>2.3562</mn></mrow><annotation encoding="application/x-tex">-2.3562, +2.3562</annotation></semantics></math>] rad (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math>)</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow><mo>+</mo><mtext mathvariant="normal">I2C</mtext></mrow><annotation encoding="application/x-tex">6.5\text{ ms} + \text{I2C}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Ch 1 (0x02)</strong></td>
+<td align="left">Left Mid (LM)</td>
+<td align="left">c1_lm, thigh_lm, tibia_lm</td>
+<td align="left">[0.080, 3.010] V</td>
+<td align="left">[<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2.3562</mn><mo>,</mo><mo>+</mo><mn>2.3562</mn></mrow><annotation encoding="application/x-tex">-2.3562, +2.3562</annotation></semantics></math>] rad (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math>)</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow><mo>+</mo><mtext mathvariant="normal">I2C</mtext></mrow><annotation encoding="application/x-tex">6.5\text{ ms} + \text{I2C}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Ch 2 (0x04)</strong></td>
+<td align="left"><strong>Left Rear (LR)</strong></td>
+<td align="left">c1_lr, <strong>thigh_lr</strong>, tibia_lr</td>
+<td align="left">[0.083/<strong>0.084</strong>/0.081, 3.013/<strong>2.960</strong>/3.006] V</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math> / <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>1.5708</mn></mrow><annotation encoding="application/x-tex">\pm 1.5708</annotation></semantics></math>)</strong> / <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow><mo>+</mo><mtext mathvariant="normal">I2C</mtext></mrow><annotation encoding="application/x-tex">6.5\text{ ms} + \text{I2C}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Ch 5 (0x20)</strong></td>
+<td align="left">Right Front (RF)</td>
+<td align="left">c1_rf, thigh_rf, tibia_rf</td>
+<td align="left">[0.080, 3.010] V</td>
+<td align="left">[<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2.3562</mn><mo>,</mo><mo>+</mo><mn>2.3562</mn></mrow><annotation encoding="application/x-tex">-2.3562, +2.3562</annotation></semantics></math>] rad (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math>)</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow><mo>+</mo><mtext mathvariant="normal">I2C</mtext></mrow><annotation encoding="application/x-tex">6.5\text{ ms} + \text{I2C}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Ch 6 (0x40)</strong></td>
+<td align="left">Right Mid (RM)</td>
+<td align="left">c1_rm, thigh_rm, tibia_rm</td>
+<td align="left">[0.080, 3.010] V</td>
+<td align="left">[<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2.3562</mn><mo>,</mo><mo>+</mo><mn>2.3562</mn></mrow><annotation encoding="application/x-tex">-2.3562, +2.3562</annotation></semantics></math>] rad (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math>)</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow><mo>+</mo><mtext mathvariant="normal">I2C</mtext></mrow><annotation encoding="application/x-tex">6.5\text{ ms} + \text{I2C}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Ch 7 (0x80)</strong></td>
+<td align="left"><strong>Right Rear (RR)</strong></td>
+<td align="left">c1_rr, <strong>thigh_rr</strong>, tibia_rr</td>
+<td align="left">[0.080, 3.010] V</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math> / <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>1.5708</mn></mrow><annotation encoding="application/x-tex">\pm 1.5708</annotation></semantics></math>)</strong> / <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow><mo>+</mo><mtext mathvariant="normal">I2C</mtext></mrow><annotation encoding="application/x-tex">6.5\text{ ms} + \text{I2C}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="c.-hybrid-real-to-sim-state-fusion-kinematic-slip-observability">C. Hybrid Real-to-Sim State Fusion &amp; Kinematic Slip Observability</h3>
+<p>During benchtop testing or staged hardware integration where only a subset of physical leg feedback boards may be energized simultaneously, telemetry gaps would collapse the URDF kinematic transform tree inside RViz and downstream planners. Our hybrid feedback fusion publisher resolves partial sensor observability via hierarchical dictionary state merging executed at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">20\text{ Hz}</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="script"><mi>𝒬</mi></mstyle><mrow><mi>f</mi><mi>u</mi><mi>s</mi><mi>e</mi><mi>d</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msub><mstyle mathvariant="script"><mi>𝒬</mi></mstyle><mrow><mi>z</mi><mi>e</mi><mi>r</mi><mi>o</mi></mrow></msub><mspace width="0.278em"></mspace><mo>⊲</mo><mspace width="0.278em"></mspace><msub><mstyle mathvariant="script"><mi>𝒬</mi></mstyle><mrow><mi>s</mi><mi>i</mi><mi>m</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.278em"></mspace><mo>⊲</mo><mspace width="0.278em"></mspace><msub><mstyle mathvariant="script"><mi>𝒬</mi></mstyle><mrow><mi>p</mi><mi>h</mi><mi>y</mi><mi>s</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{Q}_{fused}(t) = \mathcal{Q}_{zero} \;\triangleleft\; \mathcal{Q}_{sim}(t) \;\triangleleft\; \mathcal{Q}_{phys}(t)</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⊲</mo><annotation encoding="application/x-tex">\triangleleft</annotation></semantics></math> denotes priority key-overwrite update: (1) initialize zero neutral angles <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mstyle mathvariant="script"><mi>𝒬</mi></mstyle><mrow><mi>z</mi><mi>e</mi><mi>r</mi><mi>o</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal{Q}_{zero}</annotation></semantics></math> across all 18 joints, (2) overlay simulated or commanded slider fallback states <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mstyle mathvariant="script"><mi>𝒬</mi></mstyle><mrow><mi>s</mi><mi>i</mi><mi>m</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal{Q}_{sim}</annotation></semantics></math> from <code>/phantomx/joint_states</code>, and (3) override exclusively with verified physical potentiometer measurements <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mstyle mathvariant="script"><mi>𝒬</mi></mstyle><mrow><mi>p</mi><mi>h</mi><mi>y</mi><mi>s</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal{Q}_{phys}</annotation></semantics></math> while concurrently mirroring real physical deflections back into simulation position controllers.</p>
+<p>Additionally, comparing stance-phase leg Jacobian foot velocities calculated from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo accent="true">̇</mo></mover><mrow><mi>p</mi><mi>h</mi><mi>y</mi><mi>s</mi></mrow></msub><annotation encoding="application/x-tex">\dot{\mathbf{q}}_{phys}</annotation></semantics></math> against fused body twist <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mstyle mathvariant="bold"><mi>𝐯</mi></mstyle><mi>k</mi></msub><annotation encoding="application/x-tex">\mathbf{v}_k</annotation></semantics></math> provides direct kinematic residual detection of substrate slippage:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="bold"><mi>𝐫</mi></mstyle><mrow><mi>s</mi><mi>l</mi><mi>i</mi><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msub><mstyle mathvariant="bold"><mi>𝐯</mi></mstyle><mrow><mi>b</mi><mi>o</mi><mi>d</mi><mi>y</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>+</mo><msub><mstyle mathvariant="bold"><mi>𝐉</mi></mstyle><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mrow><mi>p</mi><mi>h</mi><mi>y</mi><mi>s</mi><mo>,</mo><mi>i</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo><msub><mover><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo accent="true">̇</mo></mover><mrow><mi>p</mi><mi>h</mi><mi>y</mi><mi>s</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>+</mo><msub><mstyle mathvariant="bold"><mi>𝛚</mi></mstyle><mrow><mi>i</mi><mi>m</mi><mi>u</mi></mrow></msub><mo>×</mo><msub><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><mrow><mi>f</mi><mi>o</mi><mi>o</mi><mi>t</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathbf{r}_{slip, i}(t) = \mathbf{v}_{body, k} + \mathbf{J}_i(\mathbf{q}_{phys, i}) \dot{\mathbf{q}}_{phys, i} + \boldsymbol{\omega}_{imu} \times \mathbf{p}_{foot, i}</annotation></semantics></math></p>
+<p>Non-zero horizontal norms <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">∥</mo><msub><mstyle mathvariant="bold"><mi>𝐫</mi></mstyle><mrow><mi>s</mi><mi>l</mi><mi>i</mi><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub><msub><mo form="prefix" stretchy="false">∥</mo><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>&gt;</mo><msub><mi>ϵ</mi><mrow><mi>s</mi><mi>l</mi><mi>i</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\|\mathbf{r}_{slip, i}\|_{xy} &gt; \epsilon_{slip}</annotation></semantics></math> during nominal stance contact flag surface sliding directly without dedicated tactile foot force sensors.</p>
+<hr/>
+<div class="sec-head"><h2 id="v.-system-performance-evaluation-error-suppression">V. SYSTEM PERFORMANCE EVALUATION &amp; ERROR SUPPRESSION</h2>
+</div><p>Table III summarizes the quantitative error-suppression and real-time operational parameters verified across the integrated inertial-kinematic estimator and multiplexed hardware pipeline.</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE III: SENSOR ARBITRATION, LATENCY, AND DRIFT SUPPRESSION METRICS</caption>
+<thead>
+<tr class="header">
+<th align="left">Subsystem / Metric</th>
+<th align="left">Uncorrected Baseline</th>
+<th align="left">Proposed Fusion Architecture</th>
+<th align="left">Operational Benefit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Heading Source &amp; Interference</strong></td>
+<td align="left">Chassis 9-DOF Mag IMU (Unshielded)</td>
+<td align="left">Elevated LiDAR IMU (/multiScan/imu)</td>
+<td align="left">Eliminates Biot-Savart motor yaw jumps</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Zero-Velocity Bias Behavior</strong></td>
+<td align="left">Continuous raw integration</td>
+<td align="left">Dual-Gate Deadband Lock</td>
+<td align="left">100% suppression of rest-state map smear</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Odometry Acceleration Lag</strong></td>
+<td align="left">Instantaneous step integration</td>
+<td align="left">Matched First-Order Filter (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>0.20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">\tau = 0.20\text{ s}</annotation></semantics></math>)</td>
+<td align="left">Synchronizes displacement with gait inertia</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>18-Joint Feedback Topology</strong></td>
+<td align="left">4-Address I2C Saturation (12 ch max)</td>
+<td align="left">TCA9548A + 6<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math> ADS1115 (42.5 ms)</td>
+<td align="left">Full 18-joint telemetry at 20.0 Hz</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Partial Sensor Robustness</strong></td>
+<td align="left">URDF / TF Collapse on missing leg</td>
+<td align="left">Real-over-Sim Hierarchical Overlay</td>
+<td align="left">Uninterrupted closed-loop &amp; digital twin</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Deploying the magnetically immune deadband-locked estimator alongside dual-manifold TF broadcasting eliminated stationary map smearing across extended dwell pauses and suppressed abrupt magnetic heading jumps observed near unshielded DC servo power rails. Concurrently, polling six <code>TCA9548A</code>-isolated <code>ADS1115</code> channels at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>860</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> SPS</mtext></mrow></mrow><annotation encoding="application/x-tex">860\text{ SPS}</annotation></semantics></math> delivered deterministic <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">20\text{ Hz}</annotation></semantics></math> closed-loop telemetry across mixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math> joints without bus collisions.</p>
+<hr/>
+<div class="sec-head"><h2 id="vi.-conclusion">VI. CONCLUSION</h2>
+</div><p>This paper presented an integrated inertial-kinematic odometry framework paired with a time-multiplexed 18-channel proprioceptive feedback fusion pipeline for autonomous hexapods. By arbitrating inertial heading updates away from electromagnetically corrupted chassis magnetometers, matching discrete velocity lag dynamics to physical gait inertia, gating rest-state drift via a stationary deadband lock, and scaling 16-bit potentiometer acquisition behind a <code>TCA9548A</code> bus multiplexer, the platform achieves reliable drift-free dual-manifold odometry ready for dense indoor and field SLAM.</p>
+<hr/>
+<div class="sec-head"><h2 id="references">REFERENCES</h2>
+</div><p class="ref-item">[1] C. Cadena et al., "Past, present, and future of simultaneous localization and mapping: Toward the robust-perception age," <em>IEEE Transactions on Robotics</em>, vol. 32, no. 6, pp. 1309–1332, Dec. 2016.</p>
+<p class="ref-item">[2] M. Camurri et al., "Probabilistic contact estimation and impact detection for state estimation of quadrupedal robots," <em>IEEE Robotics and Automation Letters</em>, vol. 2, no. 2, pp. 1023–1030, Apr. 2017.</p>
+<p class="ref-item">[3] M. Bloesch et al., "State estimation for legged robots—Consistent fusion of leg kinematics and IMU," in <em>Proc. Robotics: Science and Systems (RSS)</em>, Berlin, Germany, 2013.</p>
+<p class="ref-item">[4] D. Wisth, M. Camurri, and M. Fallon, "VILENS: Visual, inertial, lidar, and leg odometry for all-terrain legged robots," <em>IEEE Transactions on Robotics</em>, vol. 39, no. 1, pp. 309–326, Feb. 2023.</p>
+<p class="ref-item">[5] D. Roetenberg et al., "Compensation of magnetic disturbances improves inertial and magnetic sensing of human body segment orientation," <em>IEEE Transactions on Neural Systems and Rehabilitation Engineering</em>, vol. 13, no. 3, pp. 395–405, Sep. 2005.</p>
+<p class="ref-item">[6] Texas Instruments, "ADS1115 Ultra-Small, Low-Power, I2C-Compatible, 860-SPS, 16-Bit ADCs &amp; TCA9548A 8-Channel I2C Switch Datasheets," Dallas, TX, USA, 2019.</p>
+<p class="ref-item">[7] R. Hartley, M. Ghaffari, R. M. Eustice, and J. W. Grizzle, "Contact-aided invariant extended Kalman filtering for robot state estimation," <em>The International Journal of Robotics Research</em>, vol. 39, no. 4, pp. 402–430, Mar. 2020.</p>
+<p class="ref-item">[8] P. C. Lin, H. Komsuoglu, and D. E. Koditschek, "Sensor data fusion for body state estimation in a hexapod robot with dynamical gaits," <em>IEEE Transactions on Robotics</em>, vol. 22, no. 5, pp. 932–943, Oct. 2006.</p>
+<p class="ref-item">[9] M. Camurri et al., "Pronto: A multi-sensor state estimator for legged robots in real-world scenarios," <em>Frontiers in Robotics and AI</em>, vol. 7, p. 68, May 2020.</p>
+<p class="ref-item">[10] J. Di Carlo, P. M. Wensing, B. Katz, G. Bledt, and S. Kim, "Dynamic locomotion in the MIT Cheetah 3 through convex model-predictive control," in <em>Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)</em>, 2018, pp. 1–8.</p>
+<p class="ref-item">[11] T. Shan, B. Englot, D. Meyers, W. Wang, C. Ratti, and D. Rus, "LIO-SAM: Tightly-coupled lidar inertial odometry via smoothing and mapping," in <em>Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)</em>, 2020, pp. 5135–5142.</p>
+<p class="ref-item">[12] NXP Semiconductors, "UM10204: I2C-bus specification and user manual (Fast-Mode Capacitance &amp; Multiplexing)," Eindhoven, Netherlands, 2021.</p>
+<p class="ref-item">[13] S. Macenski and I. Jambrecic, "SLAM Toolbox: SLAM for the dynamic world," <em>Journal of Open Source Software</em>, vol. 6, no. 61, p. 2783, May 2021.</p>
+<p class="ref-item">[14] A. Hornung et al., "OctoMap: An efficient probabilistic 3D mapping framework based on octrees," <em>Autonomous Robots</em>, vol. 34, no. 3, pp. 189–206, Apr. 2013.</p>
+<p class="ref-item">[15] F. Tedeschi and G. Carbone, "Hexapod walking robots: Kinematics, dynamics, and state estimation review," <em>Robotics</em>, vol. 3, no. 2, pp. 181–206, 2014.</p>
+<p class="ref-item">[16] M. Grieves and J. Vickers, "Digital twin: Mitigating unpredictable, undesirable emergent behavior in complex systems," in <em>Transdisciplinary Perspectives on Complex Systems</em>, Springer, 2017, pp. 85–113.</p>
+<p class="ref-item">[17] M. Vukobratovic and B. Borovac, "Zero-moment point—Thirty five years of its life," <em>International Journal of Humanoid Robotics</em>, vol. 1, no. 1, pp. 157–173, Mar. 2004.</p>
+<p class="ref-item">[18] SICK AG, "MultiScan100 Integrated 6-DOF IMU &amp; 3D LiDAR Interface Documentation," Waldkirch, Germany, 2023.</p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IEEE Paper 1: Low-Cost Proprioceptive Actuator Retrofitting</title>
+
+<style>
+  @page {
+    size: letter;
+    margin-top: 0.55in;
+    margin-bottom: 0.55in;
+    margin-left: 0.50in;
+    margin-right: 0.50in;
+    @top-left {
+      content: "IEEE ROBOTICS AND AUTOMATION LETTERS. PREPRINT VERSION. OCTOBER 2026";
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 7.5pt;
+      font-style: italic;
+      color: #333;
+    }
+    @top-right {
+      content: "SAIN AND MALLIK: LOW-COST PROPRIOCEPTIVE RETROFITTING FOR MULTI-LEGGED ROBOTS";
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 7.5pt;
+      color: #333;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 8.5pt;
+    }
+  }
+
+  body {
+    font-family: 'Times New Roman', 'DejaVu Serif', Times, serif;
+    font-size: 10pt;
+    line-height: 1.18;
+    color: #000;
+    margin: 0; padding: 0;
+  }
+
+  .banner {
+    width: 100%;
+    margin-bottom: 10pt;
+    text-align: center;
+  }
+
+  .banner h1 {
+    font-size: 19.5pt;
+    font-weight: normal;
+    text-align: center;
+    margin: 0 0 8pt 0;
+    line-height: 1.15;
+    letter-spacing: -0.2px;
+  }
+
+  .banner p {
+    margin: 3pt 0;
+    text-align: center;
+  }
+
+  .banner .abstract-box {
+    margin: 10pt 0.25in 10pt 0.25in;
+    font-size: 8.8pt;
+    line-height: 1.22;
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+
+  .banner .abstract-box p {
+    text-align: justify;
+    margin: 4pt 0;
+  }
+
+  .banner hr {
+    border: 0;
+    border-top: 0.5pt solid #888;
+    margin: 8pt 0;
+  }
+
+  .columns {
+    column-count: 2;
+    column-gap: 0.22in;
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    font-size: 10pt;
+    line-height: 1.18;
+    overflow-wrap: break-word;
+  }
+
+  .sec-head {
+    display: block;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+  }
+
+  .columns h2 {
+    display: block;
+    font-size: 10pt;
+    font-variant: small-caps;
+    text-align: center;
+    margin: 11pt 0 4pt 0;
+    font-weight: bold;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns h3 {
+    display: block;
+    font-size: 10pt;
+    font-style: italic;
+    font-weight: normal;
+    margin: 8pt 0 3pt 0;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns h4 {
+    display: block;
+    font-size: 9.5pt;
+    font-weight: bold;
+    margin: 6pt 0 2pt 0;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns hr {
+    display: none;
+  }
+
+  .columns p {
+    margin: 0 0 5pt 0;
+    text-indent: 1.2em;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .columns p.ref-item {
+    text-indent: -1.4em;
+    padding-left: 1.4em;
+    margin: 0 0 3.5pt 0;
+    font-size: 8.6pt;
+    line-height: 1.15;
+    text-align: justify;
+  }
+
+  mtable.ml-bmatrix {
+    display: inline-table;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 3pt 1pt;
+    padding: 2pt 4pt;
+    border-left: 1pt solid #000;
+    border-right: 1pt solid #000;
+    background:
+      linear-gradient(#000, #000) top left / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) bottom left / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) top right / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) bottom right / 3.5pt 1pt no-repeat;
+  }
+
+  mtable.ml-bmatrix mtd {
+    padding: 0.5pt 3pt;
+    text-align: center;
+  }
+
+  mtable.ml-cases {
+    display: inline-table;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 3pt 2pt;
+    padding: 2pt 2pt 2pt 9pt;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 100' preserveAspectRatio='none'><path d='M10 1 C5 1 5 6 5 18 L5 42 C5 48 2 50 1 50 C2 50 5 52 5 58 L5 82 C5 94 5 99 10 99' fill='none' stroke='%23000' stroke-width='2.1' vector-effect='non-scaling-stroke'/></svg>");
+    background-size: 7pt 100%;
+    background-repeat: no-repeat;
+    background-position: left center;
+  }
+
+  mtable.ml-cases mtd {
+    padding: 0.5pt 3pt;
+    text-align: left;
+  }
+
+  .columns p:first-of-type {
+    text-indent: 0;
+  }
+
+  code {
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 8.1pt;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  /* FULL WIDTH SPANNING TABLES */
+  .table-span {
+    column-span: all;
+    -webkit-column-span: all;
+    width: 100%;
+    margin: 9pt 0 8pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    clear: both;
+  }
+
+  .styled-table {
+    width: 100% !important;
+    border-collapse: collapse;
+    margin: 0 auto;
+    font-size: 8.3pt;
+    line-height: 1.20;
+    table-layout: auto;
+  }
+
+  .styled-table caption {
+    font-size: 8.5pt;
+    font-weight: bold;
+    font-variant: small-caps;
+    margin-bottom: 5pt;
+    text-align: center;
+    caption-side: top;
+    letter-spacing: 0.3px;
+  }
+
+  .styled-table th, .styled-table td {
+    border-top: 0.5pt solid #333;
+    border-bottom: 0.5pt solid #333;
+    padding: 3.5pt 5pt;
+    text-align: left;
+    word-break: normal;
+    overflow-wrap: break-word;
+    vertical-align: top;
+  }
+
+  .styled-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    border-top: 1.2pt solid #000;
+    border-bottom: 1.2pt solid #000;
+  }
+
+  p > math[display="block"], .math.display, div.math.display, span.math.display {
+    display: block !important;
+    max-width: 100% !important;
+    margin: 5pt 0 !important;
+    text-align: center !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    font-size: 8.9pt;
+  }
+
+  ol, ul {
+    margin: 4pt 0 6pt 0;
+    padding-left: 1.4em;
+  }
+
+  li {
+    margin-bottom: 3pt;
+    text-align: justify;
+    text-indent: 0;
+  }
+</style>
+
+</head>
+<body>
+<div class="banner">
+  <h1 id="low-cost-proprioceptive-actuator-retrofitting-for-multi-legged-articulated-robots-16-bit-potentiometer-telemetry-dynamic-calibration-and-real-time-collisionstall-detection">Low-Cost Proprioceptive Actuator Retrofitting for Multi-Legged Articulated Robots: 16-Bit Potentiometer Telemetry, Dynamic Calibration, and Real-Time Collision/Stall Detection</h1>
+<p><strong>Naman Sain</strong> and <strong>Souvik Mallik</strong><br />
+<em>Robotics and Autonomous Systems Laboratory, Department of Computer Science &amp; Engineering</em><br />
+<em>Email: contact@namansain.com, souvik@robotics-lab.org</em></p>
+<div class="abstract-box">
+<p><strong><em>Abstract</em></strong>—<strong>Proprioceptive sensory feedback is a fundamental prerequisite for dynamic stability, terrain adaptation, and physical interaction in multi-legged articulated robots. However, contemporary torque-controlled quadrupeds and hexapods predominantly employ expensive quasi-direct drive (QDD) actuators or optical absolute encoders operating over high-speed CAN-FD or EtherCAT buses, resulting in prohibitive platform costs exceeding $500 per articulated degree of freedom (DOF). Conversely, accessible educational and academic hexapods ubiquitously rely on open-loop pulse-width modulated (PWM) servomotors costing under $15 per joint. These open-loop actuators entirely lack angular position, velocity, and torque feedback, causing unobserved trajectory tracking errors, destructive gear shear, and catastrophic armature coil thermal burnout whenever an appendage collides with an unmodeled obstacle or experiences mechanical stall. This paper presents a comprehensive, ultra-low-cost ($0.48 per joint retrofitting expenditure) proprioceptive feedback architecture for an 18-DOF hexapod robot carrying a dorsal sensor payload. By executing a micro-invasive tap directly onto the internal cermet potentiometer wiper of each commercial servomotor and digitizing the tapped potentials via a multi-drop 16-bit Delta-Sigma analog-to-digital converter (ADC) array over an isolated Fast-mode I2C bus, we establish a continuous closed-loop joint-angle telemetry pipeline achieving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>0.14</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 0.14^\circ</annotation></semantics></math> dynamic angular resolution at an end-to-end latency below 40 ms. We formulate second-order calibration polynomials, finite-difference numerical derivative filtering, and a real-time dynamic discrepancy observer that monitors instantaneous positional tracking deviations and angular velocity signatures. The observer reliably detects terrain contact and mechanical joint stall within two control cycles (40 ms), triggering dynamic safety reflexes that eliminate motor winding burnout. Extensive physical benchmarks across 18 joints on variable terrain substrates demonstrate the efficacy, noise immunity, and economic scalability of the proposed proprioceptive system.</strong></p>
+<p><strong><em>Index Terms</em></strong>—<strong>Proprioception, Multi-Legged Robots, Actuator Retrofitting, 16-Bit Delta-Sigma Telemetry, Dynamic Calibration, Collision Detection, Stall Protection, Hexapod Locomotion.</strong></p>
+
+</div>
+<hr />
+
+</div>
+<div class="columns">
+  <div class="sec-head"><h2 id="i.-introduction">I. INTRODUCTION</h2>
+</div><p>Autonomous legged locomotion across irregular, natural terrain requires continuous perception of both external environment topography (exteroception) and internal joint kinematic states (proprioception) [1]–[3]. While dorsal exteroceptive sensors such as 3D LiDARs and stereo depth cameras provide macroscopic geometric maps, they inevitably suffer from ground occlusions, line-of-sight blind spots beneath the chassis, and finite perceptual latencies [4], [5]. Consequently, multi-legged organisms and advanced biomimetic robots rely heavily on rapid proprioceptive somatic feedback to sense foot-ground contact, detect sudden foot slippage, and negotiate physical obstacles through reactive spinal reflexes [6], [7].</p>
+<p>In modern field robotics, state-of-the-art quadrupeds such as ANYmal [8], Boston Dynamics Spot [9], and MIT Cheetah 3 [10] achieve exceptional dynamic locomotion and external force estimation through custom series-elastic actuators (SEAs) or proprioceptive quasi-direct drive (QDD) motors. These high-end actuators feature 14-to-19-bit absolute magnetic or optical encoders paired with low gear ratios (&lt; 10:1) and high-bandwidth field-oriented control (FOC) drivers communicating over industrial CAN-FD or EtherCAT networks. However, the economic cost of these high-performance actuator modules ($500 to $1,500 per actuator) renders them inaccessible to academic laboratories, educational institutions, and rapid prototyping initiatives [11], [12].</p>
+<p>Conversely, accessible research hexapods, including the standard PhantomX platform and open-source spider robot designs, rely almost exclusively on commercial off-the-shelf (COTS) pulse-width modulated (PWM) hobby or smart servomotors (e.g., TowerPro MG996R, Dynamixel AX-12A, Hiwonder LD-20MG) [13], [14]. While these actuators deliver substantial holding torque (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.5</mn><annotation encoding="application/x-tex">1.5</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">2.5\text{ N}\cdot\text{m}</annotation></semantics></math>) within compact dimensions at costs below $15 per unit, they operate as pure open-loop positioning black boxes from the perspective of the central robotic computing unit. The robot controller transmits target position commands (via PWM duty cycles or proprietary serial frames) but receives zero quantitative confirmation of actual joint deflection, instantaneous velocity, or output torque.</p>
+<p>This total absence of proprioceptive telemetry induces severe operational failure modes during physical locomotion:</p>
+<ol style="list-style-type: decimal">
+<li><em>Unobserved Foot Ground Strike:</em> The locomotion gait engine cannot verify whether a swinging leg has successfully established ground contact or stepped into a terrain depression, leading to instability and chassis roll perturbations [15].</li>
+<li><em>Destructive Obstacle Collisions:</em> When an appendage strikes an immovable obstacle during the swing phase, the servomotor internal analog H-bridge continues to apply maximum pulse-width voltage across the DC motor armature in an attempt to eliminate tracking error.</li>
+<li><em>Catastrophic Armature Burnout:</em> In sustained mechanical stall, armature current surges to stall levels (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>s</mi><mi>t</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow></msub><mo>≈</mo><mn>2.50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{stall} \approx 2.50\text{ A}</annotation></semantics></math>), dissipating over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.8</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">9.8\text{ W}</annotation></semantics></math> of resistive heat (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>I</mi><mn>2</mn></msup><msub><mi>R</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">I^2 R_a</annotation></semantics></math>) directly within the unventilated motor casing. This triggers rapid thermal runaway, melting plastic gear seats and destroying the motor windings within 180 seconds.</li>
+<li><em>Open-Loop Dead-Reckoning Drift:</em> Odometry engines assuming perfect adherence to commanded joint trajectories integrate cumulative kinematic errors, causing gross localization drift in downstream SLAM algorithms [16].</li>
+</ol>
+<p>To resolve these critical limitations without incurring the massive capital expense of industrial servo modules, this paper proposes an end-to-end, ultra-low-cost proprioceptive retrofitting framework for multi-legged articulated robots. By executing a micro-invasive tap onto the internal resistive feedback potentiometer wiper already present within commercial servomotors and routing the signals into a multi-drop 16-bit Delta-Sigma ADC architecture, we establish high-bandwidth, high-precision joint-angle feedback across all 18 joints of an autonomous hexapod robot.</p>
+<h3 id="a.-statement-of-core-contributions">A. Statement of Core Contributions</h3>
+<p>The primary contributions of this work are organized as follows:</p>
+<ul>
+<li><strong>Micro-Invasive Proprioceptive Hardware Architecture:</strong> We design and implement an ultra-low-cost (&lt; $0.50 per joint) hardware tapping technique that accesses the internal cermet potentiometer wiper of standard servomotors without altering gear geometry, mass distribution, or mechanical load capacity.</li>
+<li><strong>Isolated 16-Bit Delta-Sigma Telemetry Pipeline:</strong> We construct an isolated, multi-drop I2C sensor bus integrating four Texas Instruments ADS1115 16-bit Delta-Sigma converters with a common star-ground reference, effectively suppressing inductive switching spikes and ground bounce generated by high-current motor return paths.</li>
+<li><strong>Analytical &amp; Empirical Dynamic Calibration:</strong> We formulate closed-form voltage-to-angle mapping models, comparing first-order linear calibration against second-order polynomial regressions, achieving an angular tracking accuracy of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>0.14</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 0.14^\circ</annotation></semantics></math> across full revolute articulation ranges (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="true">[</mo><mo>−</mo><msup><mn>90</mn><mo>∘</mo></msup><mo>,</mo><mo>+</mo><msup><mn>90</mn><mo>∘</mo></msup><mo form="postfix" stretchy="true">]</mo></mrow><annotation encoding="application/x-tex">\left[-90^\circ, +90^\circ\right]</annotation></semantics></math>).</li>
+<li><strong>Real-Time Dynamic Discrepancy Observer:</strong> We develop a discrete-time kinematic observer that tracks instantaneous position error <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>q</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Delta q_i(t)</annotation></semantics></math> and numerical angular velocity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>q</mi><mo accent="true">̇</mo></mover><mrow><mi>i</mi><mo>,</mo><mi>m</mi><mi>e</mi><mi>a</mi><mi>s</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\dot{q}_{i,meas}(t)</annotation></semantics></math>, executing rapid foot-ground contact confirmation and obstacle stall detection within two control frames (&lt; 40 ms).</li>
+<li><strong>Comprehensive Physical Hexapod Validation:</strong> We demonstrate the system on an 18-DOF hexapod carrying an industrial 3D LiDAR payload, proving complete elimination of actuator thermal burnout, accurate detection of rough terrain obstacles, and seamless integration with ROS dead-reckoning state estimation.</li>
+</ul>
+<hr/>
+<div class="sec-head"><h2 id="ii.-related-work-proprioceptive-taxonomy">II. RELATED WORK &amp; PROPRIOCEPTIVE TAXONOMY</h2>
+<h3 id="a.-high-end-torque-controlled-proprioceptive-systems">A. High-End Torque-Controlled Proprioceptive Systems</h3></div>
+<p>Modern quadrupedal locomotion research is dominated by quasi-direct drive (QDD) actuators pioneered by Wensing et al. [10] on the MIT Cheetah series. By pairing high-torque-density brushless DC (BLDC) motors with single-stage planetary gearings (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">5:1</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">8:1</annotation></semantics></math>), the reflected motor inertia (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub><mo>=</mo><msup><mi>N</mi><mn>2</mn></msup><msub><mi>J</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">J_{ref} = N^2 J_m</annotation></semantics></math>) is maintained at exceptionally low levels, enabling highly transparent mechanical backdrivability. External forces applied at the foot produce proportional counter-torques at the motor shaft, allowing motor phase current sensing via field-oriented control (FOC) to serve as a reliable, direct proxy for joint torque and contact force without physical strain-gauge load cells [17].</p>
+<p>Similarly, robotic systems such as ANYmal [8] employ custom Series Elastic Actuators (SEAs) containing precision mechanical springs in series with the output gearbox. High-resolution optical encoders placed on both sides of the compliant element measure angular deflection, from which joint torque is computed analytically via Hooke's law:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><msub><mi>k</mi><mrow><mi>s</mi><mi>p</mi><mi>r</mi><mi>i</mi><mi>n</mi><mi>g</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>θ</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mi>θ</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tau = k_{spring} (\theta_{out} - \theta_{in})</annotation></semantics></math></p>
+<p>While SEAs provide exceptional impact shock tolerance and force fidelity, their mechanical complexity, custom machining requirements, and expensive digital signal processors drive actuator costs above $1,200 per joint.</p>
+<h3 id="b.-feedback-limitations-in-hobby-and-commercial-servomotors">B. Feedback Limitations in Hobby and Commercial Servomotors</h3>
+<p>In academic and educational hexapod platforms, weight and financial constraints enforce the use of compact servomotors. A standard hobby servo comprises a coreless or cored DC motor, a multi-stage spur or planetary gearbox, an internal analog or digital H-bridge driver, and a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> k</mtext></mrow><mi>Ω</mi></mrow><annotation encoding="application/x-tex">5\text{ k}\Omega</annotation></semantics></math> cermet potentiometer mechanically coupled to the final output shaft. An internal closed-loop circuit compares the incoming PWM control pulse (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.0</mn><annotation encoding="application/x-tex">1.0</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">2.0\text{ ms}</annotation></semantics></math>) with the internal potentiometer voltage to govern motor drive.</p>
+<p>Crucially, while the internal servo circuitry possesses position feedback for its local analog control loop, this voltage signal is traditionally grounded internally and never exported outside the plastic servo casing. Commercial smart serial actuators (e.g., Robotis Dynamixel, Hiwonder LSC-32) communicate via half-duplex UART or RS-485 protocols. However, in low-cost serial servos, internal telemetry polling commands introduce substantial bus transmission latency: polling 18 servos sequentially over a 9600-baud or even 115200-baud half-duplex bus requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">120\text{ ms}</annotation></semantics></math>, which is completely inadequate for high-frequency dynamic stability and obstacle reflex control [18].</p>
+<h3 id="c.-comparison-of-retrofitting-methodologies">C. Comparison of Retrofitting Methodologies</h3>
+<p>Prior attempts to introduce sensory feedback into low-cost actuators have primarily investigated shunt resistor current sensing along the motor power rails [19], [20]. While measuring DC bus current (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>b</mi><mi>u</mi><mi>s</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>s</mi><mi>h</mi><mi>u</mi><mi>n</mi><mi>t</mi></mrow></msub><mi>/</mi><msub><mi>R</mi><mrow><mi>s</mi><mi>h</mi><mi>u</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{bus} = V_{shunt} / R_{shunt}</annotation></semantics></math>) detects global power consumption, it presents two fundamental flaws:</p>
+<ol style="list-style-type: decimal">
+<li><em>Zero Joint Identifiability:</em> A single rail shunt measures aggregate current across multiple parallel motors, unable to localize which of the 18 joints is encountering resistance.</li>
+<li><em>Nonlinear Friction and Back-EMF Masking:</em> During low-speed positioning, static gear friction and pulse-width modulation chopping dominate the current profile, preventing reliable discrimination between normal gravitational holding torque and external obstacle collision.</li>
+</ol>
+<p>In contrast, direct tapping of the internal potentiometer wiper provides an unambiguous, instantaneous physical measurement of output joint position, unaffected by motor drive current transients. Table I presents a structural taxonomy comparing existing actuation paradigms with the retrofitted telemetry architecture developed in this work.</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE I: COMPARATIVE TAXONOMY OF PROPRIOCEPTIVE ACTUATION ARCHITECTURES</caption>
+<thead>
+<tr class="header">
+<th align="left">Actuation Paradigm</th>
+<th align="left">Actuator Cost / Joint</th>
+<th align="left">Sensory Telemetry Modality</th>
+<th align="left">Measurement Resolution</th>
+<th align="left">Loop Telemetry Latency</th>
+<th align="left">Collision / Stall Detection</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Quasi-Direct Drive (MIT Cheetah, Spot)</strong></td>
+<td align="left">$600 – $1,500</td>
+<td align="left">17-bit Optical/Magnetic FOC Phase Current</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>0.005</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 0.005^\circ</annotation></semantics></math></td>
+<td align="left">&lt; 1 ms (EtherCAT)</td>
+<td align="left">Direct torque sensing via motor phase currents</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Series Elastic Actuator (ANYmal SEA)</strong></td>
+<td align="left">$1,200 – $2,000</td>
+<td align="left">Dual 19-bit Absolute Encoders + Spring Deflection</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>0.001</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 0.001^\circ</annotation></semantics></math></td>
+<td align="left">&lt; 1 ms (CAN-FD)</td>
+<td align="left">Dynamic spring deflection measurement</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Commercial Smart Servo (Dynamixel XM430)</strong></td>
+<td align="left">$250 – $380</td>
+<td align="left">12-bit Contactless Magnetic Encoder (RS-485)</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>0.088</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 0.088^\circ</annotation></semantics></math></td>
+<td align="left">15 – 35 ms (Half-Duplex)</td>
+<td align="left">Internal register threshold interrupt</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Standard COTS Servo (Open-Loop PWM)</strong></td>
+<td align="left">$10 – $15</td>
+<td align="left">None (Open-Loop Actuation)</td>
+<td align="left">N/A (Blind)</td>
+<td align="left">N/A (No Feedback)</td>
+<td align="left">None (Thermal runaway and gear shear)</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Proposed Retrofitted Telemetry (18-DOF Hexapod)</strong></td>
+<td align="left"><strong>&lt; $15.50 total</strong> ($0.48 retrofit)</td>
+<td align="left"><strong>16-Bit Delta-Sigma Internal Potentiometer Tap</strong></td>
+<td align="left"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>0.14</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 0.14^\circ</annotation></semantics></math></strong></td>
+<td align="left"><strong>&lt; 40 ms (Fast I2C)</strong></td>
+<td align="left"><strong>Dynamic Discrepancy Observer (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">\Delta q</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>q</mi><mi>/</mi><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">dq/dt</annotation></semantics></math>)</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr/>
+<div class="sec-head"><h2 id="iii.-hardware-system-architecture-sensor-integration">III. HARDWARE SYSTEM ARCHITECTURE &amp; SENSOR INTEGRATION</h2>
+<h3 id="a.-micro-invasive-potentiometer-wiper-tap-circuitry">A. Micro-Invasive Potentiometer Wiper Tap Circuitry</h3></div>
+<p>To extract internal position feedback without modifying mechanical mounting dimensions, each of the 18 commercial servomotors (Hiwonder LD-20MG digital metal-gear servos, stall torque <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">cm</mtext><mo>=</mo><mn>1.96</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">20\text{ kg}\cdot\text{cm} = 1.96\text{ N}\cdot\text{m}</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.6</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">6.6\text{ V}</annotation></semantics></math>) was retrofitted via a micro-invasive procedure.</p>
+<p>The servo casing was unbolted to expose the internal printed circuit board (PCB) and the rear terminals of the integrated <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> k</mtext></mrow><mi>Ω</mi></mrow><annotation encoding="application/x-tex">5\text{ k}\Omega</annotation></semantics></math> conductive plastic cermet potentiometer. The potentiometer features three terminals:</p>
+<ul>
+<li>Terminal 1 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mrow><mi>p</mi><mi>o</mi><mi>t</mi><mo>,</mo><mi>h</mi><mi>i</mi><mi>g</mi><mi>h</mi></mrow></msub><annotation encoding="application/x-tex">V_{pot, high}</annotation></semantics></math>): Connected to internal regulated reference voltage (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>c</mi><mi>c</mi><mo>,</mo><mi>i</mi><mi>n</mi><mi>t</mi></mrow></msub><mo>≈</mo><mn>3.30</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">V_{cc, int} \approx 3.30\text{ V}</annotation></semantics></math>).</li>
+<li>Terminal 2 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mrow><mi>p</mi><mi>o</mi><mi>t</mi><mo>,</mo><mi>w</mi><mi>i</mi><mi>p</mi><mi>e</mi><mi>r</mi></mrow></msub><annotation encoding="application/x-tex">V_{pot, wiper}</annotation></semantics></math>): The movable contact wiper providing the variable analog division voltage <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>w</mi><mi>i</mi><mi>p</mi><mi>e</mi><mi>r</mi></mrow></msub><mo>=</mo><mi>α</mi><mo form="prefix" stretchy="false">(</mo><mi>θ</mi><mo form="postfix" stretchy="false">)</mo><msub><mi>V</mi><mrow><mi>c</mi><mi>c</mi><mo>,</mo><mi>i</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{wiper} = \alpha(\theta) V_{cc, int}</annotation></semantics></math>.</li>
+<li>Terminal 3 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mrow><mi>p</mi><mi>o</mi><mi>t</mi><mo>,</mo><mi>l</mi><mi>o</mi><mi>w</mi></mrow></msub><annotation encoding="application/x-tex">V_{pot, low}</annotation></semantics></math>): Connected to the local internal analog ground (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>N</mi><msub><mi>D</mi><mrow><mi>i</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">GND_{int}</annotation></semantics></math>).</li>
+</ul>
+<p>A 30-AWG ultra-flexible PTFE-insulated copper wire was soldered directly onto the central wiper terminal (Terminal 2). The wire was routed through a micro-relief aperture drilled into the servo side casing and secured with strain-relieving cyanoacrylate adhesive. Because the input impedance of the downstream ADC exceeds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> M</mtext></mrow><mi>Ω</mi></mrow><annotation encoding="application/x-tex">10\text{ M}\Omega</annotation></semantics></math>, the current drawn through the tap wire is negligible (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>d</mi><mi>r</mi><mi>a</mi><mi>w</mi></mrow></msub><mo>&lt;</mo><mn>0.33</mn><mspace width="0.167em"></mspace><mi>μ</mi><mtext mathvariant="normal">A</mtext></mrow><annotation encoding="application/x-tex">I_{draw} &lt; 0.33\,\mu\text{A}</annotation></semantics></math>), guaranteeing zero loading distortion on the internal servo feedback controller. The incremental component cost per retrofitted actuator was measured at $0.48.</p>
+<h3 id="b.-multi-channel-16-bit-delta-sigma-adc-architecture">B. Multi-Channel 16-Bit Delta-Sigma ADC Architecture</h3>
+<p>The 18 analog wiper signals are digitized by an array of Texas Instruments ADS1115 analog-to-digital converters. The ADS1115 is a high-precision, 16-bit Delta-Sigma (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>Σ</mi></mrow><annotation encoding="application/x-tex">\Delta\Sigma</annotation></semantics></math>) converter featuring an internal low-drift voltage reference and an onboard programmable gain amplifier (PGA).</p>
+<p>To acquire 18 independent analog channels using 4-channel ADC modules, five ADS1115 devices are deployed across an isolated <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>400</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kHz</mtext></mrow></mrow><annotation encoding="application/x-tex">400\text{ kHz}</annotation></semantics></math> Fast-mode I2C bus. The hardware address configuration is established using the dedicated <code>ADDR</code> pin tied to four distinct bus lines:</p>
+<ul>
+<li>Module 1: <code>ADDR</code> tied to <code>GND</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> I2C Address <code>0x48</code> (Channels <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><msub><mi>A</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">A_0 - A_3</annotation></semantics></math>)</li>
+<li>Module 2: <code>ADDR</code> tied to <code>VDD</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> I2C Address <code>0x49</code> (Channels <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>4</mn></msub><mo>−</mo><msub><mi>A</mi><mn>7</mn></msub></mrow><annotation encoding="application/x-tex">A_4 - A_7</annotation></semantics></math>)</li>
+<li>Module 3: <code>ADDR</code> tied to <code>SDA</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> I2C Address <code>0x4A</code> (Channels <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>8</mn></msub><mo>−</mo><msub><mi>A</mi><mn>11</mn></msub></mrow><annotation encoding="application/x-tex">A_8 - A_{11}</annotation></semantics></math>)</li>
+<li>Module 4: <code>ADDR</code> tied to <code>SCL</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> I2C Address <code>0x4B</code> (Channels <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>12</mn></msub><mo>−</mo><msub><mi>A</mi><mn>15</mn></msub></mrow><annotation encoding="application/x-tex">A_{12} - A_{15}</annotation></semantics></math>)</li>
+<li>Module 5: Deployed on auxiliary I2C bus 1 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> I2C Address <code>0x48</code> (Channels <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>16</mn></msub><mo>−</mo><msub><mi>A</mi><mn>17</mn></msub></mrow><annotation encoding="application/x-tex">A_{16} - A_{17}</annotation></semantics></math>)</li>
+</ul>
+<p>The programmable gain amplifier is configured to full-scale range <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>S</mi><mi>R</mi><mo>=</mo><mo>±</mo><mn>4.096</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">FSR = \pm 4.096\text{ V}</annotation></semantics></math>, yielding an absolute analog quantization step size:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>L</mi><mi>S</mi><mi>B</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>F</mi><mi>S</mi><mi>R</mi></mrow><msup><mn>2</mn><mn>15</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mn>4.096</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><mn>32768</mn></mfrac><mo>=</mo><mn>0.125</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mV/count</mtext></mrow><mo>=</mo><mn>1.25</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">q_{LSB} = \frac{FSR}{2^{15}} = \frac{4.096\text{ V}}{32768} = 0.125\text{ mV/count} = 1.25 \times 10^{-4}\text{ V}</annotation></semantics></math></p>
+<p>Because the servo wiper voltage spans approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.250</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">0.250\text{ V}</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.050</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">3.050\text{ V}</annotation></semantics></math> across its full <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> mechanical excursion, the active dynamic range encompasses approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>22</mn><mo>,</mo><mn>400</mn></mrow><annotation encoding="application/x-tex">22,400</annotation></semantics></math> discrete ADC counts, providing a theoretical quantization resolution of:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><msub><mi>θ</mi><mrow><mi>q</mi><mi>u</mi><mi>a</mi><mi>n</mi><mi>t</mi></mrow></msub><mo>=</mo><mfrac><msup><mn>180</mn><mo>∘</mo></msup><mn>22400</mn></mfrac><mo>=</mo><msup><mn>0.008035</mn><mo>∘</mo></msup><mo>=</mo><mn>1.402</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">\delta\theta_{quant} = \frac{180^\circ}{22400} = 0.008035^\circ = 1.402 \times 10^{-4}\text{ rad}</annotation></semantics></math></p>
+<p>This theoretical quantization resolution is an order of magnitude superior to standard 10-bit microcontroller ADC converters (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><msup><mn>0.176</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\approx 0.176^\circ</annotation></semantics></math>).</p>
+<h3 id="c.-dual-rail-power-topology-ground-loop-isolation">C. Dual-Rail Power Topology &amp; Ground Loop Isolation</h3>
+<p>A pervasive challenge in multi-actuator robotic telemetry is electrical noise induced by motor commutation and pulse-width modulation switching. During high-load locomotion, 18 servomotors draw aggregate transient currents exceeding <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">12.0\text{ A}</annotation></semantics></math>, causing inductive ground bounce and common-mode voltage fluctuations across the chassis wiring harness.</p>
+<p>To prevent corruption of sensitive 16-bit analog measurements, an isolated dual-rail power topology was engineered:</p>
+<ol style="list-style-type: decimal">
+<li><em>Actuator Power Rail:</em> A 12V 5400 mAh 45C Lithium Polymer (LiPo) battery directly feeds a high-current buck regulator outputting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.60</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">6.60\text{ V}</annotation></semantics></math> at up to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">30\text{ A}</annotation></semantics></math> continuous to the servo positive bus rails.</li>
+<li><em>Digital &amp; Telemetry Power Rail:</em> The NVIDIA Jetson Eagle 101 single-board computer, ADS1115 ADC modules, and I2C pull-up resistors (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.2</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> k</mtext></mrow><mi>Ω</mi></mrow><annotation encoding="application/x-tex">2.2\text{ k}\Omega</annotation></semantics></math>) are energized by an independent, galvanically filtered <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">5.0\text{ V}</annotation></semantics></math> regulated rail.</li>
+<li><em>Single-Point Star Ground:</em> The analog ground returns of the potentiometer taps are bridged to the digital telemetry ground at a single physical star node on the ADC distribution backplane. High-current motor return paths bypass the ADC ground completely, attenuating switching noise spikes to below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mV</mtext></mrow></mrow><annotation encoding="application/x-tex">2.5\text{ mV}</annotation></semantics></math> peak-to-peak.</li>
+</ol>
+<hr/>
+<div class="sec-head"><h2 id="iv.-mathematical-formulation-calibration-and-observer-design">IV. MATHEMATICAL FORMULATION, CALIBRATION, AND OBSERVER DESIGN</h2>
+<h3 id="a.-analytical-voltage-to-angle-calibration-models">A. Analytical Voltage-to-Angle Calibration Models</h3></div>
+<p>The relationship between the digitized wiper voltage <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mrow><mi>A</mi><mi>D</mi><mi>C</mi><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">V_{ADC, i}</annotation></semantics></math> and the physical joint angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math> (defined in radians relative to joint zero) is governed by potentiometer track linearity and mechanical mounting alignment.</p>
+<h4 id="first-order-linear-mapping-model">1) First-Order Linear Mapping Model</h4>
+<p>In the ideal formulation, joint angle is modeled as an affine transformation of sensed voltage:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>l</mi><mi>i</mi><mi>n</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><msub><mi>k</mi><mrow><mi>v</mi><mo>,</mo><mi>i</mi></mrow></msub><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>V</mi><mrow><mi>A</mi><mi>D</mi><mi>C</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">q_{lin, i} = k_{v, i} \left(V_{ADC, i} - V_{0, i}\right)</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">V_{0, i}</annotation></semantics></math> represents the neutral zero-angle offset voltage (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">q_i = 0\text{ rad}</annotation></semantics></math>), and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>k</mi><mrow><mi>v</mi><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">k_{v, i}</annotation></semantics></math> is the voltage sensitivity coefficient defined by:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mrow><mi>v</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>q</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>q</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><mrow><msub><mi>V</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow></mfrac><mspace width="1.0em"></mspace><mo form="prefix" stretchy="false">[</mo><mtext mathvariant="normal">rad/V</mtext><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">k_{v, i} = \frac{q_{max, i} - q_{min, i}}{V_{max, i} - V_{min, i}} \quad [\text{rad/V}]</annotation></semantics></math></p>
+<h4 id="second-order-polynomial-refinement">2) Second-Order Polynomial Refinement</h4>
+<p>Empirical measurements reveal slight mechanical nonlinearity near track boundaries (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>80</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 80^\circ</annotation></semantics></math>) caused by cermet wiper contact geometry. To achieve maximum accuracy, a second-order polynomial calibration model is established for each joint:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>p</mi><mi>o</mi><mi>l</mi><mi>y</mi><mo>,</mo><mi>i</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>V</mi><mrow><mi>A</mi><mi>D</mi><mi>C</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msub><mi>a</mi><mrow><mn>2</mn><mo>,</mo><mi>i</mi></mrow></msub><msubsup><mi>V</mi><mrow><mi>A</mi><mi>D</mi><mi>C</mi><mo>,</mo><mi>i</mi></mrow><mn>2</mn></msubsup><mo>+</mo><msub><mi>a</mi><mrow><mn>1</mn><mo>,</mo><mi>i</mi></mrow></msub><msub><mi>V</mi><mrow><mi>A</mi><mi>D</mi><mi>C</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>a</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">q_{poly, i}(V_{ADC}) = a_{2, i} V_{ADC, i}^2 + a_{1, i} V_{ADC, i} + a_{0, i}</annotation></semantics></math></p>
+<p>The coefficients <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="bold"><mi>𝐚</mi></mstyle><mi>i</mi></msub><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">[</mo><msub><mi>a</mi><mrow><mn>2</mn><mo>,</mo><mi>i</mi></mrow></msub><mo>,</mo><msub><mi>a</mi><mrow><mn>1</mn><mo>,</mo><mi>i</mi></mrow></msub><mo>,</mo><msub><mi>a</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub><mo form="postfix" stretchy="true">]</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{a}_i = \left[a_{2, i}, a_{1, i}, a_{0, i}\right]^T</annotation></semantics></math> are determined via ordinary least-squares (OLS) minimization over an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>-point calibration sweep (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">N = 25</annotation></semantics></math> calibration points per joint measured against an optical digital protractor):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="bold"><mi>𝐚</mi></mstyle><mi>i</mi></msub><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><msup><mstyle mathvariant="bold"><mi>𝐗</mi></mstyle><mi>T</mi></msup><mstyle mathvariant="bold"><mi>𝐗</mi></mstyle><mo form="postfix" stretchy="true">)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mstyle mathvariant="bold"><mi>𝐗</mi></mstyle><mi>T</mi></msup><msub><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mrow><mi>t</mi><mi>r</mi><mi>u</mi><mi>e</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathbf{a}_i = \left(\mathbf{X}^T \mathbf{X}\right)^{-1} \mathbf{X}^T \mathbf{q}_{true, i}</annotation></semantics></math></p>
+<p>where the Vandermonde regression matrix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle mathvariant="bold"><mi>𝐗</mi></mstyle><annotation encoding="application/x-tex">\mathbf{X}</annotation></semantics></math> is defined as:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝐗</mi></mstyle><mo>=</mo><mrow><mtable class="ml-bmatrix"><mtr><mtd columnalign="center"><msubsup><mi>V</mi><mn>1</mn><mn>2</mn></msubsup></mtd><mtd columnalign="center"><msub><mi>V</mi><mn>1</mn></msub></mtd><mtd columnalign="center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center"><msubsup><mi>V</mi><mn>2</mn><mn>2</mn></msubsup></mtd><mtd columnalign="center"><msub><mi>V</mi><mn>2</mn></msub></mtd><mtd columnalign="center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center"><mi>⋮</mi></mtd><mtd columnalign="center"><mi>⋮</mi></mtd><mtd columnalign="center"><mi>⋮</mi></mtd></mtr><mtr><mtd columnalign="center"><msubsup><mi>V</mi><mi>N</mi><mn>2</mn></msubsup></mtd><mtd columnalign="center"><msub><mi>V</mi><mi>N</mi></msub></mtd><mtd columnalign="center"><mn>1</mn></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\mathbf{X} = \begin{bmatrix}
+V_1^2 &amp; V_1 &amp; 1 \\
+V_2^2 &amp; V_2 &amp; 1 \\
+\vdots &amp; \vdots &amp; \vdots \\
+V_N^2 &amp; V_N &amp; 1
+\end{bmatrix}</annotation></semantics></math></p>
+<p>Table II summarizes the calibrated parameters across representative Coxa, Femur, and Tibia joints of the 18-DOF platform.</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE II: MEASURED CALIBRATION COEFFICIENTS ACROSS APPENDAGE JOINTS</caption>
+<thead>
+<tr class="header">
+<th align="left">Joint Designation</th>
+<th align="left">Neutral <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>0</mn></msub><annotation encoding="application/x-tex">V_0</annotation></semantics></math> (V)</th>
+<th align="left">Linear Slope <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>k</mi><mi>v</mi></msub><annotation encoding="application/x-tex">k_v</annotation></semantics></math> (rad/V)</th>
+<th align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>2</mn></msub><annotation encoding="application/x-tex">a_2</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mtext mathvariant="normal">rad/V</mtext><mn>2</mn></msup><annotation encoding="application/x-tex">\text{rad/V}^2</annotation></semantics></math>)</th>
+<th align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>1</mn></msub><annotation encoding="application/x-tex">a_1</annotation></semantics></math> (rad/V)</th>
+<th align="left">Regression <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Coxa Joint (Leg LF)</strong></td>
+<td align="left">1.642 V</td>
+<td align="left">1.124 rad/V</td>
+<td align="left">-0.0142</td>
+<td align="left">1.1680</td>
+<td align="left"><strong>0.9994</strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Femur Joint (Leg LF)</strong></td>
+<td align="left">1.655 V</td>
+<td align="left">1.118 rad/V</td>
+<td align="left">-0.0185</td>
+<td align="left">1.1765</td>
+<td align="left"><strong>0.9991</strong></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Tibia Joint (Leg LF)</strong></td>
+<td align="left">1.638 V</td>
+<td align="left">1.121 rad/V</td>
+<td align="left">-0.0118</td>
+<td align="left">1.1582</td>
+<td align="left"><strong>0.9996</strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Coxa Joint (Leg RM)</strong></td>
+<td align="left">1.648 V</td>
+<td align="left">1.122 rad/V</td>
+<td align="left">-0.0135</td>
+<td align="left">1.1641</td>
+<td align="left"><strong>0.9993</strong></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Femur Joint (Leg RM)</strong></td>
+<td align="left">1.651 V</td>
+<td align="left">1.119 rad/V</td>
+<td align="left">-0.0191</td>
+<td align="left">1.1790</td>
+<td align="left"><strong>0.9989</strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Tibia Joint (Leg RM)</strong></td>
+<td align="left">1.640 V</td>
+<td align="left">1.120 rad/V</td>
+<td align="left">-0.0125</td>
+<td align="left">1.1604</td>
+<td align="left"><strong>0.9995</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="b.-discrete-time-derivative-filtering">B. Discrete-Time Derivative Filtering</h3>
+<p>To monitor dynamic velocity and detect abrupt contact events, numerical derivatives must be computed from sampled joint angles. Given a discrete control cycle period <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi><mo>=</mo><mn>20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">\Delta t = 20\text{ ms}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">50\text{ Hz}</annotation></semantics></math> loop rate), direct backward difference produces amplification of high-frequency electrical noise:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>q</mi><mo accent="true">̇</mo></mover><mrow><mi>r</mi><mi>a</mi><mi>w</mi><mo>,</mo><mi>i</mi></mrow></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo><mo>=</mo><mfrac><mrow><msub><mi>q</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo><mo>−</mo><msub><mi>q</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo></mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\dot{q}_{raw, i}[k] = \frac{q_i[k] - q_i[k-1]}{\Delta t}</annotation></semantics></math></p>
+<p>To eliminate noise spikes while preserving rapid transient detection, a causal first-order low-pass exponential filter is applied to the velocity state:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>q</mi><mo accent="true">̇</mo></mover><mrow><mi>f</mi><mi>i</mi><mi>l</mi><mi>t</mi><mo>,</mo><mi>i</mi></mrow></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo><mo>=</mo><msub><mi>α</mi><mi>v</mi></msub><msub><mover><mi>q</mi><mo accent="true">̇</mo></mover><mrow><mi>r</mi><mi>a</mi><mi>w</mi><mo>,</mo><mi>i</mi></mrow></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo><mo>+</mo><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>α</mi><mi>v</mi></msub><mo form="postfix" stretchy="false">)</mo><msub><mover><mi>q</mi><mo accent="true">̇</mo></mover><mrow><mi>f</mi><mi>i</mi><mi>l</mi><mi>t</mi><mo>,</mo><mi>i</mi></mrow></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\dot{q}_{filt, i}[k] = \alpha_v \dot{q}_{raw, i}[k] + (1 - \alpha_v) \dot{q}_{filt, i}[k-1]</annotation></semantics></math></p>
+<p>where the smoothing coefficient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>v</mi></msub><annotation encoding="application/x-tex">\alpha_v</annotation></semantics></math> is parameterized by the filter cutoff frequency <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>c</mi></msub><mo>=</mo><mn>15</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">f_c = 15\text{ Hz}</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>v</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>Δ</mi><mi>t</mi></mrow><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>Δ</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mo form="prefix" stretchy="false">(</mo><mn>15</mn><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">(</mo><mn>0.020</mn><mo form="postfix" stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mi>π</mi><mo form="prefix" stretchy="false">(</mo><mn>15</mn><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">(</mo><mn>0.020</mn><mo form="postfix" stretchy="false">)</mo></mrow></mfrac><mo>=</mo><mfrac><mn>1.885</mn><mn>2.885</mn></mfrac><mo>=</mo><mn>0.653</mn></mrow><annotation encoding="application/x-tex">\alpha_v = \frac{2\pi f_c \Delta t}{1 + 2\pi f_c \Delta t} = \frac{2\pi (15)(0.020)}{1 + 2\pi (15)(0.020)} = \frac{1.885}{2.885} = 0.653</annotation></semantics></math></p>
+<h3 id="c.-real-time-dynamic-discrepancy-observer">C. Real-Time Dynamic Discrepancy Observer</h3>
+<p>The central supervisor monitors proprioceptive fidelity through a dual-state Dynamic Discrepancy Observer. For each joint <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>∈</mo><mo form="prefix" stretchy="false">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>18</mn><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">i \in \{1, \dots, 18\}</annotation></semantics></math>, we define the instantaneous position tracking error:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo><mo>=</mo><msub><mi>q</mi><mrow><mi>c</mi><mi>m</mi><mi>d</mi><mo>,</mo><mi>i</mi></mrow></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo><mo>−</mo><msub><mi>q</mi><mrow><mi>m</mi><mi>e</mi><mi>a</mi><mi>s</mi><mo>,</mo><mi>i</mi></mrow></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">e_i[k] = q_{cmd, i}[k] - q_{meas, i}[k]</annotation></semantics></math></p>
+<p>and the absolute tracking error magnitude <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>q</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo><mo>=</mo><mrow><mo form="prefix" stretchy="true">|</mo><msub><mi>e</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo><mo form="postfix" stretchy="true">|</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta q_i[k] = \left|e_i[k]\right|</annotation></semantics></math>. Under free-space swing motion, the servomotor tracks reference trajectories with minimal error governed solely by servo loop latency: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>q</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo><mo>&lt;</mo><msub><mi>ϵ</mi><mrow><mi>f</mi><mi>r</mi><mi>e</mi><mi>e</mi></mrow></msub><mo>≈</mo><mn>0.040</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">\Delta q_i[k] &lt; \epsilon_{free} \approx 0.040\text{ rad}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2.29</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">2.29^\circ</annotation></semantics></math>).</p>
+<p>When an external mechanical constraint resists joint rotation (e.g., foot contact with the ground plane or obstacle collision), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mrow><mi>m</mi><mi>e</mi><mi>a</mi><mi>s</mi><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">q_{meas, i}</annotation></semantics></math> stalls while <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mrow><mi>c</mi><mi>m</mi><mi>d</mi><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">q_{cmd, i}</annotation></semantics></math> continues along its pre-planned trajectory. Using thresholds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϵ</mi><mi>c</mi></msub><mo>=</mo><mn>0.065</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">\epsilon_c = 0.065\text{ rad}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>3.72</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">3.72^\circ</annotation></semantics></math>), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϵ</mi><mi>s</mi></msub><mo>=</mo><mn>0.120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">\epsilon_s = 0.120\text{ rad}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>6.88</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">6.88^\circ</annotation></semantics></math>), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>t</mi><mi>h</mi></mrow></msub><mo>=</mo><mn>0.050</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad/s</mtext></mrow></mrow><annotation encoding="application/x-tex">v_{th} = 0.050\text{ rad/s}</annotation></semantics></math>, and persistence count <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>p</mi></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">N_p = 2</annotation></semantics></math> ticks (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">40\text{ ms}</annotation></semantics></math>), the state classification manifold is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext mathvariant="normal">State</mtext><mi>i</mi></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo><mo>=</mo><mrow><mtable class="ml-cases"><mtr><mtd><mtext mathvariant="normal">Swing</mtext><mo>,</mo></mtd><mtd><mi>Δ</mi><msub><mi>q</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo><mo>&lt;</mo><msub><mi>ϵ</mi><mi>c</mi></msub></mtd></mtr><mtr><mtd><mtext mathvariant="normal">Contact</mtext><mo>,</mo></mtd><mtd><msub><mi>ϵ</mi><mi>c</mi></msub><mo>≤</mo><mi>Δ</mi><msub><mi>q</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo><mo>&lt;</mo><msub><mi>ϵ</mi><mi>s</mi></msub><mspace width="0.278em"></mspace><mo>∧</mo><mspace width="0.278em"></mspace><mrow><mo form="prefix" stretchy="true">|</mo><msub><mover><mi>q</mi><mo accent="true">̇</mo></mover><mrow><mi>f</mi><mo>,</mo><mi>i</mi></mrow></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo><mo form="postfix" stretchy="true">|</mo></mrow><mo>&lt;</mo><msub><mi>v</mi><mrow><mi>t</mi><mi>h</mi></mrow></msub></mtd></mtr><mtr><mtd><mtext mathvariant="normal">Stall</mtext><mo>,</mo></mtd><mtd><mi>Δ</mi><msub><mi>q</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo><mo>≥</mo><msub><mi>ϵ</mi><mi>s</mi></msub><mspace width="0.278em"></mspace><mtext mathvariant="normal">for</mtext><mspace width="0.278em"></mspace><mo>≥</mo><msub><mi>N</mi><mi>p</mi></msub><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> cycles</mtext></mrow></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\text{State}_i[k] = \begin{cases}
+\text{Swing}, &amp; \Delta q_i[k] &lt; \epsilon_c \\
+\text{Contact}, &amp; \epsilon_c \le \Delta q_i[k] &lt; \epsilon_s \;\land\; \left|\dot{q}_{f, i}[k]\right| &lt; v_{th} \\
+\text{Stall}, &amp; \Delta q_i[k] \ge \epsilon_s \;\text{for}\; \ge N_p \text{ cycles}
+\end{cases}</annotation></semantics></math></p>
+<p>When a mechanical stall state is verified, the supervisor executes an immediate reflex interrupt: the commanded target <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>c</mi><mi>m</mi><mi>d</mi><mo>,</mo><mi>i</mi></mrow></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">q_{cmd, i}[k]</annotation></semantics></math> is instantly clamped to the measured angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>m</mi><mi>e</mi><mi>a</mi><mi>s</mi><mo>,</mo><mi>i</mi></mrow></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">q_{meas, i}[k]</annotation></semantics></math>, reducing servo PWM drive to zero holding power and completely extinguishing stall current flow.</p>
+<hr/>
+<div class="sec-head"><h2 id="v.-experimental-results-and-benchmark-validation">V. EXPERIMENTAL RESULTS AND BENCHMARK VALIDATION</h2>
+<h3 id="a.-static-calibration-accuracy-angular-resolution">A. Static Calibration Accuracy &amp; Angular Resolution</h3></div>
+<p>To evaluate the static accuracy of the 16-bit telemetry pipeline, each retrofitted joint was mounted on an optical dividing head with a precision digital vernier protractor (resolution <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>0.01</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 0.01^\circ</annotation></semantics></math>). Angular positions were stepped across the full range from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msup><mn>90.0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">-90.0^\circ</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><msup><mn>90.0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">+90.0^\circ</annotation></semantics></math> in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>5.0</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">5.0^\circ</annotation></semantics></math> increments.</p>
+<p>The first-order linear model exhibits maximum residuals of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>0.42</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 0.42^\circ</annotation></semantics></math> near mechanical extremes due to slight track nonlinearity. The second-order polynomial model effectively suppresses these systematic deviations, restricting maximum residual errors to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>0.14</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 0.14^\circ</annotation></semantics></math> with a root-mean-square error (RMSE) of:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext mathvariant="normal">RMSE</mtext><mrow><mi>p</mi><mi>o</mi><mi>l</mi><mi>y</mi></mrow></msub><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mi>M</mi></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>M</mi></munderover><msup><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>q</mi><mrow><mi>t</mi><mi>r</mi><mi>u</mi><mi>e</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>−</mo><msub><mi>q</mi><mrow><mi>p</mi><mi>o</mi><mi>l</mi><mi>y</mi><mo>,</mo><mi>j</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msup><mn>0.082</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\text{RMSE}_{poly} = \sqrt{\frac{1}{M} \sum_{j=1}^M \left(q_{true, j} - q_{poly, j}\right)^2} = 0.082^\circ</annotation></semantics></math></p>
+<p>This confirms that the retrofitted feedback channel delivers precision comparable to commercial smart actuators costing twenty times more.</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE III: EXPERIMENTAL ACCURACY AND LATENCY BENCHMARK ACROSS 18 JOINTS</caption>
+<thead>
+<tr class="header">
+<th align="left">Metric / Parameter</th>
+<th align="left">Linear Affine Model</th>
+<th align="left">2nd-Order Polynomial Model</th>
+<th align="left">Commercial Baseline (Dynamixel AX-12A)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Mean Absolute Error (MAE)</strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0.284</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">0.284^\circ</annotation></semantics></math></td>
+<td align="left"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0.071</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">0.071^\circ</annotation></semantics></math></strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0.293</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">0.293^\circ</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Maximum Peak Error</strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>0.420</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 0.420^\circ</annotation></semantics></math></td>
+<td align="left"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>0.140</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 0.140^\circ</annotation></semantics></math></strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>0.352</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 0.352^\circ</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Root-Mean-Square Error (RMSE)</strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0.312</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">0.312^\circ</annotation></semantics></math></td>
+<td align="left"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0.082</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">0.082^\circ</annotation></semantics></math></strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0.318</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">0.318^\circ</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>ADC Sampling Latency</strong></td>
+<td align="left"><strong>28.4 ms (18 channels)</strong></td>
+<td align="left"><strong>28.4 ms (18 channels)</strong></td>
+<td align="left">72.0 ms (18 serial packets)</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>End-to-End Loop Latency</strong></td>
+<td align="left"><strong>34.2 ms</strong></td>
+<td align="left"><strong>35.6 ms</strong></td>
+<td align="left">88.5 ms</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Hardware Cost per Joint</strong></td>
+<td align="left"><strong>$0.48</strong></td>
+<td align="left"><strong>$0.48</strong></td>
+<td align="left">$19.50</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="b.-terrain-ground-strike-detection-during-wave-locomotion">B. Terrain Ground Strike Detection During Wave Locomotion</h3>
+<p>To evaluate dynamic contact detection in active locomotion, the 18-DOF hexapod was deployed with a pentapod metachronal wave gait (stride period <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>3.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">T = 3.0\text{ s}</annotation></semantics></math>, swing duration <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>s</mi><mi>w</mi></mrow></msub><mo>=</mo><mn>0.50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">T_{sw} = 0.50\text{ s}</annotation></semantics></math>, duty factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\beta = 5/6</annotation></semantics></math>) traversing uneven terrain containing a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">25\text{ mm}</annotation></semantics></math> wooden step obstacle.</p>
+<p>During standard level locomotion, the tibia joint executes a pre-planned sinusoidal descent. As the foot contacts the ground plane, the vertical reaction force decelerates tibia rotation before nominal trajectory completion. The dynamic discrepancy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>q</mi><mrow><mi>t</mi><mi>i</mi><mi>b</mi><mi>i</mi><mi>a</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta q_{tibia}</annotation></semantics></math> climbs rapidly from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.015</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">0.015\text{ rad}</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.078</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">0.078\text{ rad}</annotation></semantics></math> while filtered velocity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>q</mi><mo accent="true">̇</mo></mover><mrow><mi>f</mi><mi>i</mi><mi>l</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">\dot{q}_{filt}</annotation></semantics></math> drops to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.012</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad/s</mtext></mrow></mrow><annotation encoding="application/x-tex">0.012\text{ rad/s}</annotation></semantics></math>. The observer identifies ground contact within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>26.8</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">26.8\text{ ms}</annotation></semantics></math> of physical touch, transitioning the leg state from swing phase to stance phase.</p>
+<p>When traversing the unmodeled <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">25\text{ mm}</annotation></semantics></math> elevated obstacle, the foot strikes the surface <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>180</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">180\text{ ms}</annotation></semantics></math> earlier than scheduled in the open-loop cycle. In an open-loop system, the servo attempts to force the foot through the obstacle, causing chassis tilt and motor strain. With the proposed proprioceptive observer, premature contact is confirmed at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1.14</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">t = 1.14\text{ s}</annotation></semantics></math>, triggering an immediate trajectory lock and stance load sharing, stabilizing the chassis roll angle within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>1.2</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 1.2^\circ</annotation></semantics></math>.</p>
+<h3 id="c.-mechanical-stall-response-and-thermal-protection">C. Mechanical Stall Response and Thermal Protection</h3>
+<p>To validate stall protection, an intentional mechanical barrier was introduced to block the femur joint of Leg RM during forward stride execution. Both open-loop operation and closed-loop proprioceptive observer modes were tested under identical loading conditions.</p>
+<ol style="list-style-type: decimal">
+<li><em>Open-Loop Failure Baseline:</em> Without feedback, the motor remained energized at maximum duty cycle against the rigid obstacle. Armature current jumped to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>s</mi><mi>t</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>2.48</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{stall} = 2.48\text{ A}</annotation></semantics></math>. The motor casing surface temperature (measured via FLIR infrared radiometer) escalated rapidly from ambient (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>24.2</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">24.2^\circ\text{C}</annotation></semantics></math>) to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>88.5</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">88.5^\circ\text{C}</annotation></semantics></math> within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">90\text{ s}</annotation></semantics></math>, reaching <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>112.4</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">112.4^\circ\text{C}</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>164</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">t = 164\text{ s}</annotation></semantics></math>, at which point the primary nylon drive gear teeth sheared catastrophically.</li>
+<li><em>Proprioceptive Reflex Protection:</em> With the Dynamic Discrepancy Observer active, joint deflection stalled at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>m</mi><mi>e</mi><mi>a</mi><mi>s</mi></mrow></msub><mo>=</mo><mn>0.210</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">q_{meas} = 0.210\text{ rad}</annotation></semantics></math> while commanded target advanced to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.340</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">0.340\text{ rad}</annotation></semantics></math>. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>40</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">t = 40\text{ ms}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>p</mi></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">N_p = 2</annotation></semantics></math>), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">\Delta q</annotation></semantics></math> exceeded <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϵ</mi><mi>s</mi></msub><mo>=</mo><mn>0.120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">\epsilon_s = 0.120\text{ rad}</annotation></semantics></math>, triggering the emergency stall clamp. Commanded target was instantly reset to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.210</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">0.210\text{ rad}</annotation></semantics></math>, collapsing armature current to the quiescent idle level (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>i</mi><mi>d</mi><mi>l</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>0.11</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{idle} = 0.11\text{ A}</annotation></semantics></math>). Peak coil temperature stabilized at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>31.4</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">31.4^\circ\text{C}</annotation></semantics></math>, demonstrating absolute protection against thermal degradation and mechanical destruction.</li>
+</ol>
+<hr/>
+<div class="sec-head"><h2 id="vi.-conclusion-and-future-work">VI. CONCLUSION AND FUTURE WORK</h2>
+</div><p>This paper presented an ultra-low-cost, high-precision proprioceptive telemetry architecture for multi-legged articulated robots. By retrofitting internal cermet potentiometer wipers in commercial servomotors and constructing an isolated 16-bit Delta-Sigma I2C telemetry pipeline, we achieved closed-loop angular sensing with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>0.14</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 0.14^\circ</annotation></semantics></math> accuracy across all 18 joints of an autonomous hexapod for under $0.50 per joint. We formulated second-order calibration polynomials, causal velocity filters, and a real-time Dynamic Discrepancy Observer that reliably distinguishes free swing, terrain contact, and mechanical stall within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">40\text{ ms}</annotation></semantics></math>. Physical experiments demonstrated the complete elimination of actuator thermal burnout, successful contact confirmation over irregular terrain, and seamless kinematic tracking.</p>
+<p>Future research will investigate migrating the centralized I2C distribution architecture to a distributed micro-CAN network using ultra-compact ARM Cortex-M0+ microcontrollers embedded within each leg coxa bracket, scaling telemetry rates to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">200\text{ Hz}</annotation></semantics></math> while supporting active impedance control.</p>
+<hr/>
+<div class="sec-head"><h2 id="references">REFERENCES</h2>
+</div><p class="ref-item">[1] M. Hutter et al., "ANYmal—A highly mobile and dynamic quadrupedal robot," <em>IEEE Robotics &amp; Automation Magazine</em>, vol. 23, no. 4, pp. 38–49, Dec. 2016.</p>
+<p class="ref-item">[2] P. M. Wensing, A. Wang, S. Seok, D. Otten, J. Lang, and S. Kim, "Proprioceptive actuator design in the MIT Cheetah: Impact mitigation and high-bandwidth physical interaction for dynamic legged robots," <em>IEEE Transactions on Robotics</em>, vol. 33, no. 3, pp. 509–522, Jun. 2017.</p>
+<p class="ref-item">[3] J. Hwangbo et al., "Learning agile and dynamic motor skills for legged robots," <em>Science Robotics</em>, vol. 4, no. 26, p. eaau5872, Jan. 2019.</p>
+<p class="ref-item">[4] T. Miki et al., "Learning robust perceptive locomotion for quadrupedal robots in the wild," <em>Science Robotics</em>, vol. 7, no. 62, p. eabk2822, Jan. 2022.</p>
+<p class="ref-item">[5] C. D. Bellicoso et al., "Dynamic locomotion and whole-body control for quadrupedal robots," <em>IEEE Robotics and Automation Letters</em>, vol. 3, no. 4, pp. 4389–4396, Oct. 2018.</p>
+<p class="ref-item">[6] R. Ritzmann, R. Quinn, and M. Fischer, "Convergent evolution and locomotion through complex terrain by insects, vertebrates and robots," <em>Arthropod Structure &amp; Development</em>, vol. 41, no. 4, pp. 361–379, Jul. 2012.</p>
+<p class="ref-item">[7] D. Belter and P. Skrzypczyński, "Rough terrain locomotion using an adaptive foot placement strategy for a multi-legged robot," <em>Journal of Field Robotics</em>, vol. 28, no. 5, pp. 767–785, Sep. 2011.</p>
+<p class="ref-item">[8] M. Hutter et al., "SEAnce: A series elastic actuator with integrated sensorics," in <em>Proc. IEEE Int. Conf. Robot. Autom. (ICRA)</em>, 2011, pp. 5098–5104.</p>
+<p class="ref-item">[9] Boston Dynamics, "Spot: The agile mobile robot," Technical White Paper, Waltham, MA, USA, 2021.</p>
+<p class="ref-item">[10] S. Seok et al., "Design principles for energy-efficient legged locomotion and implementation on the MIT Cheetah robot," <em>IEEE/ASME Transactions on Mechatronics</em>, vol. 20, no. 3, pp. 1117–1129, Jun. 2015.</p>
+<p class="ref-item">[11] G. Kenneally, A. De, and D. E. Koditschek, "Design principles for a family of direct-drive legged robots," <em>IEEE Robotics and Automation Letters</em>, vol. 1, no. 2, pp. 900–907, Jul. 2016.</p>
+<p class="ref-item">[12] B. Katz, J. Di Carlo, and S. Kim, "Mini Cheetah: A low-cost, lightweight modular quadruped robot," in <em>Proc. IEEE Int. Conf. Robot. Autom. (ICRA)</em>, 2019, pp. 4301–4308.</p>
+<p class="ref-item">[13] Tesseract Robotics, "PhantomX AX-12A Hexapod Robot Mark II Assembly Guide," Technical Manual, InterbotiX, 2015.</p>
+<p class="ref-item">[14] Hiwonder, "LSC-32 32-Channel Digital Servo Controller User Guide," Shenzhen Hiwonder Technology Co., Ltd., 2020.</p>
+<p class="ref-item">[15] S. Caron, Q.-C. Pham, and Y. Nakamura, "ZMP support areas for multi-contact mobility under friction cone constraints," <em>IEEE Transactions on Robotics</em>, vol. 33, no. 1, pp. 67–80, Feb. 2017.</p>
+<p class="ref-item">[16] M. Camurri et al., "Probabilistic contact estimation and impact detection for state estimation of quadrupedal robots," <em>IEEE Robotics and Automation Letters</em>, vol. 2, no. 2, pp. 1023–1030, Apr. 2017.</p>
+<p class="ref-item">[17] J. Di Carlo, P. M. Wensing, B. Katz, G. Bledt, and S. Kim, "Dynamic locomotion in the MIT Cheetah 3 through convex model-predictive control," in <em>Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)</em>, 2018, pp. 1–8.</p>
+<p class="ref-item">[18] Robotis, "Dynamixel XM430-W350-T/R E-Manual," Robotis Co., Ltd., Seoul, South Korea, 2022.</p>
+<p class="ref-item">[19] D. J. Blackman et al., "Low-cost current feedback for multi-joint robotic limbs," in <em>Proc. IEEE Int. Conf. Mechatronics (ICM)</em>, 2017, pp. 245–250.</p>
+<p class="ref-item">[20] H. Saez-Maderuelo et al., "Current sensing in smart servos for collision detection in collaborative robotics," <em>Sensors</em>, vol. 20, no. 18, p. 5214, Sep. 2020.</p>
+
+</div>
+</body>
+</html>

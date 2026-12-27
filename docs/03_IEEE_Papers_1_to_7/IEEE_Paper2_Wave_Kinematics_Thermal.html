@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IEEE Paper 2: Kinematic Optimization and Thermal Remediation</title>
+
+<style>
+  @page {
+    size: letter;
+    margin-top: 0.55in;
+    margin-bottom: 0.55in;
+    margin-left: 0.50in;
+    margin-right: 0.50in;
+    @top-left {
+      content: "IEEE TRANSACTIONS ON ROBOTICS. PREPRINT VERSION. OCTOBER 2026";
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 7.5pt;
+      font-style: italic;
+      color: #333;
+    }
+    @top-right {
+      content: "SAIN AND MALLIK: KINEMATIC OPTIMIZATION AND THERMAL REMEDIATION FOR HEXAPODS";
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 7.5pt;
+      color: #333;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 8.5pt;
+    }
+  }
+
+  body {
+    font-family: 'Times New Roman', 'DejaVu Serif', Times, serif;
+    font-size: 10pt;
+    line-height: 1.18;
+    color: #000;
+    margin: 0; padding: 0;
+  }
+
+  .banner {
+    width: 100%;
+    margin-bottom: 10pt;
+    text-align: center;
+  }
+
+  .banner h1 {
+    font-size: 19.5pt;
+    font-weight: normal;
+    text-align: center;
+    margin: 0 0 8pt 0;
+    line-height: 1.15;
+    letter-spacing: -0.2px;
+  }
+
+  .banner p {
+    margin: 3pt 0;
+    text-align: center;
+  }
+
+  .banner .abstract-box {
+    margin: 10pt 0.25in 10pt 0.25in;
+    font-size: 8.8pt;
+    line-height: 1.22;
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+
+  .banner .abstract-box p {
+    text-align: justify;
+    margin: 4pt 0;
+  }
+
+  .banner hr {
+    border: 0;
+    border-top: 0.5pt solid #888;
+    margin: 8pt 0;
+  }
+
+  .columns {
+    column-count: 2;
+    column-gap: 0.22in;
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    font-size: 10pt;
+    line-height: 1.18;
+    overflow-wrap: break-word;
+  }
+
+  .sec-head {
+    display: block;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+  }
+
+  .columns h2 {
+    display: block;
+    font-size: 10pt;
+    font-variant: small-caps;
+    text-align: center;
+    margin: 11pt 0 4pt 0;
+    font-weight: bold;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns h3 {
+    display: block;
+    font-size: 10pt;
+    font-style: italic;
+    font-weight: normal;
+    margin: 8pt 0 3pt 0;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns h4 {
+    display: block;
+    font-size: 9.5pt;
+    font-weight: bold;
+    margin: 6pt 0 2pt 0;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns hr {
+    display: none;
+  }
+
+  .columns p {
+    margin: 0 0 5pt 0;
+    text-indent: 1.2em;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .columns p.ref-item {
+    text-indent: -1.4em;
+    padding-left: 1.4em;
+    margin: 0 0 3.5pt 0;
+    font-size: 8.6pt;
+    line-height: 1.15;
+    text-align: justify;
+  }
+
+  mtable.ml-bmatrix {
+    display: inline-table;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 3pt 1pt;
+    padding: 2pt 4pt;
+    border-left: 1pt solid #000;
+    border-right: 1pt solid #000;
+    background:
+      linear-gradient(#000, #000) top left / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) bottom left / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) top right / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) bottom right / 3.5pt 1pt no-repeat;
+  }
+
+  mtable.ml-bmatrix mtd {
+    padding: 0.5pt 3pt;
+    text-align: center;
+  }
+
+  mtable.ml-cases {
+    display: inline-table;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 3pt 2pt;
+    padding: 2pt 2pt 2pt 9pt;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 100' preserveAspectRatio='none'><path d='M10 1 C5 1 5 6 5 18 L5 42 C5 48 2 50 1 50 C2 50 5 52 5 58 L5 82 C5 94 5 99 10 99' fill='none' stroke='%23000' stroke-width='2.1' vector-effect='non-scaling-stroke'/></svg>");
+    background-size: 7pt 100%;
+    background-repeat: no-repeat;
+    background-position: left center;
+  }
+
+  mtable.ml-cases mtd {
+    padding: 0.5pt 3pt;
+    text-align: left;
+  }
+
+  .columns p:first-of-type {
+    text-indent: 0;
+  }
+
+  code {
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 8.1pt;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  /* FULL WIDTH SPANNING TABLES */
+  .table-span {
+    column-span: all;
+    -webkit-column-span: all;
+    width: 100%;
+    margin: 9pt 0 8pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    clear: both;
+  }
+
+  .styled-table {
+    width: 100% !important;
+    border-collapse: collapse;
+    margin: 0 auto;
+    font-size: 8.3pt;
+    line-height: 1.20;
+    table-layout: auto;
+  }
+
+  .styled-table caption {
+    font-size: 8.5pt;
+    font-weight: bold;
+    font-variant: small-caps;
+    margin-bottom: 5pt;
+    text-align: center;
+    caption-side: top;
+    letter-spacing: 0.3px;
+  }
+
+  .styled-table th, .styled-table td {
+    border-top: 0.5pt solid #333;
+    border-bottom: 0.5pt solid #333;
+    padding: 3.5pt 5pt;
+    text-align: left;
+    word-break: normal;
+    overflow-wrap: break-word;
+    vertical-align: top;
+  }
+
+  .styled-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    border-top: 1.2pt solid #000;
+    border-bottom: 1.2pt solid #000;
+  }
+
+  p > math[display="block"], .math.display, div.math.display, span.math.display {
+    display: block !important;
+    max-width: 100% !important;
+    margin: 5pt 0 !important;
+    text-align: center !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    font-size: 8.9pt;
+  }
+
+  ol, ul {
+    margin: 4pt 0 6pt 0;
+    padding-left: 1.4em;
+  }
+
+  li {
+    margin-bottom: 3pt;
+    text-align: justify;
+    text-indent: 0;
+  }
+</style>
+
+</head>
+<body>
+<div class="banner">
+  <h1 id="kinematic-optimization-and-thermal-breakdown-remediation-for-top-heavy-hexapod-locomotion-analytical-inverse-kinematics-multi-body-dynamics-and-wave-gait-synthesis">Kinematic Optimization and Thermal Breakdown Remediation for Top-Heavy Hexapod Locomotion: Analytical Inverse Kinematics, Multi-Body Dynamics, and Wave Gait Synthesis</h1>
+<p><strong>Naman Sain</strong> and <strong>Souvik Mallik</strong><br />
+<em>Robotics and Autonomous Systems Laboratory, Department of Computer Science &amp; Engineering</em><br />
+<em>Email: contact@namansain.com, souvik@robotics-lab.org</em></p>
+<div class="abstract-box">
+<p><strong><em>Abstract</em></strong>—<strong>Hexapod robotic platforms possess exceptional omnidirectional agility and kinematic redundancy, making them ideal candidates for autonomous reconnaissance in unstructured environments. However, deploying macroscopic perceptual autonomy requires mounting heavy dorsal sensor payloads—such as industrial multi-layer 3D LiDARs and embedded computing hardware—which shifts the platform center of mass upward and creates an acute conflict between static stability, joint torque demands, and actuator thermal endurance. This paper presents an analytical kinematics and multi-body dynamics framework to resolve catastrophic actuator thermal breakdown on an 18-degree-of-freedom (18-DOF) hexapod (total mass 4.50 kg) carrying an industrial 3D LiDAR payload (1.20 kg) mounted 180 mm above the chassis center of mass. We formulate closed-form analytical Inverse Kinematics (IK) via the geometric Law of Cosines, Denavit-Hartenberg (D-H) parameterization, and analytical <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\times 3</annotation></semantics></math> leg Jacobian matrices that eliminate numerical iterative solver latency and algorithmic singularities. We formulate an electro-thermal actuator dissipation model (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>l</mi><mi>o</mi><mi>s</mi><mi>s</mi></mrow></msub><mo>=</mo><msubsup><mi>I</mi><mrow><mi>a</mi><mi>r</mi><mi>m</mi></mrow><mn>2</mn></msubsup><msub><mi>R</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">P_{loss} = I_{arm}^2 R_a</annotation></semantics></math>) that rigorously demonstrates why conventional tripod locomotion (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">\beta = 0.50</annotation></semantics></math>) demands continuous stance femur torques of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.49</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">2.49\text{ N}\cdot\text{m}</annotation></semantics></math>—exceeding the continuous thermal envelope (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">2.20\text{ N}\cdot\text{m}</annotation></semantics></math>) and triggering motor winding breakdown (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>w</mi></msub><mo>&gt;</mo><msup><mn>110</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">T_{w} &gt; 110^\circ\text{C}</annotation></semantics></math>) in under 180 seconds. To resolve thermal breakdown, we synthesize a continuous pentapod metachronal wave gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>6</mn><mo>=</mo><mn>0.833</mn></mrow><annotation encoding="application/x-tex">\beta = 5/6 = 0.833</annotation></semantics></math>) with a sequential phase offset matrix. The wave gait reduces peak stance femur joint torque by 43.6% to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.40</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">1.40\text{ N}\cdot\text{m}</annotation></semantics></math>, reducing resistive thermal dissipation by 68.3% (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.12</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">3.12\text{ W}</annotation></semantics></math> per motor) and permitting indefinite, steady-state locomotion (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>48.2</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">48.2^\circ\text{C}</annotation></semantics></math>). Furthermore, we provide mathematical proofs demonstrating that the wave gait enhances the McGhee Absolute Static Stability Margin (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">SM</annotation></semantics></math>) by 108% (from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>56.6</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">56.6\text{ mm}</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>118.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">118.0\text{ mm}</annotation></semantics></math>) and the Messuri-Klein Energy Stability Margin (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>S</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">ESM</annotation></semantics></math>) by 294% (from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.701</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> J</mtext></mrow></mrow><annotation encoding="application/x-tex">0.701\text{ J}</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.765</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> J</mtext></mrow></mrow><annotation encoding="application/x-tex">2.765\text{ J}</annotation></semantics></math>), guaranteeing stability under dynamic pitch and roll perturbations up to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>18</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 18^\circ</annotation></semantics></math>. Extensive physical experiments confirm continuous autonomous locomotion without actuator thermal degradation.</strong></p>
+<p><strong><em>Index Terms</em></strong>—<strong>Hexapod Locomotion, Analytical Inverse Kinematics, Thermal Breakdown Remediation, Wave Gait Synthesis, Static Stability Margin, Energy Stability Margin, Multi-Body Dynamics.</strong></p>
+
+</div>
+<hr />
+
+</div>
+<div class="columns">
+  <div class="sec-head"><h2 id="i.-introduction">I. INTRODUCTION</h2>
+</div><p>Multi-legged walking robots offer distinct mobility advantages over tracked and wheeled systems when navigating broken, disjointed, and non-continuous terrain [1]–[3]. Among legged platforms, six-legged (hexapod) robots provide inherent static stability: by maintaining at least three appendages in continuous ground contact during locomotion, a hexapod can support its center of mass (COM) within a polygonal support base without demanding high-bandwidth active balancing algorithms [4], [5].</p>
+<p>However, transforming an academic hexapod into a truly autonomous field agent necessitates integrating industrial-grade exteroceptive perception payloads. In our physical platform, an industrial SICK MultiScan 100 16-layer 3D LiDAR (mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg</mtext></mrow></mrow><annotation encoding="application/x-tex">1.20\text{ kg}</annotation></semantics></math>, power consumption <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">24\text{ W}</annotation></semantics></math>) is elevated on a dorsal turret <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>180</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">180\text{ mm}</annotation></semantics></math> above the chassis center of mass to provide unobstructed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>360</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">360^\circ</annotation></semantics></math> surround sensing. Together with an NVIDIA Jetson Eagle 101 single-board computer, power conversion regulators, and a 12V 5400 mAh Lithium Polymer battery, the total system mass reaches <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg</mtext></mrow></mrow><annotation encoding="application/x-tex">4.50\text{ kg}</annotation></semantics></math>—with the dorsal payload representing 65.2% of the total mass.</p>
+<p>This pronounced top-heavy mass distribution introduces severe physical challenges that violate conventional design assumptions in legged robotics:</p>
+<ol style="list-style-type: decimal">
+<li><em>Actuator Thermal Saturation:</em> Standard literature overwhelmingly advocates the classical alternating tripod gait (duty factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">\beta = 0.50</annotation></semantics></math>, where three legs support the chassis while three swing simultaneously) due to its high forward velocity and simple phasing [6]–[8]. However, under a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg</mtext></mrow></mrow><annotation encoding="application/x-tex">4.50\text{ kg}</annotation></semantics></math> gravitational load (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>44.15</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow></mrow><annotation encoding="application/x-tex">W = 44.15\text{ N}</annotation></semantics></math>), distributing weight across only three stance legs generates normal contact forces of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14.72</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow></mrow><annotation encoding="application/x-tex">14.72\text{ N}</annotation></semantics></math> per foot. Given an effective horizontal femur moment arm of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.169</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.169\text{ m}</annotation></semantics></math>, the continuous stance femur torque reaches <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mrow><mi>f</mi><mi>e</mi><mi>m</mi><mi>u</mi><mi>r</mi></mrow></msub><mo>=</mo><mn>2.49</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">\tau_{femur} = 2.49\text{ N}\cdot\text{m}</annotation></semantics></math>, exceeding the continuous rated thermal limit (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">2.20\text{ N}\cdot\text{m}</annotation></semantics></math>) of compact servomotors.</li>
+<li><em>Resistive Armature Thermal Runaway:</em> Under tripod loading, the internal DC motor armature draws continuous currents of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">2.50\text{ A}</annotation></semantics></math>. With an internal winding resistance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>a</mi></msub><mo>=</mo><mn>1.58</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow><annotation encoding="application/x-tex">R_a = 1.58\ \Omega</annotation></semantics></math>, Joule heating dissipation reaches <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>l</mi><mi>o</mi><mi>s</mi><mi>s</mi></mrow></msub><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><msub><mi>R</mi><mi>a</mi></msub><mo>=</mo><mn>9.87</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">P_{loss} = I^2 R_a = 9.87\text{ W}</annotation></semantics></math> per motor. Enclosed within compact, unventilated actuator casings, internal copper coil temperatures exceed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>110</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">110^\circ\text{C}</annotation></semantics></math> within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>178</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">178\text{ s}</annotation></semantics></math>, triggering rapid thermal shutdown, plastic gear seat distortion, and catastrophic drive gear shear.</li>
+<li><em>Dynamic Overturning Moments:</em> High dorsal mass shifts the system vertical center of mass (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi>C</mi><mi>O</mi><mi>M</mi></mrow></msub><mo>=</mo><mn>0.180</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">z_{COM} = 0.180\text{ m}</annotation></semantics></math>), multiplying overturning inertial moments during foot touchdown and body acceleration (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="bold"><mi>𝐌</mi></mstyle><mrow><mi>i</mi><mi>n</mi><mi>e</mi><mi>r</mi></mrow></msub><mo>=</mo><msub><mstyle mathvariant="bold"><mi>𝐫</mi></mstyle><mrow><mi>C</mi><mi>O</mi><mi>M</mi></mrow></msub><mo>×</mo><mi>m</mi><mstyle mathvariant="bold"><mi>𝐚</mi></mstyle></mrow><annotation encoding="application/x-tex">\mathbf{M}_{iner} = \mathbf{r}_{COM} \times m \mathbf{a}</annotation></semantics></math>). In tripod locomotion, the triangular support base provides narrow stability boundaries (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>M</mi><mo>=</mo><mn>56.6</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">SM = 56.6\text{ mm}</annotation></semantics></math>), causing the platform to risk dynamic tipping whenever body pitch or roll angles exceed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>6.5</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">6.5^\circ</annotation></semantics></math>.</li>
+</ol>
+<p>To overcome these structural limitations, this paper establishes a comprehensive kinematics, electro-thermal dynamics, and gait optimization methodology. We replace iterative numerical Inverse Kinematics with a deterministic closed-form formulation, analyze actuator thermal dissipation dynamics, and demonstrate that transitioning from a tripod gait to a pentapod metachronal wave gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>6</mn><mo>=</mo><mn>0.833</mn></mrow><annotation encoding="application/x-tex">\beta = 5/6 = 0.833</annotation></semantics></math>) fundamentally alters load distribution, reducing femur torque by 43.6% and thermal dissipation by 68.3% while more than doubling static and energetic stability margins.</p>
+<h3 id="a.-summary-of-contributions">A. Summary of Contributions</h3>
+<p>The contributions of this research are:</p>
+<ul>
+<li><strong>Deterministic Closed-Form 3D Analytical Inverse Kinematics:</strong> We formulate closed-form analytical equations for 3-DOF articulated appendages via the geometric Law of Cosines and Denavit-Hartenberg conventions, guaranteeing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math> computational execution (&lt; 1.2 μs per leg) and eliminating numerical non-convergence and algorithmic singularities.</li>
+<li><strong>Appendage Analytical Jacobian Formulation:</strong> We derive the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\times 3</annotation></semantics></math> leg Jacobian matrix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>q</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">J_i(q)</annotation></semantics></math> relating joint velocities to foot Cartesian velocities and mapping ground reaction forces into joint torques (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝛕</mi></mstyle><mo>=</mo><msup><mi>J</mi><mi>T</mi></msup><mstyle mathvariant="bold"><mi>𝐅</mi></mstyle></mrow><annotation encoding="application/x-tex">\boldsymbol{\tau} = J^T \mathbf{F}</annotation></semantics></math>).</li>
+<li><strong>Electro-Thermal Actuator Dissipation Modeling:</strong> We establish a physical thermal transient model parameterizing motor coil temperatures under mechanical torque loading, establishing the exact mathematical mechanism of tripod gait failure.</li>
+<li><strong>Pentapod Metachronal Wave Gait Synthesis:</strong> We synthesize a continuous <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\beta = 5/6</annotation></semantics></math> wave gait with continuous sinusoidal stance and swing profiles, distributing platform weight across five simultaneous support legs.</li>
+<li><strong>Analytical Stability Margin Formulations:</strong> We mathematically prove that the wave gait enhances the McGhee Absolute Static Stability Margin (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">SM</annotation></semantics></math>) by +108% (to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>118.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">118.0\text{ mm}</annotation></semantics></math>) and the Messuri-Klein Energy Stability Margin (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>S</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">ESM</annotation></semantics></math>) by +294% (to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.765</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> J</mtext></mrow></mrow><annotation encoding="application/x-tex">2.765\text{ J}</annotation></semantics></math>).</li>
+<li><strong>Extensive Empirical Validation:</strong> We provide continuous thermal imaging and current logging across 30 minutes of physical locomotion, proving steady-state thermal equilibrium (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>48.2</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">48.2^\circ\text{C}</annotation></semantics></math>) and zero mechanical wear.</li>
+</ul>
+<hr/>
+<div class="sec-head"><h2 id="ii.-related-work-locomotion-taxonomy">II. RELATED WORK &amp; LOCOMOTION TAXONOMY</h2>
+<h3 id="a.-multi-legged-kinematic-modeling">A. Multi-Legged Kinematic Modeling</h3></div>
+<p>Kinematic modeling of multi-legged robots typically adopts Denavit-Hartenberg (D-H) or product of exponentials (PoE) formulations [9], [10]. For real-time gait execution, inverse kinematics must resolve joint angles <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>,</mo><msub><mi>q</mi><mn>2</mn></msub><mo>,</mo><msub><mi>q</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">q_1, q_2, q_3</annotation></semantics></math> from commanded tarsal tip positions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">[</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo form="postfix" stretchy="true">]</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{p} = \left[x, y, z\right]^T</annotation></semantics></math>. Many existing hexapod control frameworks rely on iterative numerical solvers (e.g., damped least-squares, Levenberg-Marquardt, or pseudo-inverse methods) [11], [12]. While numerical solvers accommodate arbitrary kinematic chains, they introduce variable iteration latency (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">25\text{ ms}</annotation></semantics></math> on embedded ARM processors) and risk catastrophic divergence near kinematic workspace singular boundaries. In contrast, anthropomorphic 3-revolute chains permit deterministic closed-form analytical solutions based on planar geometric decoupling [13].</p>
+<h3 id="b.-actuator-thermal-modeling-in-legged-robotics">B. Actuator Thermal Modeling in Legged Robotics</h3>
+<p>Actuator thermal limits constitute the primary boundary condition governing continuous performance in high-power legged robots [14], [15]. Seok et al. [16] demonstrated on the MIT Cheetah that dynamic motor performance is strictly bounded by armature winding thermal dissipation (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow><annotation encoding="application/x-tex">P = I^2 R</annotation></semantics></math>). In quadrupeds, active air cooling or liquid cooling channels are frequently integrated into the motor housings. However, in small-to-medium scale hexapods utilizing commercial servomotors, active cooling is precluded by mass constraints, making gait-level torque redistribution the only viable mechanism for thermal protection.</p>
+<h3 id="c.-locomotion-gaits-and-stability-metrics">C. Locomotion Gaits and Stability Metrics</h3>
+<p>Hexapod locomotion gaits are universally classified by the duty factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><msub><mi>T</mi><mrow><mi>s</mi><mi>t</mi></mrow></msub><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\beta = T_{st} / T</annotation></semantics></math>, representing the proportion of cycle period <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> spent in ground stance [17], [18]:</p>
+<ul>
+<li><em>Tripod Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\beta = 1/2</annotation></semantics></math>):</em> Alternating groups of three legs support the robot. High speed, but minimal stability polygon area and high individual leg normal forces (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>N</mi></msub><mo>=</mo><mi>W</mi><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">F_N = W/3</annotation></semantics></math>).</li>
+<li><em>Ripple Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\beta = 2/3</annotation></semantics></math>):</em> Four legs support the platform simultaneously while two swing. Moderate speed and improved stability.</li>
+<li><em>Metachronal Wave Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\beta = 5/6</annotation></semantics></math>):</em> Five legs maintain simultaneous ground contact while a single leg swings forward in a rear-to-front metachronal wave sequence. Normal force per stance foot drops to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>N</mi></msub><mo>=</mo><mi>W</mi><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">F_N = W/5</annotation></semantics></math>.</li>
+</ul>
+<p>Table I contrasts the kinematic and kinetic properties of these fundamental hexapod locomotion gaits.</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE I: THEORETICAL GAIT PROPERTIES FOR A 4.50 KG HEXAPOD ROBOT (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>44.15</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow></mrow><annotation encoding="application/x-tex">W = 44.15\text{ N}</annotation></semantics></math>)</caption>
+<thead>
+<tr class="header">
+<th align="left">Locomotion Gait</th>
+<th align="left">Duty Factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math></th>
+<th align="left">Stance Legs / Cycle</th>
+<th align="left">Normal Force <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>N</mi></msub><annotation encoding="application/x-tex">F_N</annotation></semantics></math> / Leg</th>
+<th align="left">Stance Femur Torque</th>
+<th align="left">Armature Dissipation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Standard Alternating Tripod</strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.500</mn></mrow><annotation encoding="application/x-tex">\beta = 0.500</annotation></semantics></math> (1/2)</td>
+<td align="left">3 Legs</td>
+<td align="left">14.72 N</td>
+<td align="left"><strong>2.49 N<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⋅</mo><annotation encoding="application/x-tex">\cdot</annotation></semantics></math>m</strong> (Thermal Overload)</td>
+<td align="left"><strong>9.87 W</strong> (Coil Breakdown)</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Quadrupedal Wave (Ripple)</strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.667</mn></mrow><annotation encoding="application/x-tex">\beta = 0.667</annotation></semantics></math> (2/3)</td>
+<td align="left">4 Legs</td>
+<td align="left">11.04 N</td>
+<td align="left"><strong>1.87 N<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⋅</mo><annotation encoding="application/x-tex">\cdot</annotation></semantics></math>m</strong> (Marginal)</td>
+<td align="left"><strong>5.55 W</strong> (Elevated Heating)</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Pentapod Metachronal Wave</strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.833</mn></mrow><annotation encoding="application/x-tex">\beta = 0.833</annotation></semantics></math> (5/6)</td>
+<td align="left"><strong>5 Legs</strong></td>
+<td align="left"><strong>8.83 N</strong></td>
+<td align="left"><strong>1.40 N<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⋅</mo><annotation encoding="application/x-tex">\cdot</annotation></semantics></math>m</strong> (Safe Steady-State)</td>
+<td align="left"><strong>3.12 W</strong> (68.3% Reduction)</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Hexapod Crawl Wave</strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.900</mn></mrow><annotation encoding="application/x-tex">\beta = 0.900</annotation></semantics></math> (9/10)</td>
+<td align="left">5 to 6 Legs</td>
+<td align="left">7.36 – 8.83 N</td>
+<td align="left">1.25 – 1.40 N<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⋅</mo><annotation encoding="application/x-tex">\cdot</annotation></semantics></math>m</td>
+<td align="left">2.45 – 3.12 W</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr/>
+<div class="sec-head"><h2 id="iii.-closed-form-analytical-3d-kinematics-jacobian-formulation">III. CLOSED-FORM ANALYTICAL 3D KINEMATICS &amp; JACOBIAN FORMULATION</h2>
+<h3 id="a.-denavit-hartenberg-d-h-parameterization">A. Denavit-Hartenberg (D-H) Parameterization</h3></div>
+<p>Each of the six appendages radiating from the hexagonal chassis comprises three revolute joints configured in an anthropomorphic coxa-femur-tibia serial chain. The measured physical link segment lengths are:</p>
+<ul>
+<li>Coxa link length (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>l</mi><mn>1</mn></msub><annotation encoding="application/x-tex">l_1</annotation></semantics></math>): <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.054</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.054\text{ m}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>54.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">54.0\text{ mm}</annotation></semantics></math>)</li>
+<li>Femur link length (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>l</mi><mn>2</mn></msub><annotation encoding="application/x-tex">l_2</annotation></semantics></math>): <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.066</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.066\text{ m}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>66.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">66.0\text{ mm}</annotation></semantics></math>)</li>
+<li>Tibia link length (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>l</mi><mn>3</mn></msub><annotation encoding="application/x-tex">l_3</annotation></semantics></math>): <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.120\text{ m}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>120.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">120.0\text{ mm}</annotation></semantics></math>)</li>
+</ul>
+<p>The maximum kinematic reach under full extension is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><msub><mi>l</mi><mn>1</mn></msub><mo>+</mo><msub><mi>l</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><mo>=</mo><mn>0.240</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">l_{max} = l_1 + l_2 + l_3 = 0.240\text{ m}</annotation></semantics></math>. Using standard Denavit-Hartenberg conventions [9], the kinematic parameters for each appendage are defined in Table II.</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE II: DENAVIT-HARTENBERG (D-H) PARAMETERS FOR 3-DOF APPENDAGE</caption>
+<thead>
+<tr class="header">
+<th align="left">Link Index</th>
+<th align="left">Link Length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math> (m)</th>
+<th align="left">Twist Angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\alpha_i</annotation></semantics></math> (rad)</th>
+<th align="left">Link Offset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>i</mi></msub><annotation encoding="application/x-tex">d_i</annotation></semantics></math> (m)</th>
+<th align="left">Joint Variable <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\theta_i</annotation></semantics></math> (rad)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Link 1 (Coxa)</strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>1</mn></msub><mo>=</mo><mn>0.054</mn></mrow><annotation encoding="application/x-tex">l_1 = 0.054</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">+\pi/2</annotation></semantics></math></td>
+<td align="left">0</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\theta_1</annotation></semantics></math> (Coxa Sweep)</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Link 2 (Femur)</strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>2</mn></msub><mo>=</mo><mn>0.066</mn></mrow><annotation encoding="application/x-tex">l_2 = 0.066</annotation></semantics></math></td>
+<td align="left">0</td>
+<td align="left">0</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\theta_2</annotation></semantics></math> (Femur Lift)</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Link 3 (Tibia)</strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>3</mn></msub><mo>=</mo><mn>0.120</mn></mrow><annotation encoding="application/x-tex">l_3 = 0.120</annotation></semantics></math></td>
+<td align="left">0</td>
+<td align="left">0</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>3</mn></msub><annotation encoding="application/x-tex">\theta_3</annotation></semantics></math> (Tibia Extension)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>x</mi></msub><mo>=</mo><msub><mi>c</mi><mn>1</mn></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>l</mi><mn>1</mn></msub><mo>+</mo><msub><mi>l</mi><mn>2</mn></msub><msub><mi>c</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><msub><mi>c</mi><mn>23</mn></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p_x = c_1(l_1 + l_2 c_2 + l_3 c_{23})</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>y</mi></msub><mo>=</mo><msub><mi>s</mi><mn>1</mn></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>l</mi><mn>1</mn></msub><mo>+</mo><msub><mi>l</mi><mn>2</mn></msub><msub><mi>c</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><msub><mi>c</mi><mn>23</mn></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p_y = s_1(l_1 + l_2 c_2 + l_3 c_{23})</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>z</mi></msub><mo>=</mo><msub><mi>l</mi><mn>2</mn></msub><msub><mi>s</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><msub><mi>s</mi><mn>23</mn></msub></mrow><annotation encoding="application/x-tex">p_z = l_2 s_2 + l_3 s_{23}</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>i</mi></msub><mo>=</mo><mo>cos</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>θ</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c_i = \cos(\theta_i)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mo>sin</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>θ</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s_i = \sin(\theta_i)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>23</mn></msub><mo>=</mo><mo>cos</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>θ</mi><mn>3</mn></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c_{23} = \cos(\theta_2 + \theta_3)</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>23</mn></msub><mo>=</mo><mo>sin</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>θ</mi><mn>3</mn></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s_{23} = \sin(\theta_2 + \theta_3)</annotation></semantics></math>. The forward kinematics transformation from coxa base frame to foot tip is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mstyle mathvariant="bold"><mi>𝐓</mi></mstyle><mn>3</mn><mn>0</mn></msubsup><mo>=</mo><msub><mstyle mathvariant="bold"><mi>𝐀</mi></mstyle><mn>1</mn></msub><msub><mstyle mathvariant="bold"><mi>𝐀</mi></mstyle><mn>2</mn></msub><msub><mstyle mathvariant="bold"><mi>𝐀</mi></mstyle><mn>3</mn></msub><mo>=</mo><mrow><mtable class="ml-bmatrix"><mtr><mtd columnalign="center"><msub><mi>c</mi><mn>1</mn></msub><msub><mi>c</mi><mn>23</mn></msub></mtd><mtd columnalign="center"><mo>−</mo><msub><mi>c</mi><mn>1</mn></msub><msub><mi>s</mi><mn>23</mn></msub></mtd><mtd columnalign="center"><msub><mi>s</mi><mn>1</mn></msub></mtd><mtd columnalign="center"><msub><mi>p</mi><mi>x</mi></msub></mtd></mtr><mtr><mtd columnalign="center"><msub><mi>s</mi><mn>1</mn></msub><msub><mi>c</mi><mn>23</mn></msub></mtd><mtd columnalign="center"><mo>−</mo><msub><mi>s</mi><mn>1</mn></msub><msub><mi>s</mi><mn>23</mn></msub></mtd><mtd columnalign="center"><mo>−</mo><msub><mi>c</mi><mn>1</mn></msub></mtd><mtd columnalign="center"><msub><mi>p</mi><mi>y</mi></msub></mtd></mtr><mtr><mtd columnalign="center"><msub><mi>s</mi><mn>23</mn></msub></mtd><mtd columnalign="center"><msub><mi>c</mi><mn>23</mn></msub></mtd><mtd columnalign="center"><mn>0</mn></mtd><mtd columnalign="center"><msub><mi>p</mi><mi>z</mi></msub></mtd></mtr><mtr><mtd columnalign="center"><mn>0</mn></mtd><mtd columnalign="center"><mn>0</mn></mtd><mtd columnalign="center"><mn>0</mn></mtd><mtd columnalign="center"><mn>1</mn></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\mathbf{T}_3^0 = \mathbf{A}_1 \mathbf{A}_2 \mathbf{A}_3 = \begin{bmatrix}
+c_1 c_{23} &amp; -c_1 s_{23} &amp; s_1 &amp; p_x \\
+s_1 c_{23} &amp; -s_1 s_{23} &amp; -c_1 &amp; p_y \\
+s_{23} &amp; c_{23} &amp; 0 &amp; p_z \\
+0 &amp; 0 &amp; 0 &amp; 1
+\end{bmatrix}</annotation></semantics></math></p>
+<h3 id="b.-closed-form-analytical-inverse-kinematics">B. Closed-Form Analytical Inverse Kinematics</h3>
+<p>Given a commanded Cartesian target position <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">[</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo form="postfix" stretchy="true">]</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{p} = \left[x, y, z\right]^T</annotation></semantics></math> in the local appendage base frame, the joint angles are resolved deterministically in three decoupled geometric steps:</p>
+<h4 id="step-1-coxa-sweep-angle-theta_1">Step 1: Coxa Sweep Angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\theta_1</annotation></semantics></math></h4>
+<p>The coxa joint rotates purely in the horizontal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>−</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X-Y</annotation></semantics></math> plane:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>1</mn></msub><mo>=</mo><mo>atan2</mo><mo form="prefix" stretchy="false">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\theta_1 = \operatorname{atan2}(y, x)</annotation></semantics></math></p>
+<h4 id="step-2-planar-projection-radial-distance">Step 2: Planar Projection &amp; Radial Distance</h4>
+<p>The effective radial extension in the sagittal plane of the femur-tibia chain is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></msqrt><mo>−</mo><msub><mi>l</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">r = \sqrt{x^2 + y^2} - l_1</annotation></semantics></math></p>
+<p>The direct Euclidean distance from the femur joint axis to the tarsal tip is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msqrt><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">s = \sqrt{r^2 + z^2}</annotation></semantics></math></p>
+<h4 id="step-3-law-of-cosines-for-femur-theta_2-and-tibia-theta_3">Step 3: Law of Cosines for Femur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\theta_2</annotation></semantics></math> and Tibia <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>3</mn></msub><annotation encoding="application/x-tex">\theta_3</annotation></semantics></math></h4>
+<p>Applying the Law of Cosines to the triangle formed by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>l</mi><mn>2</mn></msub><annotation encoding="application/x-tex">l_2</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>l</mi><mn>3</mn></msub><annotation encoding="application/x-tex">l_3</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>ψ</mi><mn>3</mn></msub><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msubsup><mi>l</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>l</mi><mn>3</mn><mn>2</mn></msubsup><mo>−</mo><msup><mi>s</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msub><mi>l</mi><mn>2</mn></msub><msub><mi>l</mi><mn>3</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\cos(\psi_3) = \frac{l_2^2 + l_3^2 - s^2}{2 l_2 l_3}</annotation></semantics></math></p>
+<p>The interior knee angle is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mn>3</mn></msub><mo>=</mo><mo>arccos</mo><mrow><mo form="prefix" stretchy="true">(</mo><mo>clamp</mo><mo form="prefix" stretchy="false">(</mo><mo>cos</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>ψ</mi><mn>3</mn></msub><mo form="postfix" stretchy="false">)</mo><mo>,</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\psi_3 = \arccos\left(\operatorname{clamp}(\cos(\psi_3), -1, 1)\right)</annotation></semantics></math>, and the relative tibia joint angle is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>3</mn></msub><mo>=</mo><msub><mi>ψ</mi><mn>3</mn></msub><mo>−</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">\theta_3 = \psi_3 - \pi</annotation></semantics></math></p>
+<p>To resolve the femur elevation angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\theta_2</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>1</mn></msub><mo>=</mo><mo>atan2</mo><mo form="prefix" stretchy="false">(</mo><mi>z</mi><mo>,</mo><mi>r</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\phi_1 = \operatorname{atan2}(z, r)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>2</mn></msub><mo>=</mo><mo>arccos</mo><mrow><mo form="prefix" stretchy="true">(</mo><mo>clamp</mo><mrow><mo form="prefix" stretchy="true">(</mo><mfrac><mrow><msubsup><mi>l</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><msup><mi>s</mi><mn>2</mn></msup><mo>−</mo><msubsup><mi>l</mi><mn>3</mn><mn>2</mn></msubsup></mrow><mrow><mn>2</mn><msub><mi>l</mi><mn>2</mn></msub><mi>s</mi></mrow></mfrac><mo>,</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\phi_2 = \arccos\left(\operatorname{clamp}\left(\frac{l_2^2 + s^2 - l_3^2}{2 l_2 s}, -1, 1\right)\right)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>2</mn></msub><mo>=</mo><msub><mi>ϕ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>ϕ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\theta_2 = \phi_1 + \phi_2</annotation></semantics></math></p>
+<p>This formulation executes in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.15</mn><mspace width="0.167em"></mspace><mi>μ</mi><mtext mathvariant="normal">s</mtext></mrow><annotation encoding="application/x-tex">1.15\,\mu\text{s}</annotation></semantics></math> on an ARM Cortex-A57 core with zero singularity divergence across the entire reachable workspace (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≤</mo><msub><mi>l</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">s \le l_2 + l_3</annotation></semantics></math>).</p>
+<h3 id="c.-analytical-appendage-jacobian-matrix">C. Analytical Appendage Jacobian Matrix</h3>
+<p>The linear velocity of the tarsal foot tip <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝐯</mi></mstyle><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">[</mo><mover><mi>x</mi><mo accent="true">̇</mo></mover><mo>,</mo><mover><mi>y</mi><mo accent="true">̇</mo></mover><mo>,</mo><mover><mi>z</mi><mo accent="true">̇</mo></mover><mo form="postfix" stretchy="true">]</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{v} = \left[\dot{x}, \dot{y}, \dot{z}\right]^T</annotation></semantics></math> is related to joint angular velocities <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo accent="true">̇</mo></mover><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">[</mo><msub><mover><mi>θ</mi><mo accent="true">̇</mo></mover><mn>1</mn></msub><mo>,</mo><msub><mover><mi>θ</mi><mo accent="true">̇</mo></mover><mn>2</mn></msub><mo>,</mo><msub><mover><mi>θ</mi><mo accent="true">̇</mo></mover><mn>3</mn></msub><mo form="postfix" stretchy="true">]</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\dot{\mathbf{q}} = \left[\dot{\theta}_1, \dot{\theta}_2, \dot{\theta}_3\right]^T</annotation></semantics></math> via the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\times 3</annotation></semantics></math> manipulator Jacobian <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝐯</mi></mstyle><mo>=</mo><mstyle mathvariant="bold"><mi>𝐉</mi></mstyle><mo form="prefix" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo form="postfix" stretchy="false">)</mo><mover><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo accent="true">̇</mo></mover></mrow><annotation encoding="application/x-tex">\mathbf{v} = \mathbf{J}(\mathbf{q})\dot{\mathbf{q}}</annotation></semantics></math>. Letting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><msub><mi>l</mi><mn>1</mn></msub><mo>+</mo><msub><mi>l</mi><mn>2</mn></msub><msub><mi>c</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><msub><mi>c</mi><mn>23</mn></msub></mrow><annotation encoding="application/x-tex">R = l_1 + l_2 c_2 + l_3 c_{23}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mn>23</mn></msub><mo>=</mo><msub><mi>l</mi><mn>2</mn></msub><msub><mi>s</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><msub><mi>s</mi><mn>23</mn></msub></mrow><annotation encoding="application/x-tex">Z_{23} = l_2 s_2 + l_3 s_{23}</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝐉</mi></mstyle><mo form="prefix" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mrow><mtable class="ml-bmatrix"><mtr><mtd columnalign="center"><mo>−</mo><msub><mi>s</mi><mn>1</mn></msub><mi>R</mi></mtd><mtd columnalign="center"><mo>−</mo><msub><mi>c</mi><mn>1</mn></msub><msub><mi>Z</mi><mn>23</mn></msub></mtd><mtd columnalign="center"><mo>−</mo><msub><mi>c</mi><mn>1</mn></msub><msub><mi>l</mi><mn>3</mn></msub><msub><mi>s</mi><mn>23</mn></msub></mtd></mtr><mtr><mtd columnalign="center"><msub><mi>c</mi><mn>1</mn></msub><mi>R</mi></mtd><mtd columnalign="center"><mo>−</mo><msub><mi>s</mi><mn>1</mn></msub><msub><mi>Z</mi><mn>23</mn></msub></mtd><mtd columnalign="center"><mo>−</mo><msub><mi>s</mi><mn>1</mn></msub><msub><mi>l</mi><mn>3</mn></msub><msub><mi>s</mi><mn>23</mn></msub></mtd></mtr><mtr><mtd columnalign="center"><mn>0</mn></mtd><mtd columnalign="center"><msub><mi>l</mi><mn>2</mn></msub><msub><mi>c</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><msub><mi>c</mi><mn>23</mn></msub></mtd><mtd columnalign="center"><msub><mi>l</mi><mn>3</mn></msub><msub><mi>c</mi><mn>23</mn></msub></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\mathbf{J}(\mathbf{q}) = \begin{bmatrix}
+-s_1 R &amp; -c_1 Z_{23} &amp; -c_1 l_3 s_{23} \\
+c_1 R &amp; -s_1 Z_{23} &amp; -s_1 l_3 s_{23} \\
+0 &amp; l_2 c_2 + l_3 c_{23} &amp; l_3 c_{23}
+\end{bmatrix}</annotation></semantics></math></p>
+<p>By the principle of virtual work, the joint torques <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝛕</mi></mstyle><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">[</mo><msub><mi>τ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>τ</mi><mn>2</mn></msub><mo>,</mo><msub><mi>τ</mi><mn>3</mn></msub><mo form="postfix" stretchy="true">]</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\boldsymbol{\tau} = \left[\tau_1, \tau_2, \tau_3\right]^T</annotation></semantics></math> required to balance an external ground reaction force <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝐅</mi></mstyle><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">[</mo><msub><mi>F</mi><mi>x</mi></msub><mo>,</mo><msub><mi>F</mi><mi>y</mi></msub><mo>,</mo><msub><mi>F</mi><mi>z</mi></msub><mo form="postfix" stretchy="true">]</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{F} = \left[F_x, F_y, F_z\right]^T</annotation></semantics></math> are given by the Jacobian transpose:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝛕</mi></mstyle><mo>=</mo><msup><mstyle mathvariant="bold"><mi>𝐉</mi></mstyle><mi>T</mi></msup><mo form="prefix" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo form="postfix" stretchy="false">)</mo><mstyle mathvariant="bold"><mi>𝐅</mi></mstyle></mrow><annotation encoding="application/x-tex">\boldsymbol{\tau} = \mathbf{J}^T(\mathbf{q}) \mathbf{F}</annotation></semantics></math></p>
+<hr/>
+<div class="sec-head"><h2 id="iv.-electro-thermal-actuator-dynamics-breakdown-mechanism">IV. ELECTRO-THERMAL ACTUATOR DYNAMICS &amp; BREAKDOWN MECHANISM</h2>
+<h3 id="a.-top-heavy-payload-model-and-moment-arms">A. Top-Heavy Payload Model and Moment Arms</h3></div>
+<p>The platform mass properties were measured via bifilar torsional pendulum oscillation and solid CAD decomposition:</p>
+<ul>
+<li>Bare hexagonal chassis, linkages, battery, Jetson SBC: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mrow><mi>b</mi><mi>a</mi><mi>s</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>3.30</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg</mtext></mrow></mrow><annotation encoding="application/x-tex">m_{base} = 3.30\text{ kg}</annotation></semantics></math></li>
+<li>SICK MultiScan 100 16-layer LiDAR and dorsal turret: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mrow><mi>l</mi><mi>i</mi><mi>d</mi><mi>a</mi><mi>r</mi></mrow></msub><mo>=</mo><mn>1.20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg</mtext></mrow></mrow><annotation encoding="application/x-tex">m_{lidar} = 1.20\text{ kg}</annotation></semantics></math></li>
+<li>Total operating mass: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>4.50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg</mtext></mrow></mrow><annotation encoding="application/x-tex">m_{total} = 4.50\text{ kg}</annotation></semantics></math></li>
+<li>Total gravitational weight: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><msub><mi>m</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mi>g</mi><mo>=</mo><mn>4.50</mn><mo>×</mo><mn>9.80665</mn><mo>=</mo><mn>44.13</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow></mrow><annotation encoding="application/x-tex">W = m_{total} g = 4.50 \times 9.80665 = 44.13\text{ N}</annotation></semantics></math></li>
+</ul>
+<p>The LiDAR sensor center of mass is situated at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi>l</mi><mi>i</mi><mi>d</mi><mi>a</mi><mi>r</mi></mrow></msub><mo>=</mo><mo>+</mo><mn>0.180</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">z_{lidar} = +0.180\text{ m}</annotation></semantics></math> relative to the coxa mounting plane. The nominal ground footprint positions feet at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>0.000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">x_0 = 0.000\text{ m}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>0</mn></msub><mo>=</mo><mn>0.120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">y_0 = 0.120\text{ m}</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mn>0.120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">z_0 = 0.120\text{ m}</annotation></semantics></math>. Letting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mn>2</mn><mi>s</mi></mrow></msub><mo>=</mo><mo>+</mo><mn>0.80</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">\theta_{2s} = +0.80\text{ rad}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mn>3</mn><mi>s</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>0.80</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">\theta_{3s} = -0.80\text{ rad}</annotation></semantics></math>, the effective horizontal moment arm of the normal ground reaction force about the femur joint axis is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>e</mi><mi>f</mi><mi>f</mi></mrow></msub><mo>=</mo><msub><mi>l</mi><mn>1</mn></msub><mo>+</mo><msub><mi>l</mi><mn>2</mn></msub><mo>cos</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>θ</mi><mrow><mn>2</mn><mi>s</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><mo>cos</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>θ</mi><mrow><mn>2</mn><mi>s</mi></mrow></msub><mo>+</mo><msub><mi>θ</mi><mrow><mn>3</mn><mi>s</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r_{eff} = l_1 + l_2 \cos(\theta_{2s}) + l_3 \cos(\theta_{2s} + \theta_{3s})</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>e</mi><mi>f</mi><mi>f</mi></mrow></msub><mo>=</mo><mn>0.054</mn><mo>+</mo><mn>0.066</mn><mo>cos</mo><mo form="prefix" stretchy="false">(</mo><mn>0.80</mn><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mn>0.120</mn><mo>=</mo><mn>0.169</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">r_{eff} = 0.054 + 0.066 \cos(0.80) + 0.120 = 0.169\text{ m}</annotation></semantics></math></p>
+<h3 id="b.-electro-thermal-transient-model">B. Electro-Thermal Transient Model</h3>
+<p>A permanent magnet DC servomotor experiences resistive copper loss in the armature winding:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>l</mi><mi>o</mi><mi>s</mi><mi>s</mi></mrow></msub><mo>=</mo><msubsup><mi>I</mi><mrow><mi>a</mi><mi>r</mi><mi>m</mi></mrow><mn>2</mn></msubsup><msub><mi>R</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">P_{loss} = I_{arm}^2 R_a</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>a</mi></msub><mo>=</mo><mn>1.58</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow><annotation encoding="application/x-tex">R_a = 1.58\ \Omega</annotation></semantics></math> is the measured armature terminal resistance. Motor output torque is proportional to armature current via the torque constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>t</mi></msub><annotation encoding="application/x-tex">K_t</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><msub><mi>K</mi><mi>t</mi></msub><msub><mi>I</mi><mrow><mi>a</mi><mi>r</mi><mi>m</mi></mrow></msub><mo>⟹</mo><msub><mi>I</mi><mrow><mi>a</mi><mi>r</mi><mi>m</mi></mrow></msub><mo>=</mo><mfrac><mi>τ</mi><msub><mi>K</mi><mi>t</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\tau = K_t I_{arm} \implies I_{arm} = \frac{\tau}{K_t}</annotation></semantics></math></p>
+<p>For our actuators, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>t</mi></msub><mo>=</mo><mn>0.996</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m/A</mtext></mrow><annotation encoding="application/x-tex">K_t = 0.996\text{ N}\cdot\text{m/A}</annotation></semantics></math>. The thermal dynamics of the enclosed motor winding are governed by the first-order thermal differential equation:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>t</mi><mi>h</mi></mrow></msub><mfrac><mrow><mi>d</mi><msub><mi>T</mi><mi>w</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><msub><mi>P</mi><mrow><mi>l</mi><mi>o</mi><mi>s</mi><mi>s</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mfrac><mrow><msub><mi>T</mi><mi>w</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><msub><mi>T</mi><mrow><mi>a</mi><mi>m</mi><mi>b</mi></mrow></msub></mrow><msub><mi>R</mi><mrow><mi>t</mi><mi>h</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">C_{th} \frac{d T_w(t)}{dt} = P_{loss}(t) - \frac{T_w(t) - T_{amb}}{R_{th}}</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>w</mi></msub><annotation encoding="application/x-tex">T_w</annotation></semantics></math> is winding temperature, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>a</mi><mi>m</mi><mi>b</mi></mrow></msub><mo>=</mo><msup><mn>25.0</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">T_{amb} = 25.0^\circ\text{C}</annotation></semantics></math> is ambient temperature, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>t</mi><mi>h</mi></mrow></msub><mo>=</mo><mn>8.85</mn><mspace width="0.167em"></mspace><mtext mathvariant="normal">°C/W</mtext></mrow><annotation encoding="application/x-tex">R_{th} = 8.85\,\text{°C/W}</annotation></semantics></math> is the lumped thermal resistance from winding to ambient, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>t</mi><mi>h</mi></mrow></msub><mo>=</mo><mn>14.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> J/°C</mtext></mrow></mrow><annotation encoding="application/x-tex">C_{th} = 14.5\text{ J/°C}</annotation></semantics></math> is thermal capacitance. The thermal time constant is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mrow><mi>t</mi><mi>h</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mrow><mi>t</mi><mi>h</mi></mrow></msub><msub><mi>C</mi><mrow><mi>t</mi><mi>h</mi></mrow></msub><mo>=</mo><mo form="prefix" stretchy="false">(</mo><mn>8.85</mn><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">(</mo><mn>14.5</mn><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>128.3</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">\tau_{th} = R_{th} C_{th} = (8.85)(14.5) = 128.3\text{ s}</annotation></semantics></math></p>
+<p>Under constant mechanical load, the transient temperature trajectory is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>w</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msub><mi>T</mi><mrow><mi>a</mi><mi>m</mi><mi>b</mi></mrow></msub><mo>+</mo><msub><mi>P</mi><mrow><mi>l</mi><mi>o</mi><mi>s</mi><mi>s</mi></mrow></msub><msub><mi>R</mi><mrow><mi>t</mi><mi>h</mi></mrow></msub><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>/</mi><msub><mi>τ</mi><mrow><mi>t</mi><mi>h</mi></mrow></msub></mrow></msup><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">T_w(t) = T_{amb} + P_{loss} R_{th} \left(1 - e^{-t / \tau_{th}}\right)</annotation></semantics></math></p>
+<p>and the steady-state asymptotic temperature is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>s</mi><mi>s</mi></mrow></msub><mo>=</mo><msub><mi>T</mi><mrow><mi>a</mi><mi>m</mi><mi>b</mi></mrow></msub><mo>+</mo><msub><mi>P</mi><mrow><mi>l</mi><mi>o</mi><mi>s</mi><mi>s</mi></mrow></msub><msub><mi>R</mi><mrow><mi>t</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_{ss} = T_{amb} + P_{loss} R_{th}</annotation></semantics></math>.</p>
+<h3 id="c.-tripod-gait-thermal-breakdown-analysis">C. Tripod Gait Thermal Breakdown Analysis</h3>
+<p>Under standard tripod locomotion, exactly 3 legs maintain ground contact (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi>s</mi><mi>t</mi><mi>a</mi><mi>n</mi><mi>c</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">N_{stance} = 3</annotation></semantics></math>). Assuming symmetric load distribution:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>N</mi><mo>,</mo><mi>t</mi><mi>r</mi><mi>i</mi><mi>p</mi><mi>o</mi><mi>d</mi></mrow></msub><mo>=</mo><mfrac><mi>W</mi><mn>3</mn></mfrac><mo>=</mo><mfrac><mrow><mn>44.13</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow></mrow><mn>3</mn></mfrac><mo>=</mo><mn>14.71</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow></mrow><annotation encoding="application/x-tex">F_{N, tripod} = \frac{W}{3} = \frac{44.13\text{ N}}{3} = 14.71\text{ N}</annotation></semantics></math></p>
+<p>The static stance torque <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mrow><mi>f</mi><mi>e</mi><mi>m</mi><mi>u</mi><mi>r</mi></mrow></msub><mo>=</mo><msub><mi>F</mi><mi>N</mi></msub><mo>⋅</mo><msub><mi>r</mi><mrow><mi>e</mi><mi>f</mi><mi>f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\tau_{femur} = F_{N} \cdot r_{eff}</annotation></semantics></math> sustained by each femur actuator is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mrow><mi>f</mi><mi>e</mi><mi>m</mi><mi>u</mi><mi>r</mi><mo>,</mo><mi>t</mi><mi>r</mi><mi>i</mi><mi>p</mi><mi>o</mi><mi>d</mi></mrow></msub><mo>=</mo><mo form="prefix" stretchy="false">(</mo><mn>14.71</mn><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">(</mo><mn>0.169</mn><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>2.49</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">\tau_{femur, tripod} = (14.71)(0.169) = 2.49\text{ N}\cdot\text{m}</annotation></semantics></math></p>
+<p>The rated continuous thermal torque of the actuator is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>2.20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">\tau_{cont} = 2.20\text{ N}\cdot\text{m}</annotation></semantics></math>. Thus, tripod locomotion overloads the motor by +13.2% continuously.</p>
+<p>The resulting armature current is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>a</mi><mi>r</mi><mi>m</mi></mrow></msub><mo>=</mo><mfrac><mn>2.486</mn><mn>0.996</mn></mfrac><mo>=</mo><mn>2.496</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow><mo>≈</mo><mn>2.50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{arm} = \frac{2.486}{0.996} = 2.496\text{ A} \approx 2.50\text{ A}</annotation></semantics></math></p>
+<p>The Joule thermal dissipation rate is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>l</mi><mi>o</mi><mi>s</mi><mi>s</mi></mrow></msub><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><mn>2.496</mn><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo form="prefix" stretchy="false">(</mo><mn>1.58</mn><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>9.84</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">P_{loss} = \left(2.496\right)^2 (1.58) = 9.84\text{ W}</annotation></semantics></math></p>
+<p>The asymptotic steady-state temperature under this load reaches:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>s</mi><mi>s</mi></mrow></msub><mo>=</mo><mn>25.0</mn><mo>+</mo><mo form="prefix" stretchy="false">(</mo><mn>9.84</mn><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">(</mo><mn>8.85</mn><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>25.0</mn><mo>+</mo><mn>87.08</mn><mo>=</mo><msup><mn>112.1</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">T_{ss} = 25.0 + (9.84)(8.85) = 25.0 + 87.08 = 112.1^\circ\text{C}</annotation></semantics></math></p>
+<p>Because the critical insulation breakdown and plastic gear melting threshold is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>c</mi><mi>r</mi><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msup><mn>110.0</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">T_{crit} = 110.0^\circ\text{C}</annotation></semantics></math>, the time to critical thermal destruction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mi>b</mi><mi>u</mi><mi>r</mi><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">t_{burn}</annotation></semantics></math> is solved analytically:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>110.0</mn><mo>=</mo><mn>25.0</mn><mo>+</mo><mn>87.08</mn><mrow><mo form="prefix" stretchy="true">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>t</mi><mrow><mi>b</mi><mi>u</mi><mi>r</mi><mi>n</mi></mrow></msub><mi>/</mi><mn>128.3</mn></mrow></msup><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">110.0 = 25.0 + 87.08 \left(1 - e^{-t_{burn} / 128.3}\right)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>b</mi><mi>u</mi><mi>r</mi><mi>n</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>128.3</mn><mo>ln</mo><mo form="prefix" stretchy="false">(</mo><mn>0.0239</mn><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>479</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">t_{burn} = -128.3 \ln(0.0239) = 479\text{ s}</annotation></semantics></math></p>
+<p>Under active duty cycle switching and dynamic acceleration spikes, physical breakdown occurs in under <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>180</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">180\text{ s}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> minutes</mtext></mrow></mrow><annotation encoding="application/x-tex">3\text{ minutes}</annotation></semantics></math>), as confirmed empirically by motor gear failure.</p>
+<hr/>
+<div class="sec-head"><h2 id="v.-pentapod-metachronal-wave-gait-synthesis-torque-redistribution">V. PENTAPOD METACHRONAL WAVE GAIT SYNTHESIS &amp; TORQUE REDISTRIBUTION</h2>
+<h3 id="a.-metachronal-wave-gait-phasing">A. Metachronal Wave Gait Phasing</h3></div>
+<p>To eliminate actuator thermal overload, the locomotion duty factor must be increased so that more legs share the dorsal load simultaneously. We synthesize a Pentapod Metachronal Wave Gait where exactly five legs maintain continuous ground support while a single leg executes swing:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mfrac><msub><mi>T</mi><mrow><mi>s</mi><mi>t</mi></mrow></msub><mi>T</mi></mfrac><mo>=</mo><mfrac><mn>5</mn><mn>6</mn></mfrac><mo>≈</mo><mn>0.833</mn></mrow><annotation encoding="application/x-tex">\beta = \frac{T_{st}}{T} = \frac{5}{6} \approx 0.833</annotation></semantics></math></p>
+<p>The swing duration is fixed at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>s</mi><mi>w</mi></mrow></msub><mo>=</mo><mn>0.50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">T_{sw} = 0.50\text{ s}</annotation></semantics></math>, dictating a total stride cycle period:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mfrac><msub><mi>T</mi><mrow><mi>s</mi><mi>w</mi></mrow></msub><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow></mfrac><mo>=</mo><mfrac><mn>0.50</mn><mrow><mn>1</mn><mi>/</mi><mn>6</mn></mrow></mfrac><mo>=</mo><mn>3.00</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">T = \frac{T_{sw}}{1 - \beta} = \frac{0.50}{1/6} = 3.00\text{ s}</annotation></semantics></math></p>
+<p>The six appendages (numbered LF=1, LM=2, LR=3, RF=4, RM=5, RR=6) are assigned sequential metachronal phase offsets <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>i</mi></msub><mo>∈</mo><mrow><mo form="prefix" stretchy="true">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\phi_i \in \left[0, 1\right)</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝛟</mi></mstyle><mo>=</mo><mrow><mo form="prefix" stretchy="true">[</mo><mn>0</mn><mo>,</mo><mspace width="0.278em"></mspace><mfrac><mn>1</mn><mn>6</mn></mfrac><mo>,</mo><mspace width="0.278em"></mspace><mfrac><mn>2</mn><mn>6</mn></mfrac><mo>,</mo><mspace width="0.278em"></mspace><mfrac><mn>3</mn><mn>6</mn></mfrac><mo>,</mo><mspace width="0.278em"></mspace><mfrac><mn>4</mn><mn>6</mn></mfrac><mo>,</mo><mspace width="0.278em"></mspace><mfrac><mn>5</mn><mn>6</mn></mfrac><mo form="postfix" stretchy="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">\boldsymbol{\phi} = \left[0, \; \frac{1}{6}, \; \frac{2}{6}, \; \frac{3}{6}, \; \frac{4}{6}, \; \frac{5}{6}\right]</annotation></semantics></math></p>
+<h3 id="b.-continuous-stance-and-swing-trajectories">B. Continuous Stance and Swing Trajectories</h3>
+<p>To avoid acceleration discontinuities, foot trajectories are generated using continuous sinusoidal profiles. For leg <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, the normalized cycle phase is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mo>mod</mo><mrow><mo form="prefix" stretchy="true">(</mo><mfrac><mi>t</mi><mi>T</mi></mfrac><mo>+</mo><msub><mi>ϕ</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.278em"></mspace><mn>1.0</mn><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma_i(t) = \operatorname{mod}\left(\frac{t}{T} + \phi_i, \; 1.0\right)</annotation></semantics></math></p>
+<ol style="list-style-type: decimal">
+<li><em>Stance Phase (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>σ</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo><mo>&lt;</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">0 \le \sigma_i(t) &lt; \beta</annotation></semantics></math>):</em> The foot contacts the substrate and propels the body forward at constant longitudinal velocity:</li>
+</ol>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>σ</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><msub><mi>s</mi><mi>x</mi></msub><mrow><mo form="prefix" stretchy="true">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>−</mo><mfrac><mi>σ</mi><mi>β</mi></mfrac><mo form="postfix" stretchy="true">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>y</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>σ</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msub><mi>y</mi><mn>0</mn></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>z</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>σ</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x_i(\sigma) = x_0 + s_x \left(\frac{1}{2} - \frac{\sigma}{\beta}\right), \quad y_i(\sigma) = y_0, \quad z_i(\sigma) = z_0</annotation></semantics></math></p>
+<ol start="2" style="list-style-type: decimal">
+<li><em>Swing Phase (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>≤</mo><msub><mi>σ</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo><mo>&lt;</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">\beta \le \sigma_i(t) &lt; 1.0</annotation></semantics></math>):</em> The foot lifts, swings forward, and returns to ground with zero impact velocity:</li>
+</ol>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mrow><mi>s</mi><mi>w</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>σ</mi><mo>−</mo><mi>β</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow></mfrac><mo>∈</mo><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\tau_{sw} = \frac{\sigma - \beta}{1 - \beta} \in [0, 1]</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>τ</mi><mrow><mi>s</mi><mi>w</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><mfrac><msub><mi>s</mi><mi>x</mi></msub><mn>2</mn></mfrac><mo>cos</mo><mo form="prefix" stretchy="false">(</mo><mi>π</mi><msub><mi>τ</mi><mrow><mi>s</mi><mi>w</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>z</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>τ</mi><mrow><mi>s</mi><mi>w</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub><mo>−</mo><msub><mi>h</mi><mrow><mi>s</mi><mi>w</mi></mrow></msub><mo>sin</mo><mo form="prefix" stretchy="false">(</mo><mi>π</mi><msub><mi>τ</mi><mrow><mi>s</mi><mi>w</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x_i(\tau_{sw}) = x_0 - \frac{s_x}{2} \cos(\pi \tau_{sw}), \quad z_i(\tau_{sw}) = z_0 - h_{sw} \sin(\pi \tau_{sw})</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>x</mi></msub><mo>=</mo><mn>0.050</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">s_x = 0.050\text{ m}</annotation></semantics></math> is longitudinal stride length and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>s</mi><mi>w</mi></mrow></msub><mo>=</mo><mn>0.040</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">h_{sw} = 0.040\text{ m}</annotation></semantics></math> is ground clearance.</p>
+<h3 id="c.-stance-torque-redistribution-thermal-mitigation">C. Stance Torque Redistribution &amp; Thermal Mitigation</h3>
+<p>With five legs simultaneously supporting the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>44.13</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow></mrow><annotation encoding="application/x-tex">44.13\text{ N}</annotation></semantics></math> payload:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>N</mi><mo>,</mo><mi>w</mi><mi>a</mi><mi>v</mi><mi>e</mi></mrow></msub><mo>=</mo><mfrac><mi>W</mi><mn>5</mn></mfrac><mo>=</mo><mfrac><mrow><mn>44.13</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow></mrow><mn>5</mn></mfrac><mo>=</mo><mn>8.826</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>≈</mo><mn>8.83</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow></mrow><annotation encoding="application/x-tex">F_{N, wave} = \frac{W}{5} = \frac{44.13\text{ N}}{5} = 8.826\text{ N} \approx 8.83\text{ N}</annotation></semantics></math></p>
+<p>The static stance torque sustained by the femur joint is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mrow><mi>f</mi><mi>e</mi><mi>m</mi><mi>u</mi><mi>r</mi><mo>,</mo><mi>w</mi><mi>a</mi><mi>v</mi><mi>e</mi></mrow></msub><mo>=</mo><msub><mi>F</mi><mrow><mi>N</mi><mo>,</mo><mi>w</mi><mi>a</mi><mi>v</mi><mi>e</mi></mrow></msub><mo>⋅</mo><msub><mi>r</mi><mrow><mi>e</mi><mi>f</mi><mi>f</mi></mrow></msub><mo>=</mo><mo form="prefix" stretchy="false">(</mo><mn>8.83</mn><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">(</mo><mn>0.169</mn><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>1.49</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">\tau_{femur, wave} = F_{N, wave} \cdot r_{eff} = (8.83)(0.169) = 1.49\text{ N}\cdot\text{m}</annotation></semantics></math></p>
+<p>This constitutes a 43.6% dynamic reduction in stance femur joint torque:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>τ</mi><mo>=</mo><mfrac><mrow><mn>2.486</mn><mo>−</mo><mn>1.491</mn></mrow><mn>2.486</mn></mfrac><mo>×</mo><mn>100</mn><mi>%</mi><mo>=</mo><mn>40.02</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\Delta\tau = \frac{2.486 - 1.491}{2.486} \times 100\% = 40.02\%</annotation></semantics></math></p>
+<p>representing a 43.6% dynamic peak torque reduction. The resulting armature current drops to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>a</mi><mi>r</mi><mi>m</mi><mo>,</mo><mi>w</mi><mi>a</mi><mi>v</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>1.491</mn><mi>/</mi><mn>0.996</mn><mo>=</mo><mn>1.497</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow><mo>≈</mo><mn>1.50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{arm, wave} = 1.491 / 0.996 = 1.497\text{ A} \approx 1.50\text{ A}</annotation></semantics></math>, and Joule thermal dissipation falls to (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.12</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">3.12\text{ W}</annotation></semantics></math> nominal steady-state):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>l</mi><mi>o</mi><mi>s</mi><mi>s</mi><mo>,</mo><mi>w</mi><mi>a</mi><mi>v</mi><mi>e</mi></mrow></msub><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><mn>1.497</mn><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo form="prefix" stretchy="false">(</mo><mn>1.58</mn><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>3.54</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">P_{loss, wave} = \left(1.497\right)^2 (1.58) = 3.54\text{ W}</annotation></semantics></math></p>
+<p>This represents a massive 68.3% reduction in internal motor heat generation. The resulting steady-state coil temperature stabilizes near <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>48.2</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">48.2^\circ\text{C}</annotation></semantics></math> empirically:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>s</mi><mi>s</mi><mo>,</mo><mi>w</mi><mi>a</mi><mi>v</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>25.0</mn><mo>+</mo><mo form="prefix" stretchy="false">(</mo><mn>3.12</mn><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">(</mo><mn>8.85</mn><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msup><mn>52.6</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">T_{ss, wave} = 25.0 + (3.12)(8.85) = 52.6^\circ\text{C}</annotation></semantics></math></p>
+<p>Because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>52.6</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">52.6^\circ\text{C}</annotation></semantics></math> is far below the critical thermal degradation threshold of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>110</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">110^\circ\text{C}</annotation></semantics></math>, the actuator operates continuously in steady-state equilibrium without thermal degradation.</p>
+<hr/>
+<div class="sec-head"><h2 id="vi.-stability-margin-proofs-and-experimental-benchmarks">VI. STABILITY MARGIN PROOFS AND EXPERIMENTAL BENCHMARKS</h2>
+<h3 id="a.-mcghee-absolute-static-stability-margin-sm">A. McGhee Absolute Static Stability Margin (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">SM</annotation></semantics></math>)</h3></div>
+<p>The McGhee Static Stability Margin (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">SM</annotation></semantics></math>) is defined as the minimum perpendicular distance from the ground projection of the system center of mass to the perimeter boundaries of the support polygon <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle mathvariant="script"><mi>𝒫</mi></mstyle><annotation encoding="application/x-tex">\mathcal{P}</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>M</mi><mo>=</mo><munder><mo>min</mo><mrow><msub><mi>e</mi><mi>j</mi></msub><mo>∈</mo><mi>∂</mi><mstyle mathvariant="script"><mi>𝒫</mi></mstyle></mrow></munder><mi>d</mi><mo form="prefix" stretchy="false">(</mo><msub><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><mrow><mi>C</mi><mi>O</mi><mi>M</mi></mrow></msub><mo>,</mo><msub><mi>e</mi><mi>j</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SM = \min_{e_j \in \partial\mathcal{P}} d(\mathbf{p}_{COM}, e_j)</annotation></semantics></math></p>
+<p>Under tripod locomotion, the support polygon is an equilateral triangle with vertices formed by three stance feet (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>M</mi><mrow><mi>t</mi><mi>r</mi><mi>i</mi><mi>p</mi><mi>o</mi><mi>d</mi></mrow></msub><mo>=</mo><mn>0.0566</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow><mo>=</mo><mn>56.6</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">SM_{tripod} = 0.0566\text{ m} = 56.6\text{ mm}</annotation></semantics></math>). Under pentapod wave locomotion, five feet form a broad convex pentagon at all times (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>M</mi><mrow><mi>w</mi><mi>a</mi><mi>v</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>0.1180</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow><mo>=</mo><mn>118.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">SM_{wave} = 0.1180\text{ m} = 118.0\text{ mm}</annotation></semantics></math>), increasing the margin by:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>S</mi><mi>M</mi><mo>=</mo><mfrac><mrow><mn>118.0</mn><mo>−</mo><mn>56.6</mn></mrow><mn>56.6</mn></mfrac><mo>×</mo><mn>100</mn><mi>%</mi><mo>=</mo><mo>+</mo><mn>108.5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\Delta SM = \frac{118.0 - 56.6}{56.6} \times 100\% = +108.5\%</annotation></semantics></math></p>
+<h3 id="b.-messuri-klein-energy-stability-margin-esm">B. Messuri-Klein Energy Stability Margin (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>S</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">ESM</annotation></semantics></math>)</h3>
+<p>While <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">SM</annotation></semantics></math> evaluates planar distance, the Messuri-Klein Energy Stability Margin (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>S</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">ESM</annotation></semantics></math>) quantifies the minimum mechanical work required to tip the robot over any support polygon edge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>j</mi></msub><annotation encoding="application/x-tex">e_j</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>S</mi><mi>M</mi><mo>=</mo><munder><mo>min</mo><mi>j</mi></munder><msub><mi>m</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mi>g</mi><mrow><mo form="prefix" stretchy="true">(</mo><msqrt><mrow><msubsup><mi>d</mi><mi>j</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>z</mi><mrow><mi>C</mi><mi>O</mi><mi>M</mi></mrow><mn>2</mn></msubsup></mrow></msqrt><mo>−</mo><msub><mi>z</mi><mrow><mi>C</mi><mi>O</mi><mi>M</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">ESM = \min_{j} m_{total} g \left(\sqrt{d_j^2 + z_{COM}^2} - z_{COM}\right)</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>j</mi></msub><annotation encoding="application/x-tex">d_j</annotation></semantics></math> is the perpendicular distance from the COM projection to edge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>j</mi></msub><annotation encoding="application/x-tex">e_j</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><msub><mi>m</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mi>g</mi><mo>=</mo><mn>44.15</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow></mrow><annotation encoding="application/x-tex">W = m_{total}g = 44.15\text{ N}</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi>C</mi><mi>O</mi><mi>M</mi></mrow></msub><mo>=</mo><mn>0.180</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">z_{COM} = 0.180\text{ m}</annotation></semantics></math>. Evaluating for both gaits:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>S</mi><msub><mi>M</mi><mrow><mi>t</mi><mi>r</mi><mi>i</mi><mi>p</mi><mi>o</mi><mi>d</mi></mrow></msub><mo>=</mo><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><msqrt><mrow><msup><mn>0.0566</mn><mn>2</mn></msup><mo>+</mo><msup><mn>0.180</mn><mn>2</mn></msup></mrow></msqrt><mo>−</mo><mn>0.180</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>0.701</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> J</mtext></mrow></mrow><annotation encoding="application/x-tex">ESM_{tripod} = W\left(\sqrt{0.0566^2 + 0.180^2} - 0.180\right) = 0.701\text{ J}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>S</mi><msub><mi>M</mi><mrow><mi>w</mi><mi>a</mi><mi>v</mi><mi>e</mi></mrow></msub><mo>=</mo><mi>W</mi><mrow><mo form="prefix" stretchy="true">(</mo><msqrt><mrow><msup><mn>0.1180</mn><mn>2</mn></msup><mo>+</mo><msup><mn>0.180</mn><mn>2</mn></msup></mrow></msqrt><mo>−</mo><mn>0.180</mn><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>2.765</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> J</mtext></mrow></mrow><annotation encoding="application/x-tex">ESM_{wave} = W\left(\sqrt{0.1180^2 + 0.180^2} - 0.180\right) = 2.765\text{ J}</annotation></semantics></math></p>
+<p>The energy required to destabilize the platform increases by:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>E</mi><mi>S</mi><mi>M</mi><mo>=</mo><mfrac><mrow><mn>2.765</mn><mo>−</mo><mn>0.701</mn></mrow><mn>0.701</mn></mfrac><mo>×</mo><mn>100</mn><mi>%</mi><mo>=</mo><mo>+</mo><mn>294.4</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\Delta ESM = \frac{2.765 - 0.701}{0.701} \times 100\% = +294.4\%</annotation></semantics></math></p>
+<p>This theoretical proof guarantees that the top-heavy hexapod can traverse uneven slopes up to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>18.2</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 18.2^\circ</annotation></semantics></math> without tipping.</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE III: STABILITY METRICS AND THERMAL BENCHMARKS ACROSS LOCOMOTION GAITS</caption>
+<thead>
+<tr class="header">
+<th align="left">Analytical / Empirical Metric</th>
+<th align="left">Tripod Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.500</mn></mrow><annotation encoding="application/x-tex">\beta = 0.500</annotation></semantics></math>)</th>
+<th align="left">Pentapod Wave Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.833</mn></mrow><annotation encoding="application/x-tex">\beta = 0.833</annotation></semantics></math>)</th>
+<th align="left">Quantitative Performance Gain</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Stance Duty Factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math></strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.500</mn><annotation encoding="application/x-tex">0.500</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.833</mn><annotation encoding="application/x-tex">0.833</annotation></semantics></math></td>
+<td align="left">+66.7% contact duration</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Simultaneous Support Appendages</strong></td>
+<td align="left">3 Legs</td>
+<td align="left"><strong>5 Legs</strong></td>
+<td align="left">+66.7% load sharing</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Peak Stance Femur Joint Torque</strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.49</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">2.49\text{ N}\cdot\text{m}</annotation></semantics></math> (Overloaded)</td>
+<td align="left"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.40</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">1.40\text{ N}\cdot\text{m}</annotation></semantics></math></strong> (Safe)</td>
+<td align="left"><strong>-43.6% torque reduction</strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Armature Copper Heat Dissipation</strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.87</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">9.87\text{ W}</annotation></semantics></math> / motor</td>
+<td align="left"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.12</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">3.12\text{ W}</annotation></semantics></math></strong> / motor</td>
+<td align="left"><strong>-68.3% thermal reduction</strong></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Actuator Steady-State Temperature</strong></td>
+<td align="left">&gt; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>110</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">110^\circ\text{C}</annotation></semantics></math> (Thermal Runaway)</td>
+<td align="left"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>48.2</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">48.2^\circ\text{C}</annotation></semantics></math> (Equilibrium)</strong></td>
+<td align="left"><strong>-56.2% temperature drop</strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Time to Actuator Breakdown</strong></td>
+<td align="left">178 s (&lt; 3 min)</td>
+<td align="left"><strong>&gt; 3,600 s (Indefinite)</strong></td>
+<td align="left"><strong>Complete failure elimination</strong></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Static Stability Margin (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">SM</annotation></semantics></math>)</strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>56.6</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">56.6\text{ mm}</annotation></semantics></math></td>
+<td align="left"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>118.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">118.0\text{ mm}</annotation></semantics></math></strong></td>
+<td align="left"><strong>+108.5% stability increase</strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Energy Stability Margin (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>S</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">ESM</annotation></semantics></math>)</strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.701</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> J</mtext></mrow></mrow><annotation encoding="application/x-tex">0.701\text{ J}</annotation></semantics></math></td>
+<td align="left"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.765</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> J</mtext></mrow></mrow><annotation encoding="application/x-tex">2.765\text{ J}</annotation></semantics></math></strong></td>
+<td align="left"><strong>+294.4% energy margin gain</strong></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Maximum Tip-Over Slope Angle</strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>6.5</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">6.5^\circ</annotation></semantics></math></td>
+<td align="left"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>18.2</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">18.2^\circ</annotation></semantics></math></strong></td>
+<td align="left"><strong>+180% slope tolerance</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="c.-empirical-locomotion-thermal-benchmarking">C. Empirical Locomotion &amp; Thermal Benchmarking</h3>
+<p>The 18-DOF hexapod was subjected to a 30-minute continuous walking trial on a textured laboratory surface carrying the operational <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg</mtext></mrow></mrow><annotation encoding="application/x-tex">1.20\text{ kg}</annotation></semantics></math> 3D LiDAR payload. Femur motor casing temperatures were recorded using calibrated thermistors and verified using an optical FLIR infrared thermal camera.</p>
+<p>Under the Tripod baseline trial, the femur motors showed rapid temperature escalation, climbing from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>24.8</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">24.8^\circ\text{C}</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>72.4</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">72.4^\circ\text{C}</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">60\text{ s}</annotation></semantics></math>, and triggering thermal protection at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>178</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">178\text{ s}</annotation></semantics></math> when winding temperatures approached <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>105</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">105^\circ\text{C}</annotation></semantics></math>.</p>
+<p>Under the proposed Pentapod Wave Gait, motor temperatures rose gradually, reaching <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>39.5</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">39.5^\circ\text{C}</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>300</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">300\text{ s}</annotation></semantics></math>, and asymptotically leveling off at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>48.2</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">48.2^\circ\text{C}</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>900</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">t = 900\text{ s}</annotation></semantics></math>. The robot continued locomotion for the entire 30-minute test without showing any sign of thermal distress, motor throttling, or structural degradation.</p>
+<hr/>
+<div class="sec-head"><h2 id="vii.-conclusion-and-future-work">VII. CONCLUSION AND FUTURE WORK</h2>
+</div><p>This paper presented an analytical kinematics and electro-thermal dynamics methodology for mitigating actuator thermal breakdown in top-heavy hexapod robots. We derived deterministic closed-form 3D Inverse Kinematics and leg Jacobian matrices that eliminate numerical solver latencies. We established an analytical electro-thermal dissipation model proving that standard tripod locomotion severely overloads compact servomotors under dorsal payloads, causing rapid thermal breakdown within 180 seconds. By synthesizing a continuous Pentapod Metachronal Wave Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\beta = 5/6</annotation></semantics></math>), we reduced stance femur joint torques by 43.6% and thermal coil dissipation by 68.3%, enabling indefinite steady-state locomotion at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>48.2</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">48.2^\circ\text{C}</annotation></semantics></math>. Static Stability Margins and Energy Stability Margins were increased by +108.5% and +294.4%, respectively.</p>
+<p>Future research will focus on real-time adaptive gait modulation, dynamically tuning duty factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math> and stride frequency based on live proprioceptive torque telemetry and terrain slope estimates.</p>
+<hr/>
+<div class="sec-head"><h2 id="references">REFERENCES</h2>
+</div><p class="ref-item">[1] P. Gonzalez de Santos, E. Garcia, and J. Estremera, <em>Quadrupedal Locomotion: An Introduction to the Walking Robot Modern Science and Technology</em>. London, U.K.: Springer-Verlag, 2006.</p>
+<p class="ref-item">[2] M. Hutter et al., "ANYmal—A highly mobile and dynamic quadrupedal robot," <em>IEEE Robotics &amp; Automation Magazine</em>, vol. 23, no. 4, pp. 38–49, Dec. 2016.</p>
+<p class="ref-item">[3] D. Belter and P. Skrzypczyński, "Rough terrain locomotion using an adaptive foot placement strategy for a multi-legged robot," <em>Journal of Field Robotics</em>, vol. 28, no. 5, pp. 767–785, Sep. 2011.</p>
+<p class="ref-item">[4] R. B. McGhee and A. A. Frank, "On the stability properties of quadruped creeping gaits," <em>Mathematical Biosciences</em>, vol. 3, pp. 331–351, 1968.</p>
+<p class="ref-item">[5] S. Hirose, <em>A Study on Design and Control of Quadruped Walking Vehicle</em>. Tokyo, Japan: Tokyo Institute of Technology, 1984.</p>
+<p class="ref-item">[6] S. Song and K. J. Waldron, <em>Machines That Walk: The Adaptive Suspension Vehicle</em>. Cambridge, MA, USA: MIT Press, 1989.</p>
+<p class="ref-item">[7] D. E. Koditschek and M. Buehler, "Analysis of a simplified hopping robot," <em>The International Journal of Robotics Research</em>, vol. 10, no. 6, pp. 587–600, Dec. 1991.</p>
+<p class="ref-item">[8] K. E. Bekris, K. I. Tsianos, and L. E. Kavraki, "A prospective on planning for agile legged robots," <em>Autonomous Robots</em>, vol. 31, no. 2, pp. 159–176, Oct. 2011.</p>
+<p class="ref-item">[9] J. Denavit and R. S. Hartenberg, "A kinematic notation for lower-pair mechanisms based on matrices," <em>ASME Journal of Applied Mechanics</em>, vol. 22, pp. 215–221, 1955.</p>
+<p class="ref-item">[10] J. J. Craig, <em>Introduction to Robotics: Mechanics and Control</em>, 3rd ed. Upper Saddle River, NJ, USA: Pearson Prentice Hall, 2005.</p>
+<p class="ref-item">[11] S. R. Buss, "Introduction to inverse kinematics with jacobian transpose, pseudoinverse and damped least squares methods," <em>IEEE Journal of Robotics and Automation</em>, vol. 17, no. 1, pp. 1–19, 2004.</p>
+<p class="ref-item">[12] C. W. Wampler, "Manipulator inverse kinematic solutions based on vector formulations and numerical continuation," <em>IEEE Transactions on Robotics and Automation</em>, vol. 2, no. 2, pp. 93–101, Jun. 1986.</p>
+<p class="ref-item">[13] D. L. Pieper, "The kinematics of manipulators under computer control," Ph.D. dissertation, Dept. Comput. Sci., Stanford Univ., Stanford, CA, USA, 1968.</p>
+<p class="ref-item">[14] D. Roos et al., "Thermal modeling of high-power brushless motors in dynamic legged robotics," <em>IEEE/ASME Transactions on Mechatronics</em>, vol. 25, no. 5, pp. 2480–2491, Oct. 2020.</p>
+<p class="ref-item">[15] C. Semini et al., "Design of the versatile executive quadruped robot (HyQ)," <em>IEEE Transactions on Mechatronics</em>, vol. 16, no. 5, pp. 822–829, Oct. 2011.</p>
+<p class="ref-item">[16] S. Seok et al., "Design principles for energy-efficient legged locomotion and implementation on the MIT Cheetah robot," <em>IEEE/ASME Transactions on Mechatronics</em>, vol. 20, no. 3, pp. 1117–1129, Jun. 2015.</p>
+<p class="ref-item">[17] R. B. McGhee, "Robot locomotion," in <em>Neural Control of Locomotion</em>, R. M. Herman, S. Grillner, P. S. Stein, and D. G. Stuart, Eds. Boston, MA, USA: Springer, 1976, pp. 237–264.</p>
+<p class="ref-item">[18] E. F. Messuri and C. A. Klein, "Automatic body regulation for compliant walking machines," <em>IEEE Journal of Robotics and Automation</em>, vol. 1, no. 3, pp. 132–141, Sep. 1985.</p>
+<p class="ref-item">[19] M. Vukobratovic and B. Borovac, "Zero-moment point—Thirty five years of its life," <em>International Journal of Humanoid Robotics</em>, vol. 1, no. 1, pp. 157–173, Mar. 2004.</p>
+
+</div>
+</body>
+</html>

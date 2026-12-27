@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Article 1: Carrying Industrial 3D LiDAR on a Budget 18-DOF Hexapod</title>
+<style>
+  @page {
+    size: letter;
+    margin-top: 0.55in;
+    margin-bottom: 0.55in;
+    margin-left: 0.50in;
+    margin-right: 0.50in;
+    @top-left {
+      content: "IEEE ROBOTICS & AUTOMATION FEATURE ARTICLE SERIES. 2026";
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 7.5pt;
+      font-style: italic;
+      color: #333;
+    }
+    @top-right {
+      content: "SAIN & MALLIK: HEAVY-PAYLOAD EDGE HEXAPODS WITHOUT THERMAL OR RAM FAILURE";
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 7.5pt;
+      color: #333;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 8.5pt;
+    }
+  }
+  body {
+    font-family: 'Times New Roman', 'DejaVu Serif', Times, serif;
+    font-size: 10pt;
+    line-height: 1.18;
+    color: #000;
+    margin: 0; padding: 0;
+  }
+  .banner { width: 100%; margin-bottom: 10pt; text-align: center; }
+  .banner h1 {
+    font-size: 18.5pt;
+    font-weight: normal;
+    text-align: center;
+    margin: 0 0 8pt 0;
+    line-height: 1.16;
+    letter-spacing: -0.2px;
+  }
+  .banner p { margin: 3pt 0; text-align: center; }
+  .banner .abstract-box {
+    margin: 10pt 0.25in 10pt 0.25in;
+    font-size: 8.8pt;
+    line-height: 1.22;
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+  .banner .abstract-box p { text-align: justify; margin: 4pt 0; }
+  .banner hr { border: 0; border-top: 0.5pt solid #888; margin: 8pt 0; }
+  .banner .table-span { margin: 8pt 0; text-align: left; }
+
+  .columns {
+    column-count: 2;
+    column-gap: 0.22in;
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    font-size: 10pt;
+    line-height: 1.18;
+    overflow-wrap: break-word;
+  }
+  .sec-head {
+    display: block;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+  }
+  .columns h2 {
+    display: block;
+    font-size: 10pt;
+    font-variant: small-caps;
+    text-align: center;
+    margin: 11pt 0 4pt 0;
+    font-weight: bold;
+    break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .columns h3 {
+    display: block;
+    font-size: 10pt;
+    font-style: italic;
+    font-weight: normal;
+    margin: 8pt 0 3pt 0;
+    break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .columns h4 {
+    display: block;
+    font-size: 9.5pt;
+    font-weight: bold;
+    margin: 6pt 0 2pt 0;
+    break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .columns hr { display: none; }
+  .columns p {
+    margin: 0 0 5pt 0;
+    text-indent: 1.2em;
+    orphans: 3;
+    widows: 3;
+  }
+  .columns p.ref-item {
+    text-indent: -1.4em;
+    padding-left: 1.4em;
+    margin: 0 0 3.5pt 0;
+    font-size: 8.6pt;
+    line-height: 1.15;
+    text-align: justify;
+  }
+  code {
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 8.1pt;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .table-span {
+    column-span: all;
+    -webkit-column-span: all;
+    width: 100%;
+    margin: 9pt 0 8pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    clear: both;
+  }
+  .figure-span {
+    column-span: all;
+    -webkit-column-span: all;
+    width: 100%;
+    margin: 8pt 0 9pt 0;
+    text-align: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    clear: both;
+  }
+  .figure-span figure {
+    margin: 0 auto;
+    padding: 0;
+    width: 100%;
+    text-align: center;
+  }
+  .figure-span img {
+    max-width: 96%;
+    max-height: 3.15in;
+    height: auto;
+    width: auto;
+    border: 0.4pt solid #ccc;
+    padding: 2pt;
+    background: #fff;
+  }
+  .figure-span figcaption {
+    font-size: 8.4pt;
+    color: #111;
+    margin-top: 4pt;
+    text-align: center;
+    font-style: italic;
+  }
+  .styled-table {
+    width: 100% !important;
+    border-collapse: collapse;
+    margin: 0 auto;
+    font-size: 8.2pt;
+    line-height: 1.20;
+    table-layout: auto;
+  }
+  .styled-table caption {
+    font-size: 8.5pt;
+    font-weight: bold;
+    font-variant: small-caps;
+    margin-bottom: 5pt;
+    text-align: center;
+    caption-side: top;
+    letter-spacing: 0.3px;
+  }
+  .styled-table th, .styled-table td {
+    border-top: 0.5pt solid #333;
+    border-bottom: 0.5pt solid #333;
+    padding: 3.5pt 5pt;
+    text-align: left;
+    word-break: normal;
+    overflow-wrap: break-word;
+    vertical-align: top;
+  }
+  .styled-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    border-top: 1.2pt solid #000;
+    border-bottom: 1.2pt solid #000;
+  }
+  p > math[display="block"], .math.display, div.math.display, span.math.display {
+    display: block !important;
+    max-width: 100% !important;
+    margin: 5pt 0 !important;
+    text-align: center !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    font-size: 8.9pt;
+  }
+  ol, ul { margin: 4pt 0 6pt 0; padding-left: 1.4em; }
+  li { margin-bottom: 3pt; text-align: justify; text-indent: 0; }
+  
+  mtable.ml-bmatrix {
+    display: inline-table;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 3pt 1pt;
+    padding: 2pt 4pt;
+    border-left: 1pt solid #000;
+    border-right: 1pt solid #000;
+    background:
+      linear-gradient(#000, #000) top left / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) bottom left / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) top right / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) bottom right / 3.5pt 1pt no-repeat;
+  }
+  mtable.ml-bmatrix mtd { padding: 0.5pt 3pt; text-align: center; }
+
+  mtable.ml-cases {
+    display: inline-table;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 3pt 2pt;
+    padding: 2pt 2pt 2pt 9pt;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 100' preserveAspectRatio='none'><path d='M10 1 C5 1 5 6 5 18 L5 42 C5 48 2 50 1 50 C2 50 5 52 5 58 L5 82 C5 94 5 99 10 99' fill='none' stroke='%23000' stroke-width='2.1' vector-effect='non-scaling-stroke'/></svg>");
+    background-size: 7pt 100%;
+    background-repeat: no-repeat;
+    background-position: left center;
+  }
+  mtable.ml-cases mtd { padding: 0.5pt 3pt; text-align: left; }
+
+</style>
+</head>
+<body>
+<div class="banner">
+<h1 id="carrying-industrial-3d-lidar-on-a-budget-18-dof-hexapod-solving-thermal-runaway-costmap-traps-and-the-4-gb-edge-memory-wall">Carrying Industrial 3D LiDAR on a Budget 18-DOF Hexapod: Solving Thermal Runaway, Costmap Traps, and the 4 GB Edge Memory Wall</h1>
+<p><strong>Naman Sain</strong> and <strong>Souvik Mallik</strong><br/>
+<em>Robotics and Autonomous Systems Laboratory, Department of Computer Science &amp; Engineering</em><br/>
+<em>NIMS Institute of Engineering and Technology, NIMS University Rajasthan, Jaipur, India</em></p>
+<hr/>
+<p><strong><em>Overview</em></strong>—<strong>Mounting a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg</mtext></mrow></mrow><annotation encoding="application/x-tex">1.20\text{ kg}</annotation></semantics></math> 16-layer SICK MultiScan 100 3D LiDAR onto a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.30</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg</mtext></mrow></mrow><annotation encoding="application/x-tex">3.30\text{ kg}</annotation></semantics></math> modular 18-degree-of-freedom (18-DOF) hexapod powered by a 4 GB NVIDIA Jetson Eagle 101 computer bridges two rarely compatible worlds: industrial perceptual intelligence and accessible commodity actuation. Yet textbook legged architectures fail rapidly under this combination. Standard tripod gaits thermally destroy femur coils in under three minutes, raw laser scans cage the navigation planner behind phantom limb rings, magnetometer compasses jump wildly beside motor currents, and running Gazebo alongside volumetric 3D octrees crashes Linux memory. This feature article distills our physical debugging and systems-engineering blueprint—combining pentapod wave phasing, microsecond cylindrical self-filtering, shielded LiDAR-IMU deadband odometry, Dual-Manifold SLAM, and aggressive memory pruning to sustain continuous indoor exploration within 3.03 GiB of RAM.</strong></p>
+<p><strong><em>Key Topics</em></strong>—<strong>Field robotics engineering, thermal stabilization, pentapod wave gait, LiDAR self-occlusion, dual-manifold SLAM, embedded Jetson profiling.</strong></p>
+<hr/>
+
+</div>
+<div class="columns">
+<div class="sec-head"><h2 id="i.-introduction">I. INTRODUCTION</h2>
+</div><p>In academic and agile field robotics, adding serious 3D perception normally triggers a cascading hardware budget escalation. An industrial multi-layer 3D LiDAR demands higher actuator torque; higher torque pushes teams away from affordable open-loop digital PWM servos toward multi-thousand-dollar smart actuators; and dense 3D point clouds push onboard compute from compact 4 GB ARM boards to power-hungry x86 laptops. Our project asked a direct systems question: can an 18-DOF spider robot built around commodity servos and a 4 GB Jetson Eagle 101 host a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg</mtext></mrow></mrow><annotation encoding="application/x-tex">1.20\text{ kg}</annotation></semantics></math> SICK MultiScan 100 3D LiDAR continuously without burning motors, losing localization, or exhausting RAM?</p>
+<p>Walking the physical hardware outside simulation surfaced four tightly coupled failure modes that textbook examples rarely warn builders about. Solving them required cross-layer rethinking across mechanical gait phasing, motor thermodynamics, point-cloud geometry, and operating-system process scheduling (Table I).</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE I: FIELD FAILURE MODES VERSUS VERIFIED SYSTEMS-ENGINEERING SOLUTIONS</caption>
+<thead>
+<tr class="header">
+<th align="left">Observed Field Failure</th>
+<th align="left">Root Physical / Software Cause</th>
+<th align="left">Verified Applied Remedy</th>
+<th align="left">Measured Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Motor Burnout (&lt; 3 min)</strong></td>
+<td align="left">Tripod gait loads 3 legs (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.49</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">2.49\text{ N}\cdot\text{m}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.87</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">9.87\text{ W}</annotation></semantics></math> coil heat)</td>
+<td align="left"><strong>Pentapod Metachronal Wave (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\beta = 5/6</annotation></semantics></math>)</strong></td>
+<td align="left"><strong>Torque -43.6% (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.40</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">1.40\text{ N}\cdot\text{m}</annotation></semantics></math>), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>48.2</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">48.2^\circ\text{C}</annotation></semantics></math></strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Planner Trapped in Cage</strong></td>
+<td align="left">Lower 8 LiDAR beams hit limbs (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.18</mn><mtext mathvariant="normal">–</mtext><mn>0.39</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.18\text{–}0.39\text{ m}</annotation></semantics></math>)</td>
+<td align="left"><strong>Analytical <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.450</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.450\text{ m}</annotation></semantics></math> Cylindrical Filter</strong></td>
+<td align="left"><strong>Zero Traps (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.78</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">0.78\text{ ms}</annotation></semantics></math> latency)</strong></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Map Ghosting &amp; Yaw Jumps</strong></td>
+<td align="left">Motor currents corrupt Mag; tilt skews 2D walls</td>
+<td align="left"><strong>Shielded <code>/multiScan/imu</code> + Deadband + Dual-TF</strong></td>
+<td align="left"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.038</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.038\text{ m}</annotation></semantics></math> ATE, Zero Rest Smear</strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>OOM Linux Hang on Jetson</strong></td>
+<td align="left">Gazebo UI + Server consume <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>1.54</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GB</mtext></mrow></mrow><annotation encoding="application/x-tex">\approx 1.54\text{ GB}</annotation></semantics></math> RAM</td>
+<td align="left"><strong>Headless Hardware Bringup (<code>use_sim_time=false</code>)</strong></td>
+<td align="left"><strong>Fits Cleanly in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>099</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> MB</mtext></mrow></mrow><annotation encoding="application/x-tex">3,099\text{ MB}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.03</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GiB</mtext></mrow></mrow><annotation encoding="application/x-tex">3.03\text{ GiB}</annotation></semantics></math>)</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr/>
+<div class="sec-head"><h2 id="ii.-why-tripod-gaits-burn-out-under-top-heavy-lidar">II. WHY TRIPOD GAITS BURN OUT UNDER TOP-HEAVY LIDAR</h2>
+</div><p>Conventionally, hexapod builders reach first for the alternating tripod gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.500</mn></mrow><annotation encoding="application/x-tex">\beta = 0.500</annotation></semantics></math>): three legs lift while three stance legs hold the robot. While fast over flat floors with minimal sensor loads, tripod phasing concentrates total platform weight (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg</mtext></mrow></mrow><annotation encoding="application/x-tex">4.50\text{ kg}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>44.15</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow></mrow><annotation encoding="application/x-tex">W = 44.15\text{ N}</annotation></semantics></math>) across just three femur pivots. With an elevated dorsal COM (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi>C</mi><mi>O</mi><mi>M</mi></mrow></msub><mo>=</mo><mn>0.180</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">z_{COM} = 0.180\text{ m}</annotation></semantics></math>), dynamic peak stance femur torque climbs to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.49</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">2.49\text{ N}\cdot\text{m}</annotation></semantics></math>—exceeding continuous thermal ratings (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">2.20\text{ N}\cdot\text{m}</annotation></semantics></math>). Because winding Joule losses scale as torque squared (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>l</mi><mi>o</mi><mi>s</mi><mi>s</mi></mrow></msub><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><msub><mi>R</mi><mi>a</mi></msub><mo>=</mo><mo form="prefix" stretchy="false">(</mo><mi>τ</mi><mi>/</mi><msub><mi>K</mi><mi>t</mi></msub><msup><mo form="postfix" stretchy="false">)</mo><mn>2</mn></msup><msub><mi>R</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">P_{loss} = I^2 R_a = (\tau/K_t)^2 R_a</annotation></semantics></math>), drawing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">2.50\text{ A}</annotation></semantics></math> across <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.58</mn><mspace width="0.167em"></mspace><mi>Ω</mi></mrow><annotation encoding="application/x-tex">1.58\,\Omega</annotation></semantics></math> dumps <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.87</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">9.87\text{ W}</annotation></semantics></math> into sealed servo casings until insulation fails above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>110</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">110^\circ\text{C}</annotation></semantics></math> in roughly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>178</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">178\text{ s}</annotation></semantics></math>.</p>
+<p>Switching cleanly to a <strong>Pentapod Metachronal Wave Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\beta = 5/6</annotation></semantics></math>)</strong> resolves the thermal crisis through pure kinematics without changing motors. Only one appendage swings in sequence (<code>LF -&gt; RM -&gt; LR -&gt; RF -&gt; LM -&gt; RR</code>) while five maintain firm ground contact. Five-leg sharing slashes peak dynamic femur torque by 43.6% down to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.40</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">1.40\text{ N}\cdot\text{m}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.406</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">1.406\text{ A}</annotation></semantics></math>), triggering a quadratic 68.4% drop in coil heating to just <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.12</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">3.12\text{ W}</annotation></semantics></math>. Empirically, casing temperatures plateau indefinitely at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>48.2</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">48.2^\circ\text{C}</annotation></semantics></math> (Fig. 1).</p>
+<p>Equally critical on uneven terrain, shifting from a narrow triangular tripod polygon to a broad five-cornered pentagon expands the McGhee Static Stability Margin (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">SM</annotation></semantics></math>) by +108.5% (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>56.6</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow><mo>→</mo><mn>118.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">56.6\text{ mm} \rightarrow 118.0\text{ mm}</annotation></semantics></math>) and nearly quadruples the Messuri-Klein Energy Stability Margin (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>S</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">ESM</annotation></semantics></math>) by +294.4% (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.701</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> J</mtext></mrow><mo>→</mo><mn>2.765</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> J</mtext></mrow></mrow><annotation encoding="application/x-tex">0.701\text{ J} \rightarrow 2.765\text{ J}</annotation></semantics></math>), raising safe tip-over slope tolerance from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>6.5</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">6.5^\circ</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>18.2</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">18.2^\circ</annotation></semantics></math> (Fig. 2).</p>
+<div class="figure">
+<img alt="Fig. 1. Winding thermal stabilization (178 s tripod breakdown vs. 48.2 C pentapod equilibrium) alongside five-legged wave gait timing sequence." src="../figures/fig2_wave_gait_vs_tripod_thermal.png"/>
+<p class="caption">Fig. 1. Winding thermal stabilization (178 s tripod breakdown vs. 48.2 C pentapod equilibrium) alongside five-legged wave gait timing sequence.</p>
+</div>
+<div class="figure">
+<img alt="Fig. 2. Geometric expansion from triangular tripod polygon (SM = 56.6 mm) to pentagonal wave polygon (SM = 118.0 mm, +294.4% ESM gain)." src="../figures/fig3_stability_polygons_esm.png"/>
+<p class="caption">Fig. 2. Geometric expansion from triangular tripod polygon (SM = 56.6 mm) to pentagonal wave polygon (SM = 118.0 mm, +294.4% ESM gain).</p>
+</div>
+<hr/>
+<div class="sec-head"><h2 id="iii.-defeating-costmap-trapping-and-magnetic-yaw-jumps">III. DEFEATING COSTMAP TRAPPING AND MAGNETIC YAW JUMPS</h2>
+</div><p>Once mechanically stable, initial SLAM trials failed almost immediately: the navigation planner froze believing it was walled inside a circular cage. Inspection revealed the culprit—the lower 8 vertical layers of the dorsal SICK MultiScan 100 scan downward across <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msup><mn>22.5</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">-22.5^\circ</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msup><mn>3.0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">-3.0^\circ</annotation></semantics></math>, striking moving tibia and femur links (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>1</mn></msub><mo>=</mo><mn>0.054</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow><mo>,</mo><msub><mi>l</mi><mn>2</mn></msub><mo>=</mo><mn>0.066</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow><mo>,</mo><msub><mi>l</mi><mn>3</mn></msub><mo>=</mo><mn>0.120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">l_1=0.054\text{ m}, l_2=0.066\text{ m}, l_3=0.120\text{ m}</annotation></semantics></math>) inside a radial disk bounded by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>b</mi><mi>o</mi><mi>d</mi><mi>y</mi></mrow></msub><mo>+</mo><msub><mi>l</mi><mn>1</mn></msub><mo>+</mo><msub><mi>l</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><mo>=</mo><mn>0.390</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">R_{body} + l_1 + l_2 + l_3 = 0.390\text{ m}</annotation></semantics></math>. Over 420–680 false leg reflections per scan filled local occupancy grids.</p>
+<p>Instead of spending 20–40 ms per frame running URDF 3D mesh raycasting, we project each raw point vertically against live startup-calibrated IMU pitch <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> and roll <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi>t</mi><mi>r</mi><mi>u</mi><mi>e</mi></mrow></msub><mo>=</mo><msub><mi>h</mi><mrow><mi>s</mi><mi>e</mi><mi>n</mi><mi>s</mi><mi>o</mi><mi>r</mi></mrow></msub><mo>−</mo><mi>x</mi><mo>sin</mo><mi>p</mi><mo>+</mo><mi>y</mi><mo>sin</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">z_{true} = h_{sensor} - x\sin p + y\sin r</annotation></semantics></math>, rejecting ground reflections below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.05</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.05\text{ m}</annotation></semantics></math>) and apply an analytical horizontal cylinder test (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>≤</mo><mn>0.450</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">r_{xy} \le 0.450\text{ m}</annotation></semantics></math>) executing in just <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.78</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">0.78\text{ ms}</annotation></semantics></math></strong> (1.56% of the 50 ms scan interval). Simultaneously, overriding the SICK driver's hardcoded <code>"world"</code> frame tag to <code>"cloud"</code> / <code>"cloud_flat"</code> synchronized to Jetson clock fixes TF extrapolation failures.</p>
+<p>Two subtler localization lessons emerged during corridor tests:</p>
+<ul>
+<li><strong>Escape Chassis Magnetometer Currents:</strong> DC servo power buses running within 10 cm of motherboard sensors create transient magnetic fields that snap heading angles by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>15</mn><mtext mathvariant="normal">–</mtext><msup><mn>40</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 15\text{–}40^\circ</annotation></semantics></math>. Subscribing strictly to the dorsal LiDAR's own elevated IMU stream (<code>/multiScan/imu</code>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>180</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">180\text{ mm}</annotation></semantics></math> above motors) eliminates magnetic drift cleanly.</li>
+<li><strong>Lock Yaw at Rest:</strong> Even gyroscopes exhibit tiny micro-jitter while standing stationary. Integrating raw delta yaw continuously smears occupied map lines across rooms. Gating integration behind a dual-gate threshold (<code>|target_v| &gt; 0.001</code> or <code>|est_v| &gt; 0.01</code>) locks orientation drift strictly to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0.00</mn><mo>∘</mo></msup><mtext mathvariant="normal">/min</mtext></mrow><annotation encoding="application/x-tex">0.00^\circ\text{/min}</annotation></semantics></math> when parked.</li>
+</ul>
+<hr/>
+<div class="sec-head"><h2 id="iv.-fitting-dual-manifold-3d-slam-inside-4-gb-edge-ram">IV. FITTING DUAL-MANIFOLD 3D SLAM INSIDE 4 GB EDGE RAM</h2>
+</div><p>Legged robots naturally pitch (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>3.5</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 3.5^\circ</annotation></semantics></math>) and roll (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>4.2</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 4.2^\circ</annotation></semantics></math>) during weight transfers. If a 2D graph SLAM engine (<code>slam_toolbox</code>) consumes a tilted <code>base_link</code>, flat floors look like ahead obstacles and vertical walls split into diagonal doubled ghosts. Conversely, if you zero out tilt globally, volumetric 3D <code>octomap_server</code> reconstruction loses true ceiling and sloped terrain heights.</p>
+<p>We resolved both simultaneously via a <strong>Bifurcated Dual-Manifold Transform Tree</strong>: our <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">30.0\text{ Hz}</annotation></semantics></math> odometry node broadcasts an acceleration-matched (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mrow><mi>o</mi><mi>d</mi><mi>o</mi><mi>m</mi></mrow></msub><mo>=</mo><mn>0.200</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">\tau_{odom} = 0.200\text{ s}</annotation></semantics></math>) planar <code>odom -&gt; base_link</code> transform (<code>roll=0, pitch=0</code>) for crisp 2D graph matching alongside an unflattened <code>odom -&gt; base_link_3d</code> transform for full 3D octree voxel mapping (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.05</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.05\text{ m}</annotation></semantics></math> resolution). Stripping Gazebo physics (<code>use_sim_time=false</code>) reclaims <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.54</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GB</mtext></mrow></mrow><annotation encoding="application/x-tex">1.54\text{ GB}</annotation></semantics></math> of memory, packing the entire OS, LiDAR UDP driver, 50 Hz gait controller, 2D SLAM, 3D OctoMap, and OPC-UA/Web servers inside <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>099</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> MB</mtext></mrow></mrow><annotation encoding="application/x-tex">3,099\text{ MB}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.03</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GiB</mtext></mrow></mrow><annotation encoding="application/x-tex">3.03\text{ GiB}</annotation></semantics></math>)</strong> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>68.4</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">68.4\%</annotation></semantics></math> CPU utilization (Fig. 3, Table II).</p>
+<div class="figure">
+<img alt="Fig. 3. 0.450 m cylindrical limb-exclusion filter geometry and Jetson Eagle 101 4 GB memory pruning margin (~1 GB free headroom)." src="../figures/fig6_dual_manifold_slam_self_filter.png"/>
+<p class="caption">Fig. 3. 0.450 m cylindrical limb-exclusion filter geometry and Jetson Eagle 101 4 GB memory pruning margin (~1 GB free headroom).</p>
+</div>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE II: EDGE RUNTIME MEMORY AND CPU ALLOCATION PROFILE (JETSON EAGLE 101)</caption>
+<thead>
+<tr class="header">
+<th align="left">Onboard Runtime Layer</th>
+<th align="center">CPU Binding &amp; Load</th>
+<th align="center">Resident Memory</th>
+<th align="center">Operational Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Linux OS + Desktop Compositor</strong></td>
+<td align="center">Shared (<code>7.2%</code>)</td>
+<td align="center">620 MB</td>
+<td align="center">Background</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>SICK 3D LiDAR Driver (<code>sick_scan_xd</code>)</strong></td>
+<td align="center">Core 0 (<code>18.4%</code>)</td>
+<td align="center">142 MB</td>
+<td align="center">20.0 Hz UDP COPA</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Gait, Safety Governor &amp; Feedback Nodes</strong></td>
+<td align="center">Core 3 (<code>3.5%</code>)</td>
+<td align="center">95 MB</td>
+<td align="center">50 / 10 / 20 Hz</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>2D Graph SLAM (<code>slam_toolbox</code>)</strong></td>
+<td align="center">Cores 1–2 (<code>26.5%</code>)</td>
+<td align="center">680 MB</td>
+<td align="center">20.0 Hz Planar <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(2)</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>3D Octree Map (<code>octomap_server</code>)</strong></td>
+<td align="center">Core 2 (<code>12.8%</code>)</td>
+<td align="center">1,420 MB</td>
+<td align="center">10.0 Hz Spatial <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Express Web Portal + OPC-UA Bridge</strong></td>
+<td align="center">Core 1 (<code>2.1%</code>)</td>
+<td align="center">142 MB</td>
+<td align="center">Event / 10 Hz Poll</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Total Edge Runtime (Hardware Mode)</strong></td>
+<td align="center"><strong>68.4% Aggregate</strong></td>
+<td align="center"><strong>3,099 MB (3.03 GiB)</strong></td>
+<td align="center"><strong>~1 GB Free Margin</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr/>
+<div class="sec-head"><h2 id="v.-key-engineering-takeaways-conclusion">V. KEY ENGINEERING TAKEAWAYS &amp; CONCLUSION</h2>
+</div><p>Building reliable, perception-rich legged robots on affordable edge hardware succeeds when mechanics, control, and software co-adapt around real physical limits: (1) load-sharing 5-leg wave kinematics eliminate actuator burnout optically without costly motor swaps; (2) simple analytical <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>0.450</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">r_{xy} = 0.450\text{ m}</annotation></semantics></math> bounding solves leg caging 30<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math> faster than full mesh raycasting; (3) elevated LiDAR IMUs plus bifurcated 2D/3D transforms deliver drift-free mapping (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.038</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.038\text{ m}</annotation></semantics></math> loop ATE); and (4) pruning simulation engines preserves nearly 1 GB of headroom on 4 GB edge boards.</p>
+<hr/>
+<div class="sec-head"><h2 id="references">REFERENCES</h2>
+</div><p class="ref-item">[1] M. Hutter et al., "ANYmal—A highly mobile and dynamic quadrupedal robot," <em>IEEE Robot. Autom. Mag.</em>, vol. 23, no. 4, pp. 38–49, Dec. 2016.</p>
+<p class="ref-item">[2] M. Tranzatto et al., "CERBERUS: Subterranean exploration with legged and flying robots," <em>Science Robotics</em>, vol. 7, no. 66, 2022.</p>
+<p class="ref-item">[3] P. Gonzalez de Santos, E. Garcia, and J. Estremera, <em>Quadrupedal Locomotion</em>. London, U.K.: Springer, 2006.</p>
+<p class="ref-item">[4] D. Roos et al., "Thermal modeling of high-power brushless motors in legged robotics," <em>IEEE/ASME Trans. Mechatron.</em>, vol. 25, no. 5, 2020.</p>
+<p class="ref-item">[5] R. B. McGhee and A. A. Frank, "On the stability properties of quadruped creeping gaits," <em>Math. Biosci.</em>, vol. 3, pp. 331–351, 1968.</p>
+<p class="ref-item">[6] E. F. Messuri and C. A. Klein, "Automatic body regulation for compliant walking machines," <em>IEEE J. Robot. Autom.</em>, vol. 1, no. 3, 1985.</p>
+<p class="ref-item">[7] S. Macenski and I. Jambrecic, "SLAM Toolbox: SLAM for the dynamic world," <em>J. Open Source Softw.</em>, vol. 6, no. 61, 2021.</p>
+<p class="ref-item">[8] A. Hornung et al., "OctoMap: An efficient probabilistic 3D mapping framework based on octrees," <em>Autonomous Robots</em>, vol. 34, no. 3, 2013.</p>
+<p class="ref-item">[9] T. Shan et al., "LIO-SAM: Tightly-coupled lidar inertial odometry," in <em>Proc. IEEE/RSJ IROS</em>, 2020, pp. 5135–5142.</p>
+<p class="ref-item">[10] D. Wisth, M. Camurri, and M. Fallon, "VILENS: Visual, inertial, lidar, and leg odometry," <em>IEEE Trans. Robotics</em>, vol. 39, no. 1, 2023.</p>
+<p class="ref-item">[11] NVIDIA Corporation, "Jetson Nano / Eagle 101 Embedded Compute Architecture Guide," 2020.</p>
+<p class="ref-item">[12] F. Tedeschi and G. Carbone, "Design issues for hexapod walking robots," <em>Robotics</em>, vol. 3, no. 2, pp. 181–206, 2014.</p>
+
+</div>
+</body>
+</html>

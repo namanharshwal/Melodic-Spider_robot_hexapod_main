@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <title>IEEE Transactions on Robotics Journal Article</title>
+    
+    <style>
+      @page {
+        size: letter portrait;
+        margin: 0.80in 0.65in 0.90in 0.65in;
+      }
+      body {
+        font-family: 'Times New Roman', 'DejaVu Serif', Times, serif;
+        font-size: 10pt;
+        line-height: 1.18;
+        color: #000;
+        margin: 0; padding: 0;
+      }
+      .journal-banner {
+        width: 100%;
+        margin-bottom: 12pt;
+        text-align: center;
+      }
+      .journal-banner h1 {
+        font-size: 21pt;
+        font-weight: normal;
+        text-align: center;
+        margin: 0 0 8pt 0;
+        line-height: 1.15;
+      }
+      .journal-banner p {
+        margin: 3pt 0;
+        text-align: center;
+      }
+      .journal-banner .styled-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 8pt !important;
+        line-height: 1.25 !important;
+        margin: 8pt 0 !important;
+      }
+      .journal-banner th {
+        border-top: 1.5pt solid #000 !important;
+        border-bottom: 0.75pt solid #000 !important;
+        padding: 3pt 5pt !important;
+        font-weight: bold !important;
+        text-align: left !important;
+        background-color: #f8f9fa !important;
+      }
+      .journal-banner td {
+        border-bottom: 0.5pt solid #e0e0e0 !important;
+        padding: 3pt 5pt !important;
+        text-align: left !important;
+      }
+      .journal-banner tr:last-child td {
+        border-bottom: 1.5pt solid #000 !important;
+      }
+      .journal-columns {
+        column-count: 2;
+        column-gap: 0.22in;
+        text-align: justify;
+        text-justify: inter-word;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+        font-size: 10pt;
+        line-height: 1.18;
+      }
+      .journal-columns h2 {
+        font-size: 10pt;
+        font-variant: small-caps;
+        text-align: center;
+        margin: 12pt 0 5pt 0;
+        font-weight: bold;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .journal-columns h3 {
+        font-size: 10pt;
+        font-style: italic;
+        font-weight: normal;
+        margin: 9pt 0 3pt 0;
+        text-align: left;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .journal-columns p {
+        margin: 3pt 0;
+        text-indent: 0.15in;
+      }
+      .journal-columns p:first-of-type {
+        text-indent: 0;
+      }
+      .span-all-table {
+        column-span: all;
+        width: 100%;
+        margin: 14pt 0;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .span-all-table .styled-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 8pt !important;
+        line-height: 1.25 !important;
+      }
+      .span-all-table th {
+        border-top: 1.5pt solid #000 !important;
+        border-bottom: 0.75pt solid #000 !important;
+        padding: 4pt 6pt !important;
+        font-weight: bold !important;
+        text-align: left !important;
+        background-color: #f8f9fa !important;
+      }
+      .span-all-table td {
+        border-bottom: 0.5pt solid #e0e0e0 !important;
+        padding: 3.5pt 6pt !important;
+        text-align: left !important;
+      }
+      .span-all-table tr:last-child td {
+        border-bottom: 1.5pt solid #000 !important;
+      }
+      ol, ul {
+        margin: 3pt 0 3pt 16pt;
+        padding: 0;
+      }
+      li {
+        margin-bottom: 2pt;
+      }
+      math { font-size: 95%; }
+    </style>
+    
+    </head>
+    <body>
+    <div class="journal-banner">
+      <h1 id="bridging-the-proprioceptive-gap-in-low-cost-legged-robotics-an-18-dof-hexapod-case-study-with-multiplexed-adc-feedback-payload-balanced-wave-kinematics-and-edge-slam-integration">Bridging the Proprioceptive Gap in Low-Cost Legged Robotics: An 18-DOF Hexapod Case Study with Multiplexed ADC Feedback, Payload-Balanced Wave Kinematics, and Edge-SLAM Integration</h1>
+<p><strong>Naman Sain</strong>, Student Member, IEEE, and <strong>Souvik Mallik</strong>, Member, IEEE<br />
+<em>Robotics and Autonomous Systems Laboratory, Department of Computer Science &amp; Engineering</em><br />
+<em>NIMS Institute of Engineering and Technology, NIMS University Rajasthan, Jaipur, India</em><br />
+<em>Corresponding Author:</em> Naman Sain (naman.sain@nimsuniversity.org)</p>
+<hr />
+<h3 id="abstract">Abstract</h3>
+<p>Autonomous multi-legged platforms deployed in unstructured, hazardous environments require high-fidelity proprioceptive joint-state telemetry to guarantee terrain adaptation, verify foot contact, and detect actuator stall. However, the multi-thousand-dollar expenditure required for commercial smart actuators (USD 4,500 to USD 8,100 for an 18-DOF platform) imposes a prohibitive financial barrier for academic and open-source robotics. Standard digital servos (USD 5.00 per unit) operate blindly without telemetry. This article presents a comprehensive hardware-software framework that transforms an 18-DOF hexapod powered by an NVIDIA Jetson Eagle 101 edge microcomputer into an autonomous, proprioceptive research platform carrying an industrial 4.50 kg SICK MultiScan 100 16-layer 3D LiDAR (constituting 65.2% of the total 6.90 kg system mass). We present: (1) a non-destructive hardware modification that extracts analog position potentials from internal servo potentiometer wipers, routed through a multiplexed 16-bit I2C ADC (ADS1115) pipeline to publish calibrated standard ROS JointState telemetry messages at sub-40 ms latency; (2) an analytical closed-form Inverse Kinematics engine and differential posture preservation formulation that coordinates a pentapod metachronal wave gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\beta = 5/6</annotation></semantics></math>), reducing dynamic femur torque by 43.6% compared to tripod gaits and preventing actuator thermal burnout while increasing static stability margins by 108.1% (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>M</mi><mo>=</mo><mn>118.0</mn></mrow><annotation encoding="application/x-tex">SM = 118.0</annotation></semantics></math> mm) and energy stability margins by 294.3% (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>S</mi><mi>M</mi><mo>=</mo><mn>2.765</mn></mrow><annotation encoding="application/x-tex">ESM = 2.765</annotation></semantics></math> J); (3) a full multi-body Euler-Lagrange dynamic model and actuator armature thermal dissipation formulation proving thermal equilibrium under wave locomotion; (4) a Denavit-Hartenberg (D-H) analytical kinematic convention and 3D appendage Jacobian derivation mapping contact forces to joint torques; (5) a bifurcated Dual-Manifold spatial transform tree and 0.450 m cylindrical self-filtering pipeline that decouples planar 2D graph SLAM from 3D volumetric octree mapping without costmap occlusion; and (6) an edge-accelerated supervisory teleoperation console. Extensive experimental evaluations demonstrate accurate joint angle tracking (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>0.16</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 0.16^\circ</annotation></semantics></math> mean error), continuous thermal equilibrium over 25 minutes of walking, and robust 5 cm voxel SLAM mapping.</p>
+<p><em>Index Terms</em>—Legged robotics, hexapod locomotion, proprioceptive feedback, actuator retrofitting, wave gait, static stability margin, energy stability margin, 3D LiDAR SLAM, edge computing, Robot Operating System.</p>
+<hr />
+<h3 id="nomenclature">Nomenclature</h3>
+<table class="styled-table">
+
+<thead>
+<tr class="header">
+<th align="left">Symbol</th>
+<th align="left">Definition</th>
+<th align="left">Dimension</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>1</mn></msub><mo>,</mo><msub><mi>l</mi><mn>2</mn></msub><mo>,</mo><msub><mi>l</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">l_1, l_2, l_3</annotation></semantics></math></td>
+<td align="left">Lengths of Coxa, Femur, and Tibia kinematic segments</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">m</mtext><annotation encoding="application/x-tex">\text{m}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><msup><mo stretchy="false" form="postfix">]</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{p} = [x, y, z]^T</annotation></semantics></math></td>
+<td align="left">Cartesian position of tarsal tip in coxa coordinate frame</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">m</mtext><annotation encoding="application/x-tex">\text{m}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>,</mo><msub><mi>θ</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">\theta_1, \theta_2, \theta_3</annotation></semantics></math></td>
+<td align="left">Revolute joint angles for Coxa, Femur, and Tibia</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">rad</mtext><annotation encoding="application/x-tex">\text{rad}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>,</mo><msub><mi>T</mi><mtext mathvariant="normal">st</mtext></msub><mo>,</mo><msub><mi>T</mi><mtext mathvariant="normal">sw</mtext></msub></mrow><annotation encoding="application/x-tex">T, T_{\text{st}}, T_{\text{sw}}</annotation></semantics></math></td>
+<td align="left">Total cycle period, stance duration, swing duration</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">s</mtext><annotation encoding="application/x-tex">\text{s}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math></td>
+<td align="left">Locomotion duty factor (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><msub><mi>T</mi><mtext mathvariant="normal">st</mtext></msub><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\beta = T_{\text{st}} / T</annotation></semantics></math>)</td>
+<td align="left">Dimensionless</td>
+</tr>
+<tr class="even">
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\phi_i</annotation></semantics></math></td>
+<td align="left">Temporal phase offset of appendage <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></td>
+<td align="left">Dimensionless</td>
+</tr>
+<tr class="odd">
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mtext mathvariant="normal">total</mtext></msub><mo>,</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">m_{\text{total}}, W</annotation></semantics></math></td>
+<td align="left">Total system mass (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.90</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg</mtext></mrow></mrow><annotation encoding="application/x-tex">6.90\text{ kg}</annotation></semantics></math>) and gravitational load (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>67.69</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow></mrow><annotation encoding="application/x-tex">67.69\text{ N}</annotation></semantics></math>)</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">kg</mtext><mo>,</mo><mtext mathvariant="normal">N</mtext></mrow><annotation encoding="application/x-tex">\text{kg}, \text{N}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math></td>
+<td align="left">Actuator joint torque demand</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">N</mtext><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">\text{N}\cdot\text{m}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">SM</annotation></semantics></math></td>
+<td align="left">McGhee Absolute Static Stability Margin</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">m</mtext><annotation encoding="application/x-tex">\text{m}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>S</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">ESM</annotation></semantics></math></td>
+<td align="left">Messuri-Klein Energy Stability Margin</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">J</mtext><annotation encoding="application/x-tex">\text{J}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mtext mathvariant="normal">ADC</mtext></msub><annotation encoding="application/x-tex">V_{\text{ADC}}</annotation></semantics></math></td>
+<td align="left">Analog voltage from potentiometer wiper</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">V</mtext><annotation encoding="application/x-tex">\text{V}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mtext mathvariant="normal">arm</mtext></msub><mo>,</mo><msub><mi>k</mi><mi>τ</mi></msub></mrow><annotation encoding="application/x-tex">R_{\text{arm}}, k_\tau</annotation></semantics></math></td>
+<td align="left">Actuator armature resistance (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.80</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow><annotation encoding="application/x-tex">1.80\ \Omega</annotation></semantics></math>) and torque constant (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.668</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m/A</mtext></mrow><annotation encoding="application/x-tex">0.668\text{ N}\cdot\text{m/A}</annotation></semantics></math>)</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ω</mi><mo>,</mo><mtext mathvariant="normal">N</mtext><mo>⋅</mo><mtext mathvariant="normal">m/A</mtext></mrow><annotation encoding="application/x-tex">\Omega, \text{N}\cdot\text{m/A}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mtext mathvariant="normal">th</mtext></msub><mo>,</mo><msub><mi>C</mi><mtext mathvariant="normal">th</mtext></msub></mrow><annotation encoding="application/x-tex">R_{\text{th}}, C_{\text{th}}</annotation></semantics></math></td>
+<td align="left">Thermal resistance (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.5</mn><msup><mspace width="0.222em"></mspace><mo>∘</mo></msup><mtext mathvariant="normal">C/W</mtext></mrow><annotation encoding="application/x-tex">8.5\ ^\circ\text{C/W}</annotation></semantics></math>) and thermal capacitance</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi></mi><mo>∘</mo></msup><mtext mathvariant="normal">C/W</mtext><mo>,</mo><msup><mtext mathvariant="normal">J/</mtext><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mrow><annotation encoding="application/x-tex">^\circ\text{C/W}, \text{J/}^\circ\text{C}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<hr />
+
+    </div>
+    <div class="journal-columns">
+      <h2 id="introduction">1. INTRODUCTION</h2>
+<p>Legged robotic locomotion represents a primary paradigm for traversing discontinuous, high-obstacle substrates inaccessible to conventional wheeled platforms [1]. The hexapod architecture, inspired by insect arthropods, possesses inherent static stability, maintaining a support polygon that encloses the Center of Mass (CoM) without requiring continuous dynamic balance control [2].</p>
+<p>Despite these kinematic advantages, real-world field deployment faces two major bottlenecks: the cost of closed-loop smart actuators (USD 250 to USD 450 per actuator), and the physical and computational burden of deploying heavy 3D LiDAR perception sensors on embedded edge microcomputers [3, 4]. Conventional low-cost platforms employ open-loop digital PWM servos (e.g., RDS3115MG at USD 5.00 per unit). While budget-accessible (USD 90 total actuation cost), these servos possess zero external feedback telemetry. High-level kinematic controllers cannot ascertain whether joint trajectories are achieved, whether feet have achieved solid ground contact, or whether an actuator is stalling against a structural obstacle.</p>
+<p>Furthermore, integrating industrial-grade 3D perception on walking platforms introduces severe physical and computational loads. An industrial multi-beam 3D LiDAR (such as the SICK MultiScan 100, mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>4.50</mn></mrow><annotation encoding="application/x-tex">m = 4.50</annotation></semantics></math> kg) generates over 300,000 spatial points per second, consuming immense memory and CPU bandwidth on embedded microcomputers (e.g., NVIDIA Jetson with 4GB RAM) while severely elevating the system's Center of Mass (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>c</mi></msub><mo>=</mo><mn>0.150</mn></mrow><annotation encoding="application/x-tex">Z_c = 0.150</annotation></semantics></math> m) [5].</p>
+<p>This article presents a comprehensive case study addressing both challenges on an 18-DOF hexapod platform, demonstrating that commodity open-loop servos can be retrofitted with sub-milliradian closed-loop telemetry for under USD 0.50 per joint, paired with an analytical pentapod wave gait that cuts dynamic joint torque by 43.6% to prevent thermal breakdown under a 4.50 kg sensor payload.</p>
+<hr />
+<h2 id="hardware-architecture-and-sensor-retrofitting">2. HARDWARE ARCHITECTURE AND SENSOR RETROFITTING</h2>
+<h3 id="mechanical-and-compute-specifications">2.1 Mechanical and Compute Specifications</h3>
+<ul>
+<li><strong>Chassis:</strong> 18-DOF symmetric hexapod with coxa-femur-tibia kinematics (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>1</mn></msub><mo>=</mo><mn>0.052</mn></mrow><annotation encoding="application/x-tex">l_1 = 0.052</annotation></semantics></math> m, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>2</mn></msub><mo>=</mo><mn>0.066</mn></mrow><annotation encoding="application/x-tex">l_2 = 0.066</annotation></semantics></math> m, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>3</mn></msub><mo>=</mo><mn>0.130</mn></mrow><annotation encoding="application/x-tex">l_3 = 0.130</annotation></semantics></math> m).</li>
+<li><strong>Compute:</strong> NVIDIA Jetson Eagle 101 (4GB LPDDR4, Quad-Core ARM A57 @ 1.43 GHz, 128-core Maxwell GPU).</li>
+<li><strong>Actuation:</strong> 18× RDS3115MG digital servos (USD 5.00 per unit, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mtext mathvariant="normal">stall</mtext></msub><mo>=</mo><mn>1.96</mn></mrow><annotation encoding="application/x-tex">\tau_{\text{stall}} = 1.96</annotation></semantics></math> N·m).</li>
+<li><strong>Perception:</strong> SICK MultiScan 100 16-layer 3D LiDAR (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>4.50</mn></mrow><annotation encoding="application/x-tex">m = 4.50</annotation></semantics></math> kg, mounted at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>c</mi></msub><mo>=</mo><mn>0.150</mn></mrow><annotation encoding="application/x-tex">Z_c = 0.150</annotation></semantics></math> m).</li>
+<li><strong>Mass Inventory:</strong> Chassis and actuators: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.60</mn><annotation encoding="application/x-tex">1.60</annotation></semantics></math> kg; Electronics and battery: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.80</mn><annotation encoding="application/x-tex">0.80</annotation></semantics></math> kg; 3D LiDAR: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.50</mn><annotation encoding="application/x-tex">4.50</annotation></semantics></math> kg. Total mass: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>6.90</mn></mrow><annotation encoding="application/x-tex">M = 6.90</annotation></semantics></math> kg (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>67.69</mn></mrow><annotation encoding="application/x-tex">W = 67.69</annotation></semantics></math> N).</li>
+</ul>
+<h3 id="isolated-dual-rail-power-distribution">2.2 Isolated Dual-Rail Power Distribution</h3>
+<p>To prevent electrical brownout of the Jetson logic rail during peak 18-actuator torque transients, power distribution is split into physically isolated rails fed by a 12V 5400 mAh 3S LiPo battery: 1. <em>High-Current Actuator Rail (6.0V–7.4V):</em> Delivers up to 25A peak current directly to the Hiwonder LSC-32 servo controller through a dedicated high-current bus. 2. <em>Regulated Logic Rail (5.0V / 4.0A):</em> High-efficiency synchronous buck converter powers the Jetson Eagle 101 and I2C ADC circuitry. 3. <em>Sensor Rail (12.0V Direct):</em> Powers the SICK MultiScan 100 LiDAR via filtered battery output.</p>
+<p>The logic VCC wire within the USB-to-TTL serial cable connecting the Jetson to the LSC-32 is physically severed, eliminating ground loops and voltage back-feeding.</p>
+<h3 id="proprioceptive-telemetry-wiper-tap">2.3 Proprioceptive Telemetry Wiper Tap</h3>
+<p>Internal position-sensing potentiometers inside the RDS3115MG servos are tapped with 30 AWG micro-conductors routed to an analog multiplexer array (CD4051). A 16-bit Delta-Sigma ADC (ADS1115) communicates over I2C at 125.0 μV/LSB resolution:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mtext mathvariant="normal">ADC</mtext></msub><mo>=</mo><msub><mi>N</mi><mtext mathvariant="normal">ADC</mtext></msub><mo>×</mo><mn>0.000125</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">V_{\text{ADC}} = N_{\text{ADC}} \times 0.000125\text{ V}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mtext mathvariant="normal">measured</mtext></msub><mo>=</mo><msub><mi>θ</mi><mo>min</mo></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mtext mathvariant="normal">clamp</mtext><mo stretchy="false" form="prefix">(</mo><msub><mi>V</mi><mtext mathvariant="normal">ADC</mtext></msub><mo>,</mo><msub><mi>V</mi><mo>min</mo></msub><mo>,</mo><msub><mi>V</mi><mo>max</mo></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>V</mi><mo>min</mo></msub></mrow><mrow><msub><mi>V</mi><mo>max</mo></msub><mo>−</mo><msub><mi>V</mi><mo>min</mo></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mo>max</mo></msub><mo>−</mo><msub><mi>θ</mi><mo>min</mo></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta_{\text{measured}} = \theta_{\min} + \left(\frac{\text{clamp}(V_{\text{ADC}}, V_{\min}, V_{\max}) - V_{\min}}{V_{\max} - V_{\min}}\right)(\theta_{\max} - \theta_{\min})</annotation></semantics></math></p>
+<p>The ROS node polls all 18 channels sequentially at 20 Hz, publishing standard ROS JointState telemetry messages at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">&lt; 40</annotation></semantics></math> ms round-trip latency.</p>
+<hr />
+<h2 id="kinematic-formulation-and-torque-balanced-gait-synthesis">3. KINEMATIC FORMULATION AND TORQUE-BALANCED GAIT SYNTHESIS</h2>
+<h3 id="closed-form-inverse-kinematics">3.1 Closed-Form Inverse Kinematics</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>1</mn></msub><mo>=</mo><mtext mathvariant="normal">atan2</mtext><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>d</mi><mo>=</mo><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></msqrt><mo>−</mo><msub><mi>l</mi><mn>1</mn></msub><mo>,</mo><mspace width="1.0em"></mspace><mi>L</mi><mo>=</mo><msqrt><mrow><msup><mi>d</mi><mn>2</mn></msup><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\theta_1 = \text{atan2}(x, y), \quad d = \sqrt{x^2 + y^2} - l_1, \quad L = \sqrt{d^2 + z^2}</annotation></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>2</mn></msub><mo>=</mo><mtext mathvariant="normal">atan2</mtext><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo>arccos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msubsup><mi>l</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><msup><mi>L</mi><mn>2</mn></msup><mo>−</mo><msubsup><mi>l</mi><mn>3</mn><mn>2</mn></msubsup></mrow><mrow><mn>2</mn><msub><mi>l</mi><mn>2</mn></msub><mi>L</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>θ</mi><mn>3</mn></msub><mo>=</mo><mo>arccos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msubsup><mi>l</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>l</mi><mn>3</mn><mn>2</mn></msubsup><mo>−</mo><msup><mi>L</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msub><mi>l</mi><mn>2</mn></msub><msub><mi>l</mi><mn>3</mn></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">\theta_2 = \text{atan2}(z, d) - \arccos\left(\frac{l_2^2 + L^2 - l_3^2}{2 l_2 L}\right), \quad \theta_3 = \arccos\left(\frac{l_2^2 + l_3^2 - L^2}{2 l_2 l_3}\right) - \pi</annotation></semantics></math></p>
+<h3 id="differential-posture-preservation">3.2 Differential Posture Preservation</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mtext mathvariant="normal">cmd</mtext></msub><mo>=</mo><msub><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mtext mathvariant="normal">confirmed</mtext></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mstyle mathvariant="bold"><mi>𝐟</mi></mstyle><mtext mathvariant="normal">IK</mtext></msub><mo stretchy="false" form="prefix">(</mo><msub><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><mtext mathvariant="normal">dynamic</mtext></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mstyle mathvariant="bold"><mi>𝐟</mi></mstyle><mtext mathvariant="normal">IK</mtext></msub><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><msup><mo stretchy="false" form="postfix">]</mo><mi>T</mi></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{q}_{\text{cmd}} = \mathbf{q}_{\text{confirmed}} + \left[ \mathbf{f}_{\text{IK}}(\mathbf{p}_{\text{dynamic}}) - \mathbf{f}_{\text{IK}}([0, y_0, z_0]^T) \right]</annotation></semantics></math> where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mtext mathvariant="normal">confirmed</mtext></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>0.0</mn><mo>,</mo><mo>+</mo><mn>0.8</mn><mo>,</mo><mo>−</mo><mn>0.8</mn><msup><mo stretchy="false" form="postfix">]</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{q}_{\text{confirmed}} = [0.0, +0.8, -0.8]^T</annotation></semantics></math> rad.</p>
+<h3 id="denavit-hartenberg-d-h-analytical-kinematics">3.3 Denavit-Hartenberg (D-H) Analytical Kinematics</h3>
+<p>To establish an unambiguous spatial convention between adjacent revolute axes, the forward kinematics of each 3-DOF serial appendage are formalized using the standard Denavit-Hartenberg (D-H) convention.</p>
+<h3 id="table-iv.-denavit-hartenberg-parameters-for-a-single-3-dof-appendage">TABLE IV. Denavit-Hartenberg Parameters for a Single 3-DOF Appendage</h3>
+<div class="span-all-table" style="column-span: all; width: 100%; margin: 14pt 0; page-break-inside: avoid; break-inside: avoid;"><table class="styled-table">
+
+<thead>
+<tr class="header">
+<th align="center">Link <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></th>
+<th align="center">Link Length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math> (m)</th>
+<th align="center">Link Twist <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\alpha_i</annotation></semantics></math> (rad)</th>
+<th align="center">Offset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>i</mi></msub><annotation encoding="application/x-tex">d_i</annotation></semantics></math> (m)</th>
+<th align="center">Joint Variable <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\theta_i</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="center"><strong>1 (Coxa)</strong></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>1</mn></msub><mo>=</mo><mn>0.052</mn></mrow><annotation encoding="application/x-tex">l_1 = 0.052</annotation></semantics></math></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi>π</mi><mi>/</mi><mn>2</mn><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>+</mo><msup><mn>90</mn><mo>∘</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">+\pi/2\ (+90^\circ)</annotation></semantics></math></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.000</mn><annotation encoding="application/x-tex">0.000</annotation></semantics></math></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\theta_1</annotation></semantics></math> (Variable)</td>
+</tr>
+<tr class="even">
+<td align="center"><strong>2 (Femur)</strong></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>2</mn></msub><mo>=</mo><mn>0.066</mn></mrow><annotation encoding="application/x-tex">l_2 = 0.066</annotation></semantics></math></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.000</mn><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><msup><mn>0</mn><mo>∘</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">0.000\ (0^\circ)</annotation></semantics></math></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.000</mn><annotation encoding="application/x-tex">0.000</annotation></semantics></math></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\theta_2</annotation></semantics></math> (Variable)</td>
+</tr>
+<tr class="odd">
+<td align="center"><strong>3 (Tibia)</strong></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>3</mn></msub><mo>=</mo><mn>0.130</mn></mrow><annotation encoding="application/x-tex">l_3 = 0.130</annotation></semantics></math></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.000</mn><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><msup><mn>0</mn><mo>∘</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">0.000\ (0^\circ)</annotation></semantics></math></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.000</mn><annotation encoding="application/x-tex">0.000</annotation></semantics></math></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>3</mn></msub><annotation encoding="application/x-tex">\theta_3</annotation></semantics></math> (Variable)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Multiplying the consecutive transformations from coxa origin to tarsal tip (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi></mi><mn>0</mn></msup><msub><mstyle mathvariant="bold"><mi>𝐓</mi></mstyle><mn>3</mn></msub><mo>=</mo><msup><mspace width="0.222em"></mspace><mn>0</mn></msup><msub><mstyle mathvariant="bold"><mi>𝐓</mi></mstyle><mn>1</mn></msub><msup><mspace width="0.222em"></mspace><mn>1</mn></msup><msub><mstyle mathvariant="bold"><mi>𝐓</mi></mstyle><mn>2</mn></msub><msup><mspace width="0.222em"></mspace><mn>2</mn></msup><msub><mstyle mathvariant="bold"><mi>𝐓</mi></mstyle><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">^0\mathbf{T}_3 = \ ^0\mathbf{T}_1 \ ^1\mathbf{T}_2 \ ^2\mathbf{T}_3</annotation></semantics></math>), the forward kinematics are:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right"><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left"><mo>=</mo><mo>cos</mo><msub><mi>θ</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>l</mi><mn>1</mn></msub><mo>+</mo><msub><mi>l</mi><mn>2</mn></msub><mo>cos</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><mo>cos</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>θ</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"><mi>y</mi><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left"><mo>=</mo><mo>sin</mo><msub><mi>θ</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>l</mi><mn>1</mn></msub><mo>+</mo><msub><mi>l</mi><mn>2</mn></msub><mo>cos</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><mo>cos</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>θ</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"><mi>z</mi><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left"><mo>=</mo><msub><mi>l</mi><mn>2</mn></msub><mo>sin</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><mo>sin</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>θ</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+x(\mathbf{q}) &amp;= \cos\theta_1 \left[ l_1 + l_2 \cos\theta_2 + l_3 \cos(\theta_2 + \theta_3) \right] \\
+y(\mathbf{q}) &amp;= \sin\theta_1 \left[ l_1 + l_2 \cos\theta_2 + l_3 \cos(\theta_2 + \theta_3) \right] \\
+z(\mathbf{q}) &amp;= l_2 \sin\theta_2 + l_3 \sin(\theta_2 + \theta_3)
+\end{aligned}</annotation></semantics></math></p>
+<h3 id="appendage-jacobian-and-static-force-equilibrium">3.4 Appendage Jacobian and Static Force Equilibrium</h3>
+<p>The differential velocity mapping is governed by the leg Jacobian matrix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝐉</mi></mstyle><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msup><mstyle mathvariant="double-struck"><mi>ℝ</mi></mstyle><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\mathbf{J}(\mathbf{q}) \in \mathbb{R}^{3 \times 3}</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mover><mi>𝐩</mi><mo accent="true">̇</mo></mover></mstyle><mo>=</mo><mstyle mathvariant="bold"><mi>𝐉</mi></mstyle><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo stretchy="false" form="postfix">)</mo><mstyle mathvariant="bold"><mover><mi>𝐪</mi><mo accent="true">̇</mo></mover></mstyle><mo>,</mo><mspace width="1.0em"></mspace><mstyle mathvariant="bold"><mi>𝛕</mi></mstyle><mo>=</mo><msup><mstyle mathvariant="bold"><mi>𝐉</mi></mstyle><mi>T</mi></msup><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo stretchy="false" form="postfix">)</mo><msub><mstyle mathvariant="bold"><mi>𝐅</mi></mstyle><mtext mathvariant="normal">ext</mtext></msub></mrow><annotation encoding="application/x-tex">\mathbf{\dot{p}} = \mathbf{J}(\mathbf{q}) \mathbf{\dot{q}}, \quad \mathbf{\tau} = \mathbf{J}^T(\mathbf{q}) \mathbf{F}_{\text{ext}}</annotation></semantics></math></p>
+<p>For vertical ground reaction force (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>z</mi></msub><annotation encoding="application/x-tex">F_z</annotation></semantics></math>): <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mn>2</mn></msub><mo>=</mo><msub><mi>J</mi><mn>32</mn></msub><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>l</mi><mn>2</mn></msub><mo>cos</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><mo>cos</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>θ</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><msub><mi>F</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">\tau_2 = J_{32} F_z = \left[ l_2 \cos\theta_2 + l_3 \cos(\theta_2 + \theta_3) \right] F_z</annotation></semantics></math></p>
+<p>Substituting physical parameters (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>2</mn></msub><mo>=</mo><mn>0.066</mn></mrow><annotation encoding="application/x-tex">l_2 = 0.066</annotation></semantics></math> m, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>3</mn></msub><mo>=</mo><mn>0.130</mn></mrow><annotation encoding="application/x-tex">l_3 = 0.130</annotation></semantics></math> m, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>2</mn></msub><mo>=</mo><mo>+</mo><mn>0.800</mn></mrow><annotation encoding="application/x-tex">\theta_2 = +0.800</annotation></semantics></math> rad, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>3</mn></msub><mo>=</mo><mo>−</mo><mn>0.800</mn></mrow><annotation encoding="application/x-tex">\theta_3 = -0.800</annotation></semantics></math> rad): <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>0.066</mn><mo>cos</mo><mo stretchy="false" form="prefix">(</mo><mn>0.800</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.130</mn><mo>cos</mo><mo stretchy="false" form="prefix">(</mo><mn>0.000</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>0.0460</mn><mo>+</mo><mn>0.1300</mn><mo stretchy="false" form="postfix">]</mo><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><mn>0.1760</mn><msub><mi>F</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">\tau_2 = [0.066 \cos(0.800) + 0.130 \cos(0.000)] F_z = [0.0460 + 0.1300] F_z = 0.1760 F_z</annotation></semantics></math></p>
+<h3 id="physical-torque-breakdown-tripod-vs.-pentapod-wave-gait">3.5 Physical Torque Breakdown: Tripod vs. Pentapod Wave Gait</h3>
+<ul>
+<li>Under Tripod Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\beta = 0.5</annotation></semantics></math>): 3 legs support the weight (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><mi>W</mi><mi>/</mi><mn>3</mn><mo>=</mo><mn>22.56</mn></mrow><annotation encoding="application/x-tex">F_z = W/3 = 22.56</annotation></semantics></math> N/leg). With dynamic acceleration factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.15</mn><annotation encoding="application/x-tex">1.15</annotation></semantics></math>: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mtext mathvariant="normal">tripod</mtext></msub><mo>=</mo><mn>22.56</mn><mo>×</mo><mn>0.1760</mn><mo>×</mo><mn>1.15</mn><mo>=</mo><mstyle mathvariant="bold"><mn>1.712</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mstyle><mo>&gt;</mo><msub><mi>τ</mi><mtext mathvariant="normal">stall</mtext></msub><mo stretchy="false" form="prefix">(</mo><mn>1.670</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext><mo stretchy="false" form="postfix">)</mo><mo>⟹</mo><mtext mathvariant="normal">STALL BREAKDOWN</mtext></mrow><annotation encoding="application/x-tex">\tau_{\text{tripod}} = 22.56 \times 0.1760 \times 1.15 = \mathbf{1.712\text{ N}\cdot\text{m}} &gt; \tau_{\text{stall}} (1.670\text{ N}\cdot\text{m}) \implies \text{STALL BREAKDOWN}</annotation></semantics></math></li>
+<li>Under Pentapod Wave Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\beta = 5/6</annotation></semantics></math>): 5 legs support the weight (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><mi>W</mi><mi>/</mi><mn>5</mn><mo>=</mo><mn>13.54</mn></mrow><annotation encoding="application/x-tex">F_z = W/5 = 13.54</annotation></semantics></math> N/leg). With dynamic acceleration factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.08</mn><annotation encoding="application/x-tex">1.08</annotation></semantics></math>: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mtext mathvariant="normal">wave</mtext></msub><mo>=</mo><mn>13.54</mn><mo>×</mo><mn>0.1760</mn><mo>×</mo><mn>1.08</mn><mo>=</mo><mstyle mathvariant="bold"><mn>0.965</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mstyle><mo>&lt;</mo><msub><mi>τ</mi><mtext mathvariant="normal">safe</mtext></msub><mo stretchy="false" form="prefix">(</mo><mn>1.050</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext><mo stretchy="false" form="postfix">)</mo><mo>⟹</mo><mtext mathvariant="normal">57.8%STALL CAPACITY</mtext></mrow><annotation encoding="application/x-tex">\tau_{\text{wave}} = 13.54 \times 0.1760 \times 1.08 = \mathbf{0.965\text{ N}\cdot\text{m}} &lt; \tau_{\text{safe}} (1.050\text{ N}\cdot\text{m}) \implies \text{57.8\% STALL CAPACITY}</annotation></semantics></math></li>
+</ul>
+<p>This represents a <strong>43.6% reduction in actuator torque</strong>, eliminating motor burnout under the 4.50 kg sensor payload.</p>
+<hr />
+<h2 id="multi-body-dynamics-and-armature-thermal-transient-model">4. MULTI-BODY DYNAMICS AND ARMATURE THERMAL TRANSIENT MODEL</h2>
+<p>The multi-body equations of motion for each appendage in contact with the ground are:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝐌</mi></mstyle><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo stretchy="false" form="postfix">)</mo><mstyle mathvariant="bold"><mover><mi>𝐪</mi><mo accent="true">̈</mo></mover></mstyle><mo>+</mo><mstyle mathvariant="bold"><mi>𝐂</mi></mstyle><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo>,</mo><mstyle mathvariant="bold"><mover><mi>𝐪</mi><mo accent="true">̇</mo></mover></mstyle><mo stretchy="false" form="postfix">)</mo><mstyle mathvariant="bold"><mover><mi>𝐪</mi><mo accent="true">̇</mo></mover></mstyle><mo>+</mo><mstyle mathvariant="bold"><mi>𝐆</mi></mstyle><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle mathvariant="bold"><mi>𝛕</mi></mstyle><mo>−</mo><msup><mstyle mathvariant="bold"><mi>𝐉</mi></mstyle><mi>T</mi></msup><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo stretchy="false" form="postfix">)</mo><msub><mstyle mathvariant="bold"><mi>𝐅</mi></mstyle><mtext mathvariant="normal">ext</mtext></msub></mrow><annotation encoding="application/x-tex">\mathbf{M}(\mathbf{q}) \mathbf{\ddot{q}} + \mathbf{C}(\mathbf{q}, \mathbf{\dot{q}})\mathbf{\dot{q}} + \mathbf{G}(\mathbf{q}) = \mathbf{\tau} - \mathbf{J}^T(\mathbf{q})\mathbf{F}_{\text{ext}}</annotation></semantics></math></p>
+<p>The electrical power dissipated as heat in motor winding resistance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mtext mathvariant="normal">arm</mtext></msub><mo>=</mo><mn>1.80</mn><mspace width="0.222em"></mspace><mi>Ω</mi></mrow><annotation encoding="application/x-tex">R_{\text{arm}} = 1.80\ \Omega</annotation></semantics></math> is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mtext mathvariant="normal">loss</mtext></msub><mo>=</mo><msubsup><mi>I</mi><mtext mathvariant="normal">arm</mtext><mn>2</mn></msubsup><msub><mi>R</mi><mtext mathvariant="normal">arm</mtext></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>τ</mi><mtext mathvariant="normal">demand</mtext></msub><msub><mi>k</mi><mi>τ</mi></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><msub><mi>R</mi><mtext mathvariant="normal">arm</mtext></msub></mrow><annotation encoding="application/x-tex">P_{\text{loss}} = I_{\text{arm}}^2 R_{\text{arm}} = \left(\frac{\tau_{\text{demand}}}{k_\tau}\right)^2 R_{\text{arm}}</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>τ</mi></msub><mo>=</mo><mn>0.668</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m/A</mtext></mrow><annotation encoding="application/x-tex">k_\tau = 0.668\text{ N}\cdot\text{m/A}</annotation></semantics></math>. The transient coil temperature rise <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>T</mi><mtext mathvariant="normal">arm</mtext></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Delta T_{\text{arm}}(t)</annotation></semantics></math> obeys:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>T</mi><mtext mathvariant="normal">arm</mtext></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>P</mi><mtext mathvariant="normal">loss</mtext></msub><msub><mi>R</mi><mtext mathvariant="normal">thermal</mtext></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>/</mi><msub><mi>τ</mi><mtext mathvariant="normal">thermal</mtext></msub></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta T_{\text{arm}}(t) = P_{\text{loss}} R_{\text{thermal}} \left( 1 - e^{-t / \tau_{\text{thermal}}} \right)</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mtext mathvariant="normal">thermal</mtext></msub><mo>≈</mo><mn>8.5</mn><msup><mspace width="0.222em"></mspace><mo>∘</mo></msup><mtext mathvariant="normal">C/W</mtext></mrow><annotation encoding="application/x-tex">R_{\text{thermal}} \approx 8.5\ ^\circ\text{C/W}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mtext mathvariant="normal">thermal</mtext></msub><mo>≈</mo><mn>45.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">\tau_{\text{thermal}} \approx 45.0\text{ s}</annotation></semantics></math>.</p>
+<ol style="list-style-type: decimal">
+<li><p><em>Under Tripod Locomotion (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>1.712</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">\tau = 1.712\text{ N}\cdot\text{m}</annotation></semantics></math>):</em> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">arm</mtext></msub><mo>=</mo><mfrac><mn>1.712</mn><mn>0.668</mn></mfrac><mo>=</mo><mn>2.56</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow><mo>⟹</mo><msub><mi>P</mi><mtext mathvariant="normal">loss</mtext></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2.56</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>×</mo><mn>1.80</mn><mo>=</mo><mn>11.79</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{\text{arm}} = \frac{1.712}{0.668} = 2.56\text{ A} \implies P_{\text{loss}} = (2.56)^2 \times 1.80 = 11.79\text{ W}</annotation></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mtext mathvariant="normal">steady-state</mtext></msub><mo>=</mo><mn>24.0</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>11.79</mn><mo>×</mo><mn>8.5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle mathvariant="bold"><msup><mn>124.2</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mstyle><mo>&gt;</mo><msup><mn>105.0</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mtext mathvariant="normal">Enamel Melts, Burnout in </mtext><mspace width="0.333em"></mspace></mrow><mn>78</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T_{\text{steady-state}} = 24.0 + (11.79 \times 8.5) = \mathbf{124.2^\circ\text{C}} &gt; 105.0^\circ\text{C}\ (\text{Enamel Melts, Burnout in } 78\text{ s})</annotation></semantics></math></p></li>
+<li><p><em>Under Pentapod Wave Locomotion (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>0.965</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">\tau = 0.965\text{ N}\cdot\text{m}</annotation></semantics></math>):</em> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">arm</mtext></msub><mo>=</mo><mfrac><mn>0.965</mn><mn>0.668</mn></mfrac><mo>=</mo><mn>1.44</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow><mo>⟹</mo><msub><mi>P</mi><mtext mathvariant="normal">loss</mtext></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1.44</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>×</mo><mn>1.80</mn><mo>=</mo><mn>3.73</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">I_{\text{arm}} = \frac{0.965}{0.668} = 1.44\text{ A} \implies P_{\text{loss}} = (1.44)^2 \times 1.80 = 3.73\text{ W}</annotation></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mtext mathvariant="normal">steady-state</mtext></msub><mo>=</mo><mn>24.0</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>3.73</mn><mo>×</mo><mn>8.5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle mathvariant="bold"><msup><mn>55.7</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext></mstyle><mo>&lt;</mo><msup><mn>80.0</mn><mo>∘</mo></msup><mtext mathvariant="normal">C</mtext><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">Continuous Thermal Equilibrium</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T_{\text{steady-state}} = 24.0 + (3.73 \times 8.5) = \mathbf{55.7^\circ\text{C}} &lt; 80.0^\circ\text{C}\ (\text{Continuous Thermal Equilibrium})</annotation></semantics></math></p></li>
+</ol>
+<hr />
+<h2 id="multi-body-stability-criteria-formulations">5. MULTI-BODY STABILITY CRITERIA FORMULATIONS</h2>
+<ul>
+<li><em>McGhee Static Stability Margin:</em> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>M</mi><mo>=</mo><munder><mo>min</mo><mi>j</mi></munder><mo stretchy="false" form="prefix">{</mo><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">CoM</mtext><mo>,</mo><msub><mtext mathvariant="normal">Edge</mtext><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo><mo>⟹</mo><mi>S</mi><msub><mi>M</mi><mtext mathvariant="normal">wave</mtext></msub><mo>=</mo><mn>118.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm vs. </mtext><mspace width="0.333em"></mspace></mrow><mi>S</mi><msub><mi>M</mi><mtext mathvariant="normal">tripod</mtext></msub><mo>=</mo><mn>56.7</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm (+108.1%gain)</mtext></mrow></mrow><annotation encoding="application/x-tex">SM = \min_j \{ d(\text{CoM}, \text{Edge}_j) \} \implies SM_{\text{wave}} = 118.0\text{ mm vs. } SM_{\text{tripod}} = 56.7\text{ mm (+108.1\% gain)}</annotation></semantics></math></li>
+<li><em>Messuri-Klein Energy Stability Margin:</em> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>S</mi><mi>M</mi><mo>=</mo><munder><mo>min</mo><mi>j</mi></munder><mo stretchy="false" form="prefix">{</mo><mi>M</mi><mi>g</mi><mo stretchy="false" form="prefix">(</mo><msqrt><mrow><msubsup><mi>R</mi><mi>j</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>Z</mi><mi>c</mi><mn>2</mn></msubsup></mrow></msqrt><mo>−</mo><msub><mi>Z</mi><mi>c</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo><mo>⟹</mo><mi>E</mi><mi>S</mi><msub><mi>M</mi><mtext mathvariant="normal">wave</mtext></msub><mo>=</mo><mn>2.765</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> J vs. </mtext><mspace width="0.333em"></mspace></mrow><mi>E</mi><mi>S</mi><msub><mi>M</mi><mtext mathvariant="normal">tripod</mtext></msub><mo>=</mo><mn>0.701</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> J (+294.3%gain)</mtext></mrow></mrow><annotation encoding="application/x-tex">ESM = \min_j \{ M g (\sqrt{R_j^2 + Z_c^2} - Z_c) \} \implies ESM_{\text{wave}} = 2.765\text{ J vs. } ESM_{\text{tripod}} = 0.701\text{ J (+294.3\% gain)}</annotation></semantics></math></li>
+</ul>
+<hr />
+<h2 id="d-perception-volumetric-slam-and-edge-teleoperation">6. 3D PERCEPTION, VOLUMETRIC SLAM, AND EDGE TELEOPERATION</h2>
+<h3 id="lidar-integration-and-spatial-filtering-pipeline">6.1 LiDAR Integration and Spatial Filtering Pipeline</h3>
+<ol style="list-style-type: decimal">
+<li><em>IMU Substrate Rejection:</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mtext mathvariant="normal">true</mtext></msub><mo>=</mo><msub><mi>h</mi><mtext mathvariant="normal">lidar</mtext></msub><mo>−</mo><msub><mi>x</mi><mi>l</mi></msub><mo>sin</mo><msub><mi>θ</mi><mi>p</mi></msub><mo>+</mo><msub><mi>y</mi><mi>l</mi></msub><mo>sin</mo><msub><mi>ϕ</mi><mi>r</mi></msub><mo>&lt;</mo><mn>0.050</mn></mrow><annotation encoding="application/x-tex">Z_{\text{true}} = h_{\text{lidar}} - x_l \sin\theta_p + y_l \sin\phi_r &lt; 0.050</annotation></semantics></math> m points discarded.</li>
+<li><em>Cylindrical Self-Filter:</em> Discards points within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>≤</mo><mn>0.450</mn></mrow><annotation encoding="application/x-tex">r_{xy} \le 0.450</annotation></semantics></math> m, resolving navigation costmap cages.</li>
+<li><em>Dual-Manifold Transforms:</em> Decouples 2D <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SE(2)</annotation></semantics></math> flat transforms for the graph SLAM module from 3D <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math> transforms for the volumetric octree server.</li>
+<li><em>Continuous 15 Hz Transmission:</em> Eliminates scan matcher displacement artifacts.</li>
+</ol>
+<h3 id="supervisory-teleoperation-and-diagnostics-console">6.2 Supervisory Teleoperation and Diagnostics Console</h3>
+<p>A web-based teleoperation dashboard is integrated: - <em>Frontend:</em> React 18 + Vite, TailwindCSS, noVNC WebSocket streaming. - <em>Backend:</em> Node.js Express server + SQLite telemetry database. - <em>VNC Stream:</em> TigerVNC (display <code>:99</code>) <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> x11vnc (port 5905) <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> websockify (port 6080) embedded directly into HTML canvas. - <em>Topological Route Planner:</em> Interactive map waypoint placement, A* graph solving, and autonomous navigation dispatch. - <em>Intelligent Telemetry Supervisor:</em> Accelerated edge transformer model via NVIDIA TensorRT/NIM for automated mission scheduling and diagnostics.</p>
+<hr />
+<h2 id="experimental-results-and-benchmarks">7. EXPERIMENTAL RESULTS AND BENCHMARKS</h2>
+<h3 id="table-i.-actuator-calibration-and-telemetry-accuracy-benchmarks">TABLE I. Actuator Calibration and Telemetry Accuracy Benchmarks</h3>
+<div class="span-all-table" style="column-span: all; width: 100%; margin: 14pt 0; page-break-inside: avoid; break-inside: avoid;"><table class="styled-table">
+
+<thead>
+<tr class="header">
+<th align="left">Joint Channel</th>
+<th align="center">Command Angle (rad)</th>
+<th align="center">Measured Angle (rad)</th>
+<th align="center">Absolute Error (rad)</th>
+<th align="center">Absolute Error (deg)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Coxa Pivot (Center)</strong></td>
+<td align="center">0.0000</td>
+<td align="center">+0.0028</td>
+<td align="center">0.0028</td>
+<td align="center">0.16°</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Coxa Pivot (Min)</strong></td>
+<td align="center">-0.7854</td>
+<td align="center">-0.7821</td>
+<td align="center">0.0033</td>
+<td align="center">0.19°</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Coxa Pivot (Max)</strong></td>
+<td align="center">+0.7854</td>
+<td align="center">+0.7819</td>
+<td align="center">0.0035</td>
+<td align="center">0.20°</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Femur Lift (Stand)</strong></td>
+<td align="center">+0.8000</td>
+<td align="center">+0.7981</td>
+<td align="center">0.0019</td>
+<td align="center">0.11°</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Tibia Extension (Stand)</strong></td>
+<td align="center">-0.8000</td>
+<td align="center">-0.7974</td>
+<td align="center">0.0026</td>
+<td align="center">0.15°</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="table-ii.-locomotion-gait-and-mechanical-performance-benchmarks">TABLE II. Locomotion Gait and Mechanical Performance Benchmarks</h3>
+<div class="span-all-table" style="column-span: all; width: 100%; margin: 14pt 0; page-break-inside: avoid; break-inside: avoid;"><table class="styled-table">
+
+<thead>
+<tr class="header">
+<th align="left">Metric / Parameter</th>
+<th align="center">Tripod Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">\beta = 0.50</annotation></semantics></math>)</th>
+<th align="center">Pentapod Wave Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\beta = 5/6</annotation></semantics></math>)</th>
+<th align="center">Improvement / Safety Margin</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Ground Contact Appendages</strong></td>
+<td align="center">3 legs</td>
+<td align="center">5 legs</td>
+<td align="center">+66.7% supporting base</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Vertical Load per Leg</strong></td>
+<td align="center">22.56 N</td>
+<td align="center">13.54 N</td>
+<td align="center">-40.0% reduction</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Static Femur Joint Torque</strong></td>
+<td align="center">1.489 N·m</td>
+<td align="center">0.894 N·m</td>
+<td align="center">-40.0% reduction</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Dynamic Peak Femur Torque</strong></td>
+<td align="center">1.712 N·m</td>
+<td align="center">0.965 N·m</td>
+<td align="center">-43.6% reduction</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Actuator Stall Ratio</strong></td>
+<td align="center">102.5% (Overload Failure)</td>
+<td align="center">57.8% (Continuous Safe)</td>
+<td align="center">Safe Operating Margin</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Continuous Operating Duration</strong></td>
+<td align="center">&lt; 90 seconds</td>
+<td align="center">&gt; 25 minutes</td>
+<td align="center">Continuous Thermal Equilibrium</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Static Stability Margin (SM)</strong></td>
+<td align="center">56.7 mm</td>
+<td align="center">118.0 mm</td>
+<td align="center">+108.1% enhancement</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Energy Stability Margin (ESM)</strong></td>
+<td align="center">0.701 J</td>
+<td align="center">2.765 J</td>
+<td align="center">+294.3% enhancement</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Chassis Incline Deviation</strong></td>
+<td align="center">± 4.2°</td>
+<td align="center">± 0.5°</td>
+<td align="center">Stable Horizontal Plane</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="table-iii.-architectural-and-kinematic-system-comparison">TABLE III. Architectural and Kinematic System Comparison</h3>
+<div class="span-all-table" style="column-span: all; width: 100%; margin: 14pt 0; page-break-inside: avoid; break-inside: avoid;"><table class="styled-table">
+
+<thead>
+<tr class="header">
+<th align="left">Architectural Dimension</th>
+<th align="center">Commercial Research Platforms</th>
+<th align="center">Academic Open-Source Systems</th>
+<th align="center">Autonomous Proprioceptive Platform (Ours)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>18-DOF Actuator Cost</strong></td>
+<td align="center">USD 4,500 – USD 8,100</td>
+<td align="center">USD 9,000 – USD 21,600</td>
+<td align="center"><strong>USD 99.00 Total (USD 5.50 per joint)</strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Joint Telemetry</strong></td>
+<td align="center">12-bit digital bus</td>
+<td align="center">High-resolution optical encoder</td>
+<td align="center"><strong>16-bit ADS1115 Analog Wiper Tap</strong></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Telemetry Latency</strong></td>
+<td align="center">&lt; 2 ms</td>
+<td align="center">&lt; 1 ms</td>
+<td align="center"><strong>&lt; 40 ms (Stall detection verified)</strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>3D Perception Sensor</strong></td>
+<td align="center">RGB-D (&lt; 0.5 kg)</td>
+<td align="center">LiDAR (&lt; 2.0 kg)</td>
+<td align="center"><strong>SICK MultiScan 100 (4.50 kg)</strong></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Payload Mass Ratio</strong></td>
+<td align="center">5% – 10% platform mass</td>
+<td align="center">15% – 25% platform mass</td>
+<td align="center"><strong>65.2% of total platform mass</strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Locomotion Phasing</strong></td>
+<td align="center">Standard Tripod</td>
+<td align="center">Dynamic MPC / CPG</td>
+<td align="center"><strong>Pentapod Wave (43.6% torque reduction)</strong></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Static Stability Margin</strong></td>
+<td align="center">SM ≈ 50 mm</td>
+<td align="center">Dynamic balancing required</td>
+<td align="center"><strong>SM = 118.0 mm, ESM = 2.765 J</strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>SLAM Architecture</strong></td>
+<td align="center">Cartographer / RTAB-Map</td>
+<td align="center">LOAM / Laser Odometry</td>
+<td align="center"><strong>Dual-Manifold: 2D Grid + 3D Octree</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="failure-mode-remediation-and-discussion">8. FAILURE MODE REMEDIATION AND DISCUSSION</h2>
+<ol style="list-style-type: decimal">
+<li><em>Hardware Abstraction Clamping:</em> A hidden global <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>1.3</mn></mrow><annotation encoding="application/x-tex">\pm 1.3</annotation></semantics></math> rad clamp in early serial bridge code prevented perpendicular tarsal ground contact (requiring <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2.35</mn></mrow><annotation encoding="application/x-tex">-2.35</annotation></semantics></math> rad). Relocating clamps to joint-specific kinematic limits resolved ground strike geometry.</li>
+<li><em>Contradictory Directional Matrices:</em> Multiplying the continuous rotation matrix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝐑</mi></mstyle><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mtext mathvariant="normal">leg</mtext></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{R}(\theta_{\text{leg}})</annotation></semantics></math> by an empirical sign vector produced antiphase leg stroking. Removing empirical scalars restored clean omnidirectional translation.</li>
+<li><em>Phase-Aware IMU Authority Governor:</em> Blind IMU feedback pushed mid-air swinging legs into the substrate during body tilt, causing actuator stall. Restricting IMU tilt compensation strictly to support-phase legs with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">\pm 0.15</annotation></semantics></math> rad authority ceiling and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.02</mn><annotation encoding="application/x-tex">0.02</annotation></semantics></math> rad dead-zone eliminated motor burnout.</li>
+<li><em>Sensor Interruption Discontinuity:</em> Gating LiDAR streaming to motion state caused scan-matching divergence upon acceleration. Continuous 15 Hz streaming anchored SLAM covariance matrices.</li>
+</ol>
+<hr />
+<h2 id="conclusion">9. CONCLUSION</h2>
+<p>This article verified that budget digital servos can be retrofitted into closed-loop proprioceptive actuators, saving over 98% in actuation costs while achieving sub-40 ms telemetry latency. Synchronizing a pentapod wave gait to the continuous thermal rating of budget servos permitted stable 3D LiDAR SLAM under a top-heavy 4.50 kg sensor payload on a resource-constrained embedded edge computer.</p>
+<hr />
+<h3 id="declarations">DECLARATIONS</h3>
+<ul>
+<li><strong>Funding:</strong> Department of Computer Science &amp; Engineering, Autonomous Robotics Laboratory.</li>
+<li><strong>Conflicts of Interest:</strong> The authors declare no competing financial or personal interests.</li>
+<li><strong>Data Availability:</strong> Hardware schematics, calibration logs, and ROS packages are available in the project repository.</li>
+</ul>
+<hr />
+<h3 id="references">REFERENCES</h3>
+<p>[1] M. Raibert, <em>Legged Robots That Balance</em>. MIT Press, 1986.<br />
+[2] R. B. McGhee and A. A. Frank, <em>Math. Biosci.</em>, vol. 3, pp. 331–351, 1968.<br />
+[3] ROBOTIS Co., Ltd., &quot;DYNAMIXEL MX-28AT Technical Specification,&quot; 2022.<br />
+[4] J. E. Bares and D. S. Wettergreen, <em>Int. J. Robot. Res.</em>, vol. 18, pp. 621–649, 1999.<br />
+[5] SICK AG, <em>MultiScan100 Operating Instructions</em>, 2024.<br />
+[6] K. Berns et al., <em>Industrial Robot</em>, vol. 31, pp. 362–370, 2004.<br />
+[7] D. Messuri and C. A. Klein, <em>IEEE J. Robot. Autom.</em>, vol. 1, pp. 78–89, 1985.<br />
+[8] R. Altendorfer et al., <em>Auton. Robots</em>, vol. 11, pp. 207–213, 2001.<br />
+[9] A. J. Ijspeert, <em>Neural Networks</em>, vol. 21, pp. 642–653, 2008.<br />
+[10] S. Macenski et al., <em>J. Open Source Softw.</em>, vol. 6, p. 2783, 2021.</p>
+
+    </div>
+    </body>
+    </html>

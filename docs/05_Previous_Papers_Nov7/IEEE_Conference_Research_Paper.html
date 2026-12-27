@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <title>IEEE Conference Paper - Autonomous Hexapod</title>
+    
+    <style>
+      @page {
+        size: letter portrait;
+        margin: 0.75in 0.625in 1.0in 0.625in;
+      }
+      body {
+        font-family: 'Times New Roman', 'DejaVu Serif', Times, serif;
+        font-size: 10pt;
+        line-height: 1.18;
+        color: #000;
+        margin: 0; padding: 0;
+      }
+      .banner {
+        width: 100%;
+        margin-bottom: 12pt;
+        text-align: center;
+      }
+      .banner h1 {
+        font-size: 21pt;
+        font-weight: normal;
+        text-align: center;
+        margin: 0 0 8pt 0;
+        line-height: 1.15;
+        letter-spacing: -0.2px;
+      }
+      .banner p {
+        margin: 3pt 0;
+        text-align: center;
+      }
+      .banner .abstract-box {
+        margin: 10pt 0.25in 12pt 0.25in;
+        font-size: 9pt;
+        line-height: 1.25;
+        text-align: justify;
+        text-justify: inter-word;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+      }
+      .banner hr {
+        border: 0;
+        border-top: 0.5pt solid #aaa;
+        margin: 10pt 0;
+      }
+      .columns {
+        column-count: 2;
+        column-gap: 0.22in;
+        text-align: justify;
+        text-justify: inter-word;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+        font-size: 10pt;
+        line-height: 1.18;
+      }
+      .columns h2 {
+        font-size: 10pt;
+        font-variant: small-caps;
+        text-align: center;
+        margin: 12pt 0 5pt 0;
+        font-weight: bold;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .columns h3 {
+        font-size: 10pt;
+        font-style: italic;
+        font-weight: normal;
+        margin: 9pt 0 3pt 0;
+        text-align: left;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .columns p {
+        margin: 3pt 0;
+        text-indent: 0.15in;
+      }
+      .columns p:first-of-type {
+        text-indent: 0;
+      }
+      .span-all-table {
+        column-span: all;
+        width: 100%;
+        margin: 14pt 0;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .styled-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 8pt !important;
+        line-height: 1.25 !important;
+        margin: 8pt 0 !important;
+      }
+      .styled-table th {
+        border-top: 1.5pt solid #000 !important;
+        border-bottom: 0.75pt solid #000 !important;
+        padding: 4pt 6pt !important;
+        font-weight: bold !important;
+        text-align: left !important;
+        font-size: 8pt !important;
+        background-color: #f8f9fa !important;
+      }
+      .styled-table td {
+        border-bottom: 0.5pt solid #e0e0e0 !important;
+        padding: 3.5pt 6pt !important;
+        font-size: 8pt !important;
+        text-align: left !important;
+        vertical-align: top !important;
+      }
+      .styled-table tr:last-child td {
+        border-bottom: 1.5pt solid #000 !important;
+      }
+      ol, ul {
+        margin: 3pt 0 3pt 16pt;
+        padding: 0;
+      }
+      li {
+        margin-bottom: 2pt;
+      }
+      math { font-size: 95%; }
+    </style>
+    
+    </head>
+    <body>
+    <div class="banner">
+      <h1 id="design-and-ros-integration-of-an-autonomous-18-dof-hexapod-platform-with-low-cost-proprioceptive-feedback-payload-balanced-wave-kinematics-and-edge-ai-3d-slam-perception">Design and ROS Integration of an Autonomous 18-DOF Hexapod Platform with Low-Cost Proprioceptive Feedback, Payload-Balanced Wave Kinematics, and Edge-AI 3D SLAM Perception</h1>
+<p><strong>Naman Sain</strong>, Student Member, IEEE, and <strong>Souvik Mallik</strong>, Member, IEEE<br />
+<em>Department of Computer Science and Engineering, NIMS Institute of Engineering and Technology</em><br />
+<em>NIMS University Rajasthan, Jaipur, India</em><br />
+Emails: naman.sain@nimsuniversity.org, souvik.mallik@nimsuniversity.org</p>
+<hr />
+<p><em>Abstract</em>—Terrain-adaptable legged robotic platforms are critical for search-and-rescue, industrial inspection, and hazardous environment exploration. However, the commercial barrier of closed-loop smart actuators (USD 250 to USD 450 per actuator) renders 18-degree-of-freedom (18-DOF) hexapods economically prohibitive (USD 4,500 to USD 8,100 for actuation alone). Standard open-loop digital servos (USD 5.00 per unit) lack proprioceptive joint feedback, blinding high-level kinematic solvers to ground reaction collisions, mechanical drift, and motor stall. This paper presents the design, kinematic formulation, and Robot Operating System (ROS) integration of an autonomous 18-DOF hexapod platform powered by an NVIDIA Jetson Eagle 101 edge microcomputer. We introduce a novel, low-cost hardware telemetry modification that extracts real-time angular positions directly from internal potentiometer wiper pins, feeding a multiplexed 16-bit analog-to-digital converter (ADS1115) pipeline over I2C, publishing calibrated joint-state telemetry at sub-40 ms latency. To support an industrial 4.50 kg SICK MultiScan 100 16-layer 3D LiDAR payload (constituting 65.2% of the total 6.90 kg system mass), we formulate a pentapod metachronal wave gait with duty factor 5/6 that reduces actuator torque demands by 43.6% compared to conventional tripod gaits, preventing thermal runaway while doubling static stability margins to 118.0 mm. A dual-manifold coordinate transform architecture decouples 2D graph SLAM from 3D volumetric octree mapping, and a 0.450 m cylindrical self-filter eliminates costmap occlusion artifacts caused by swinging appendages. Experimental benchmarks validate stable omnidirectional locomotion at 0.05 m/s, continuous 5 cm voxel mapping, and real-time supervisory web control.</p>
+<p><em>Index Terms</em>—Actuator telemetry, autonomous hexapod, edge robotics, inverse kinematics, Jacobian matrix, LiDAR SLAM, metachronal wave gait, proprioception, static stability margin.</p>
+<hr />
+
+    </div>
+    <div class="columns">
+      <h2 id="i.-introduction">I. INTRODUCTION</h2>
+<p>LEGGED locomotion provides superior traversability over wheeled and tracked mechanisms in unstructured and fragmented terrains, such as disaster rubble, staircases, and subterranean industrial tunnels [1]. Hexapod robots, inspired by insect arthropods, exhibit intrinsic static stability: by maintaining three or more non-collinear foot contacts on the substrate, the platform forms a convex support polygon that encloses the Center of Mass (CoM) without requiring continuous dynamic balance control [2].</p>
+<p>However, field deployment of multi-legged platforms faces a severe economic and architectural dichotomy: 1. <em>High-Cost Proprietary Actuation:</em> Commercial smart actuators (such as Dynamixel MX-28, XM430, and HEBI robotics modules) integrate high-resolution absolute magnetic encoders, embedded PID controllers, and digital bus transceivers. An 18-DOF hexapod utilizing such actuators incurs an actuator-only expenditure of USD 4,500 to USD 8,100, placing them beyond the reach of resource-constrained academic and industrial research laboratories [3]. 2. <em>Open-Loop Instability in Budget Platforms:</em> Conventional low-cost platforms employ open-loop digital Pulse Width Modulation (PWM) servos (e.g., RDS3115MG at USD 5.00 per unit). While budget-accessible (USD 90 total actuation cost), these servos possess zero external feedback telemetry. High-level kinematic controllers cannot ascertain whether joint trajectories are achieved, whether feet have achieved solid ground contact, or whether an actuator is stalling against a structural obstacle [4]. 3. <em>Edge Computational Bottlenecks:</em> Incorporating industrial-grade 3D perception on walking platforms introduces severe computational and physical loads. An industrial multi-beam 3D LiDAR (such as the SICK MultiScan 100, mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>4.50</mn></mrow><annotation encoding="application/x-tex">m = 4.50</annotation></semantics></math> kg) generates over 300,000 spatial points per second, consuming immense memory and CPU bandwidth on embedded microcomputers (e.g., NVIDIA Jetson with 4GB RAM) while severely elevating the system's Center of Mass (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>c</mi></msub><mo>=</mo><mn>0.150</mn></mrow><annotation encoding="application/x-tex">Z_c = 0.150</annotation></semantics></math> m) [5].</p>
+<p>To resolve these interconnected challenges, this paper presents the following core contributions: - A non-destructive, ultra-low-cost (USD 0.50 per joint) hardware telemetry modification that taps internal servo potentiometers, routed through a multiplexed 16-bit I2C ADC pipeline, achieving calibrated joint-state feedback with sub-40 ms latency and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>0.14</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 0.14^\circ</annotation></semantics></math> accuracy. - An analytical closed-form Inverse Kinematics (IK) and differential posture preservation engine that synchronizes a pentapod wave gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\beta = 5/6</annotation></semantics></math>) with a 9600-baud rate-limited serial bus, reducing dynamic joint torque by 43.6% to prevent thermal breakdown under a 4.50 kg sensor payload. - A Denavit-Hartenberg (D-H) analytical kinematic convention and 3D appendage Jacobian derivation mapping ground contact reaction forces to actuator torques. - A bifurcated Dual-Manifold spatial transform tree and 0.450 m cylindrical self-filter that resolves 2D/3D SLAM divergence and costmap appendage trapping. - A web-based industrial teleoperation console providing interactive noVNC RViz streaming, topological waypoint routing, and edge diagnostics.</p>
+<p>The remainder of this paper is organized as follows: Section II reviews related literature and hexapod locomotion paradigms. Section III details the physical structural and electrical system design. Section IV presents the proprioceptive telemetry feedback pipeline. Section V derives the analytical kinematics, D-H parameters, appendage Jacobian, and wave gait engine. Section VI details the 3D perception and volumetric SLAM pipeline. Section VII reviews the edge teleoperation architecture. Section VIII presents experimental benchmarks and comparative evaluations. Section IX discusses limitations and failure mode remediation, and Section X concludes the paper.</p>
+<hr />
+<h2 id="ii.-related-work">II. RELATED WORK</h2>
+<h3 id="a.-smart-actuator-ecosystems-vs.-retrofitted-telemetry">A. Smart Actuator Ecosystems vs. Retrofitted Telemetry</h3>
+<p>Commercial multi-legged platforms such as the PhantomX Hexapod (Trossen Robotics) and academic platforms such as LAURON (FZI Karlsruhe) rely on integrated daisy-chained smart servos [6]. While providing position, current, and temperature telemetry, their proprietary communication protocols demand dedicated power routing and expensive bus interfaces.</p>
+<p>Hobbyist kits (e.g., Lynxmotion, SunFounder) utilize open-loop analog or digital RC servos. Previous efforts to extract position feedback have explored adding external magnetic rotary encoders (e.g., AS5048A) to joint axes. However, this necessitates custom 3D-printed brackets, enlarging joint envelopes and increasing rotational inertia. In contrast, our approach extracts the internal analog position signal already present on the servo's internal potentiometer, requiring zero additional mechanical footprint.</p>
+<h3 id="b.-hexapod-locomotion-gait-taxonomy">B. Hexapod Locomotion Gait Taxonomy</h3>
+<p>Arthropod locomotion spans a wide duty-factor spectrum (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><msub><mi>T</mi><mtext mathvariant="normal">st</mtext></msub><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\beta = T_{\text{st}} / T</annotation></semantics></math>): - <em>Tripod Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\beta = 0.5</annotation></semantics></math>):</em> Maximum velocity (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><msub><mi>s</mi><mi>x</mi></msub><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">v_x = s_x / T</annotation></semantics></math>), but low static stability margin (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>M</mi><mo>=</mo><mn>56.7</mn></mrow><annotation encoding="application/x-tex">SM = 56.7</annotation></semantics></math> mm on our platform) and high vertical load per leg (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mi>/</mi><mn>3</mn><mo>=</mo><mn>22.56</mn></mrow><annotation encoding="application/x-tex">W/3 = 22.56</annotation></semantics></math> N) [7]. - <em>Ripple Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.667</mn></mrow><annotation encoding="application/x-tex">\beta = 0.667</annotation></semantics></math>):</em> Four legs in stance, two legs swinging with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math> cycle phase lag; intermediate speed and quadrilateral stability. - <em>Tetrapod Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.667</mn></mrow><annotation encoding="application/x-tex">\beta = 0.667</annotation></semantics></math>):</em> Paired diagonal leg swings across three discrete intervals. - <em>Metachronal Wave Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.833</mn></mrow><annotation encoding="application/x-tex">\beta = 0.833</annotation></semantics></math>):</em> Posterior-to-anterior single-leg swing wave; pentapod support polygon (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>M</mi><mo>=</mo><mn>118.0</mn></mrow><annotation encoding="application/x-tex">SM = 118.0</annotation></semantics></math> mm, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>S</mi><mi>M</mi><mo>=</mo><mn>2.765</mn></mrow><annotation encoding="application/x-tex">ESM = 2.765</annotation></semantics></math> J), reducing joint torque by 40%. - <em>Dynamic Gaits (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>&lt;</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\beta &lt; 0.5</annotation></semantics></math>):</em> Ballistic flight phases governed by Spring-Loaded Inverted Pendulum (SLIP) models [8]. - <em>Central Pattern Generators (CPGs):</em> Non-linear Matsuoka and Hopf neural oscillator networks that generate smooth rhythmic joint trajectories and handle perturbation recovery without centralized analytical IK [9].</p>
+<h3 id="c.-embedded-3d-perception-and-slam">C. Embedded 3D Perception and SLAM</h3>
+<p>Real-time Simultaneous Localization and Mapping (SLAM) on legged platforms is historically implemented via visual-inertial odometry or 2D planar LiDARs [10]. Operating an industrial 16-layer 3D LiDAR (SICK MultiScan 100) directly on an edge microcomputer (Jetson Eagle 101 with 4GB RAM) while computing 50 Hz kinematics requires highly optimized spatial filtering, as raw 3D point cloud registration rapidly exhausts available RAM.</p>
+<hr />
+<h2 id="iii.-hardware-architecture-and-system-design">III. HARDWARE ARCHITECTURE AND SYSTEM DESIGN</h2>
+<h3 id="a.-processing-payload-and-compute-node">A. Processing Payload and Compute Node</h3>
+<p>The computational core is an NVIDIA Jetson Eagle 101 carrier board featuring: - CPU: Quad-core ARM Cortex-A57 @ 1.43 GHz - GPU: 128-core NVIDIA Maxwell architecture - Memory: 4GB 64-bit LPDDR4 @ 25.6 GB/s - Storage: 128GB High-Endurance microSD - OS/Middleware: Ubuntu 18.04 LTS with ROS Melodic Morenia</p>
+<h3 id="b.-mechanical-chassis-and-kinematic-geometry">B. Mechanical Chassis and Kinematic Geometry</h3>
+<p>The chassis employs a high-rigidity aluminum and carbon-composite sandwich frame with an 18-DOF layout (3-DOF per leg: Coxa <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\theta_1</annotation></semantics></math>, Femur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\theta_2</annotation></semantics></math>, Tibia <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>3</mn></msub><annotation encoding="application/x-tex">\theta_3</annotation></semantics></math>): - Link 1 (Coxa): <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>1</mn></msub><mo>=</mo><mn>0.052</mn></mrow><annotation encoding="application/x-tex">l_1 = 0.052</annotation></semantics></math> m - Link 2 (Femur): <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>2</mn></msub><mo>=</mo><mn>0.066</mn></mrow><annotation encoding="application/x-tex">l_2 = 0.066</annotation></semantics></math> m - Link 3 (Tibia): <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>3</mn></msub><mo>=</mo><mn>0.130</mn></mrow><annotation encoding="application/x-tex">l_3 = 0.130</annotation></semantics></math> m - Appendage mounting orientations: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mtext mathvariant="normal">leg</mtext></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mo>±</mo><msup><mn>45</mn><mo>∘</mo></msup><mo>,</mo><msup><mn>0</mn><mo>∘</mo></msup><mo>,</mo><msup><mn>180</mn><mo>∘</mo></msup><mo>,</mo><mo>±</mo><msup><mn>135</mn><mo>∘</mo></msup><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\theta_{\text{leg}} \in \{\pm 45^\circ, 0^\circ, 180^\circ, \pm 135^\circ\}</annotation></semantics></math></p>
+<p>The SICK MultiScan 100 LiDAR (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>4.50</mn></mrow><annotation encoding="application/x-tex">m = 4.50</annotation></semantics></math> kg) is mounted rigidly to the dorsal plate directly above the chassis geometric centroid (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>Y</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>Z</mi><mo>=</mo><mo>+</mo><mn>0.150</mn></mrow><annotation encoding="application/x-tex">X = 0, Y = 0, Z = +0.150</annotation></semantics></math> m), maintaining symmetric mass distribution across all six appendages.</p>
+<h3 id="c.-isolated-dual-rail-power-distribution">C. Isolated Dual-Rail Power Distribution</h3>
+<p>To prevent electrical brownout of the Jetson logic rail during peak 18-actuator torque transients, power distribution is split into physically isolated rails fed by a 12V 5400 mAh 3S LiPo battery: 1. <em>High-Current Actuator Rail (6.0V–7.4V):</em> Delivers up to 25A peak current directly to the Hiwonder LSC-32 servo controller through a dedicated high-current bus. 2. <em>Regulated Logic Rail (5.0V / 4.0A):</em> High-efficiency synchronous buck converter powers the Jetson Eagle 101 and I2C ADC circuitry. 3. <em>Sensor Rail (12.0V Direct):</em> Powers the SICK MultiScan 100 LiDAR via filtered battery output.</p>
+<p><em>Safety Isolation:</em> The logic VCC wire within the USB-to-TTL serial cable connecting the Jetson to the LSC-32 is physically severed, eliminating ground loops and voltage back-feeding.</p>
+<hr />
+<h2 id="iv.-proprioceptive-feedback-architecture">IV. PROPRIOCEPTIVE FEEDBACK ARCHITECTURE</h2>
+<h3 id="a.-actuator-micro-modification">A. Actuator Micro-Modification</h3>
+<p>Standard digital servos (RDS3115MG) utilize an internal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> k</mtext></mrow><mi>Ω</mi></mrow><annotation encoding="application/x-tex">10\text{ k}\Omega</annotation></semantics></math> rotary potentiometer mechanically coupled to the output horn shaft to feed an internal analog closed-loop H-bridge controller. The modification involves: 1. Removing the four casing retention screws to expose the control PCB. 2. Soldering a 30 AWG insulated micro-conductor directly to the potentiometer center wiper pin. 3. Routing the conductor externally through a precision-milled <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow></mrow><annotation encoding="application/x-tex">1\text{ mm}</annotation></semantics></math> casing notch. 4. Resealing the housing.</p>
+<p>The internal position loop remains 100% operational, while the external conductor outputs an analog potential <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mtext mathvariant="normal">ADC</mtext></msub><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0.10</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow><mo>,</mo><mn>3.10</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">V_{\text{ADC}} \in [0.10\text{ V}, 3.10\text{ V}]</annotation></semantics></math> proportional to output horn angle.</p>
+<h3 id="b.-multiplexed-16-bit-i2c-data-acquisition-pipeline">B. Multiplexed 16-Bit I2C Data Acquisition Pipeline</h3>
+<p>The 18 analog wiper signals are routed to an analog multiplexer (MUX) array (CD4051/CD4067) addressed via Jetson GPIO pins. The selected analog channel feeds a Texas Instruments ADS1115 16-bit Delta-Sigma ADC operating at primary hardware address 48 on I2C Bus 1. With a Full-Scale Range of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mtext mathvariant="normal">FSR</mtext></msub><mo>=</mo><mn>4.096</mn></mrow><annotation encoding="application/x-tex">V_{\text{FSR}} = 4.096</annotation></semantics></math> V:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mtext mathvariant="normal">LSB</mtext></msub><mo>=</mo><mfrac><mrow><mn>4.096</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><mn>32768</mn></mfrac><mo>=</mo><mn>125.0</mn><mspace width="0.222em"></mspace><mi>μ</mi><mtext mathvariant="normal">V/count</mtext></mrow><annotation encoding="application/x-tex">Q_{\text{LSB}} = \frac{4.096\text{ V}}{32768} = 125.0\ \mu\text{V/count}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mtext mathvariant="normal">ADC</mtext></msub><mo>=</mo><msub><mi>N</mi><mtext mathvariant="normal">ADC</mtext></msub><mo>×</mo><mn>0.000125</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">V_{\text{ADC}} = N_{\text{ADC}} \times 0.000125\text{ V}</annotation></semantics></math></p>
+<p>The calibrated joint angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mrow><mtext mathvariant="normal">measured</mtext><mo>,</mo><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\theta_{\text{measured}, j}</annotation></semantics></math> is evaluated via piecewise linear interpolation:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mfrac><mrow><mtext mathvariant="normal">clamp</mtext><mo stretchy="false" form="prefix">(</mo><msub><mi>V</mi><mtext mathvariant="normal">ADC</mtext></msub><mo>,</mo><msub><mi>V</mi><mrow><mo>min</mo><mo>,</mo><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>V</mi><mrow><mo>max</mo><mo>,</mo><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>V</mi><mrow><mo>min</mo><mo>,</mo><mi>j</mi></mrow></msub></mrow><mrow><msub><mi>V</mi><mrow><mo>max</mo><mo>,</mo><mi>j</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mo>min</mo><mo>,</mo><mi>j</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\rho = \frac{\text{clamp}(V_{\text{ADC}}, V_{\min, j}, V_{\max, j}) - V_{\min, j}}{V_{\max, j} - V_{\min, j}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mtext mathvariant="normal">measured</mtext><mo>,</mo><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>θ</mi><mrow><mo>min</mo><mo>,</mo><mi>j</mi></mrow></msub><mo>+</mo><mi>ρ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mrow><mo>max</mo><mo>,</mo><mi>j</mi></mrow></msub><mo>−</mo><msub><mi>θ</mi><mrow><mo>min</mo><mo>,</mo><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta_{\text{measured}, j} = \theta_{\min, j} + \rho (\theta_{\max, j} - \theta_{\min, j})</annotation></semantics></math></p>
+<p>The ROS node (the proprioceptive feedback publisher module) polls all 18 channels sequentially at 20 Hz, publishing standard ROS JointState telemetry messages at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">&lt; 40</annotation></semantics></math> ms round-trip latency.</p>
+<hr />
+<h2 id="v.-kinematic-formulation-and-locomotion-synthesis">V. KINEMATIC FORMULATION AND LOCOMOTION SYNTHESIS</h2>
+<h3 id="a.-analytical-closed-form-inverse-kinematics">A. Analytical Closed-Form Inverse Kinematics</h3>
+<p>Given target tarsal position <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><msup><mo stretchy="false" form="postfix">]</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{p} = [x, y, z]^T</annotation></semantics></math> in the leg-local coxa frame: 1. <em>Coxa Angle:</em> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>1</mn></msub><mo>=</mo><mtext mathvariant="normal">atan2</mtext><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta_1 = \text{atan2}(x, y)</annotation></semantics></math> 2. <em>Radial Reach and Direct Length:</em> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></msqrt><mo>−</mo><msub><mi>l</mi><mn>1</mn></msub><mo>,</mo><mspace width="1.0em"></mspace><mi>L</mi><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mrow><msup><mi>d</mi><mn>2</mn></msup><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></msqrt><mo>,</mo><msub><mi>l</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><mo>−</mo><mn>0.001</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d = \sqrt{x^2 + y^2} - l_1, \quad L = \min\left(\sqrt{d^2 + z^2}, l_2 + l_3 - 0.001\right)</annotation></semantics></math> 3. <em>Femur Angle via Law of Cosines:</em> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mtext mathvariant="normal">atan2</mtext><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>β</mi><mo>=</mo><mo>arccos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msubsup><mi>l</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><msup><mi>L</mi><mn>2</mn></msup><mo>−</mo><msubsup><mi>l</mi><mn>3</mn><mn>2</mn></msubsup></mrow><mrow><mn>2</mn><msub><mi>l</mi><mn>2</mn></msub><mi>L</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>θ</mi><mn>2</mn></msub><mo>=</mo><mi>α</mi><mo>−</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha = \text{atan2}(z, d), \quad \beta = \arccos\left(\frac{l_2^2 + L^2 - l_3^2}{2 l_2 L}\right), \quad \theta_2 = \alpha - \beta</annotation></semantics></math> 4. <em>Tibia Angle via Law of Cosines:</em> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mo>arccos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msubsup><mi>l</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>l</mi><mn>3</mn><mn>2</mn></msubsup><mo>−</mo><msup><mi>L</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msub><mi>l</mi><mn>2</mn></msub><msub><mi>l</mi><mn>3</mn></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>θ</mi><mn>3</mn></msub><mo>=</mo><mi>γ</mi><mo>−</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">\gamma = \arccos\left(\frac{l_2^2 + l_3^2 - L^2}{2 l_2 l_3}\right), \quad \theta_3 = \gamma - \pi</annotation></semantics></math></p>
+<h3 id="b.-differential-kinematic-posture-preservation">B. Differential Kinematic Posture Preservation</h3>
+<p>To enforce confirmed ground clearance stance (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mtext mathvariant="normal">confirmed</mtext></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>0.0</mn><mo>,</mo><mo>+</mo><mn>0.8</mn><mo>,</mo><mo>−</mo><mn>0.8</mn><msup><mo stretchy="false" form="postfix">]</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{q}_{\text{confirmed}} = [0.0, +0.8, -0.8]^T</annotation></semantics></math> rad) without violating analytical velocity mapping, joint outputs are computed differentially:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo>=</mo><msub><mstyle mathvariant="bold"><mi>𝐟</mi></mstyle><mtext mathvariant="normal">IK</mtext></msub><mo stretchy="false" form="prefix">(</mo><msub><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><mtext mathvariant="normal">current</mtext></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mstyle mathvariant="bold"><mi>𝐟</mi></mstyle><mtext mathvariant="normal">IK</mtext></msub><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><msup><mo stretchy="false" form="postfix">]</mo><mi>T</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Delta\mathbf{q} = \mathbf{f}_{\text{IK}}(\mathbf{p}_{\text{current}}) - \mathbf{f}_{\text{IK}}([0, y_0, z_0]^T)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mtext mathvariant="normal">command</mtext></msub><mo>=</mo><msub><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mtext mathvariant="normal">confirmed</mtext></msub><mo>+</mo><mi>Δ</mi><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle></mrow><annotation encoding="application/x-tex">\mathbf{q}_{\text{command}} = \mathbf{q}_{\text{confirmed}} + \Delta\mathbf{q}</annotation></semantics></math></p>
+<h3 id="c.-pentapod-wave-locomotion-formulation">C. Pentapod Wave Locomotion Formulation</h3>
+<p>The gait engine (the kinematic gait generation module) evaluates normalized leg phases with duty factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\beta = 5/6</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>i</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\phi_i = (i - 1) \cdot \frac{1}{6}, \quad i \in \{1, \dots, 6\}</annotation></semantics></math></p>
+<p>Harmonic ease-in/ease-out curves generate smooth trajectories: - <em>Swing Phase (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>i</mi></msub><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">c_i &lt; 1/6</annotation></semantics></math>):</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>=</mo><mo>−</mo><mo>cos</mo><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>σ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\xi = -\cos(\pi \sigma)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mo>=</mo><msub><mi>h</mi><mtext mathvariant="normal">sw</mtext></msub><mo>sin</mo><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>σ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\zeta = h_{\text{sw}} \sin(\pi \sigma)</annotation></semantics></math> - <em>Stance Phase (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>i</mi></msub><mo>≥</mo><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">c_i \ge 1/6</annotation></semantics></math>):</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>=</mo><mo>+</mo><mo>cos</mo><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>σ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\xi = +\cos(\pi \sigma)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mo>=</mo><mn>0.0</mn></mrow><annotation encoding="application/x-tex">\zeta = 0.0</annotation></semantics></math></p>
+<h3 id="d.-denavit-hartenberg-d-h-analytical-kinematics">D. Denavit-Hartenberg (D-H) Analytical Kinematics</h3>
+<p>To establish an unambiguous spatial convention between adjacent revolute axes, the forward kinematics of each 3-DOF serial appendage are formalized using the standard Denavit-Hartenberg (D-H) convention.</p>
+<h3 id="table-iv.-denavit-hartenberg-parameters-for-a-single-3-dof-appendage">TABLE IV. Denavit-Hartenberg Parameters for a Single 3-DOF Appendage</h3>
+<div class="span-all-table" style="column-span: all; width: 100%; margin: 14pt 0; page-break-inside: avoid; break-inside: avoid;"><table class="styled-table">
+
+<thead>
+<tr class="header">
+<th align="center">Link <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></th>
+<th align="center">Link Length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math> (m)</th>
+<th align="center">Link Twist <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\alpha_i</annotation></semantics></math> (rad)</th>
+<th align="center">Offset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>i</mi></msub><annotation encoding="application/x-tex">d_i</annotation></semantics></math> (m)</th>
+<th align="center">Joint Variable <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\theta_i</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="center"><strong>1 (Coxa)</strong></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>1</mn></msub><mo>=</mo><mn>0.052</mn></mrow><annotation encoding="application/x-tex">l_1 = 0.052</annotation></semantics></math></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi>π</mi><mi>/</mi><mn>2</mn><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>+</mo><msup><mn>90</mn><mo>∘</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">+\pi/2\ (+90^\circ)</annotation></semantics></math></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.000</mn><annotation encoding="application/x-tex">0.000</annotation></semantics></math></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\theta_1</annotation></semantics></math> (Variable)</td>
+</tr>
+<tr class="even">
+<td align="center"><strong>2 (Femur)</strong></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>2</mn></msub><mo>=</mo><mn>0.066</mn></mrow><annotation encoding="application/x-tex">l_2 = 0.066</annotation></semantics></math></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.000</mn><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><msup><mn>0</mn><mo>∘</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">0.000\ (0^\circ)</annotation></semantics></math></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.000</mn><annotation encoding="application/x-tex">0.000</annotation></semantics></math></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\theta_2</annotation></semantics></math> (Variable)</td>
+</tr>
+<tr class="odd">
+<td align="center"><strong>3 (Tibia)</strong></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>3</mn></msub><mo>=</mo><mn>0.130</mn></mrow><annotation encoding="application/x-tex">l_3 = 0.130</annotation></semantics></math></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.000</mn><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><msup><mn>0</mn><mo>∘</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">0.000\ (0^\circ)</annotation></semantics></math></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.000</mn><annotation encoding="application/x-tex">0.000</annotation></semantics></math></td>
+<td align="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mn>3</mn></msub><annotation encoding="application/x-tex">\theta_3</annotation></semantics></math> (Variable)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Multiplying the consecutive transformations from coxa origin to tarsal tip (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi></mi><mn>0</mn></msup><msub><mstyle mathvariant="bold"><mi>𝐓</mi></mstyle><mn>3</mn></msub><mo>=</mo><msup><mspace width="0.222em"></mspace><mn>0</mn></msup><msub><mstyle mathvariant="bold"><mi>𝐓</mi></mstyle><mn>1</mn></msub><msup><mspace width="0.222em"></mspace><mn>1</mn></msup><msub><mstyle mathvariant="bold"><mi>𝐓</mi></mstyle><mn>2</mn></msub><msup><mspace width="0.222em"></mspace><mn>2</mn></msup><msub><mstyle mathvariant="bold"><mi>𝐓</mi></mstyle><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">^0\mathbf{T}_3 = \ ^0\mathbf{T}_1 \ ^1\mathbf{T}_2 \ ^2\mathbf{T}_3</annotation></semantics></math>), the forward kinematics are:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right"><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left"><mo>=</mo><mo>cos</mo><msub><mi>θ</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>l</mi><mn>1</mn></msub><mo>+</mo><msub><mi>l</mi><mn>2</mn></msub><mo>cos</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><mo>cos</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>θ</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"><mi>y</mi><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left"><mo>=</mo><mo>sin</mo><msub><mi>θ</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>l</mi><mn>1</mn></msub><mo>+</mo><msub><mi>l</mi><mn>2</mn></msub><mo>cos</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><mo>cos</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>θ</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"><mi>z</mi><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left"><mo>=</mo><msub><mi>l</mi><mn>2</mn></msub><mo>sin</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><mo>sin</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>θ</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+x(\mathbf{q}) &amp;= \cos\theta_1 \left[ l_1 + l_2 \cos\theta_2 + l_3 \cos(\theta_2 + \theta_3) \right] \\
+y(\mathbf{q}) &amp;= \sin\theta_1 \left[ l_1 + l_2 \cos\theta_2 + l_3 \cos(\theta_2 + \theta_3) \right] \\
+z(\mathbf{q}) &amp;= l_2 \sin\theta_2 + l_3 \sin(\theta_2 + \theta_3)
+\end{aligned}</annotation></semantics></math></p>
+<h3 id="e.-appendage-jacobian-and-static-force-equilibrium">E. Appendage Jacobian and Static Force Equilibrium</h3>
+<p>The differential velocity mapping between joint velocities <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mover><mi>𝐪</mi><mo accent="true">̇</mo></mover></mstyle><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msub><mover><mi>θ</mi><mo accent="true">̇</mo></mover><mn>1</mn></msub><mo>,</mo><msub><mover><mi>θ</mi><mo accent="true">̇</mo></mover><mn>2</mn></msub><mo>,</mo><msub><mover><mi>θ</mi><mo accent="true">̇</mo></mover><mn>3</mn></msub><msup><mo stretchy="false" form="postfix">]</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{\dot{q}} = [\dot{\theta}_1, \dot{\theta}_2, \dot{\theta}_3]^T</annotation></semantics></math> and Cartesian linear foot velocity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mover><mi>𝐩</mi><mo accent="true">̇</mo></mover></mstyle><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mover><mi>x</mi><mo accent="true">̇</mo></mover><mo>,</mo><mover><mi>y</mi><mo accent="true">̇</mo></mover><mo>,</mo><mover><mi>z</mi><mo accent="true">̇</mo></mover><msup><mo stretchy="false" form="postfix">]</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{\dot{p}} = [\dot{x}, \dot{y}, \dot{z}]^T</annotation></semantics></math> is governed by the leg Jacobian matrix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝐉</mi></mstyle><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msup><mstyle mathvariant="double-struck"><mi>ℝ</mi></mstyle><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\mathbf{J}(\mathbf{q}) \in \mathbb{R}^{3 \times 3}</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mover><mi>𝐩</mi><mo accent="true">̇</mo></mover></mstyle><mo>=</mo><mstyle mathvariant="bold"><mi>𝐉</mi></mstyle><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo stretchy="false" form="postfix">)</mo><mstyle mathvariant="bold"><mover><mi>𝐪</mi><mo accent="true">̇</mo></mover></mstyle></mrow><annotation encoding="application/x-tex">\mathbf{\dot{p}} = \mathbf{J}(\mathbf{q}) \mathbf{\dot{q}}</annotation></semantics></math></p>
+<p>By the principle of virtual work, the static relationship mapping ground contact reaction force vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="bold"><mi>𝐅</mi></mstyle><mtext mathvariant="normal">ext</mtext></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>F</mi><mi>x</mi></msub><mo>,</mo><msub><mi>F</mi><mi>y</mi></msub><mo>,</mo><msub><mi>F</mi><mi>z</mi></msub><msup><mo stretchy="false" form="postfix">]</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{F}_{\text{ext}} = [F_x, F_y, F_z]^T</annotation></semantics></math> to actuator joint torques <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝛕</mi></mstyle><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>τ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>τ</mi><mn>2</mn></msub><mo>,</mo><msub><mi>τ</mi><mn>3</mn></msub><msup><mo stretchy="false" form="postfix">]</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{\tau} = [\tau_1, \tau_2, \tau_3]^T</annotation></semantics></math> is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝛕</mi></mstyle><mo>=</mo><msup><mstyle mathvariant="bold"><mi>𝐉</mi></mstyle><mi>T</mi></msup><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mo stretchy="false" form="postfix">)</mo><msub><mstyle mathvariant="bold"><mi>𝐅</mi></mstyle><mtext mathvariant="normal">ext</mtext></msub></mrow><annotation encoding="application/x-tex">\mathbf{\tau} = \mathbf{J}^T(\mathbf{q}) \mathbf{F}_{\text{ext}}</annotation></semantics></math></p>
+<p>For vertical ground reaction force (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>x</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><msub><mi>F</mi><mi>y</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><msub><mi>F</mi><mtext mathvariant="normal">vertical</mtext></msub></mrow><annotation encoding="application/x-tex">F_x = 0, F_y = 0, F_z = F_{\text{vertical}}</annotation></semantics></math>):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mn>2</mn></msub><mo>=</mo><msub><mi>J</mi><mn>32</mn></msub><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>l</mi><mn>2</mn></msub><mo>cos</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><mo>cos</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>θ</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><msub><mi>F</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">\tau_2 = J_{32} F_z = \left[ l_2 \cos\theta_2 + l_3 \cos(\theta_2 + \theta_3) \right] F_z</annotation></semantics></math></p>
+<p>Substituting physical parameters (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>2</mn></msub><mo>=</mo><mn>0.066</mn></mrow><annotation encoding="application/x-tex">l_2 = 0.066</annotation></semantics></math> m, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>3</mn></msub><mo>=</mo><mn>0.130</mn></mrow><annotation encoding="application/x-tex">l_3 = 0.130</annotation></semantics></math> m, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>2</mn></msub><mo>=</mo><mo>+</mo><mn>0.800</mn></mrow><annotation encoding="application/x-tex">\theta_2 = +0.800</annotation></semantics></math> rad, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>3</mn></msub><mo>=</mo><mo>−</mo><mn>0.800</mn></mrow><annotation encoding="application/x-tex">\theta_3 = -0.800</annotation></semantics></math> rad):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mn>2</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0.066</mn><mo>cos</mo><mo stretchy="false" form="prefix">(</mo><mn>0.800</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.130</mn><mo>cos</mo><mo stretchy="false" form="prefix">(</mo><mn>0.000</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>0.0460</mn><mo>+</mo><mn>0.1300</mn><mo stretchy="false" form="postfix">]</mo><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><mn>0.1760</mn><msub><mi>F</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">\tau_2 = \left[ 0.066 \cos(0.800) + 0.130 \cos(0.000) \right] F_z = [0.0460 + 0.1300] F_z = 0.1760 F_z</annotation></semantics></math></p>
+<ul>
+<li>Under Tripod Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><mn>22.56</mn></mrow><annotation encoding="application/x-tex">F_z = 22.56</annotation></semantics></math> N): <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mn>2</mn></msub><mo>=</mo><mn>0.1760</mn><mo>×</mo><mn>22.56</mn><mo>×</mo><mn>1.15</mn><mo>=</mo><mstyle mathvariant="bold"><mn>1.712</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mstyle><mo>&gt;</mo><msub><mi>τ</mi><mtext mathvariant="normal">stall</mtext></msub></mrow><annotation encoding="application/x-tex">\tau_2 = 0.1760 \times 22.56 \times 1.15 = \mathbf{1.712\text{ N}\cdot\text{m}} &gt; \tau_{\text{stall}}</annotation></semantics></math> (Stall Failure).</li>
+<li>Under Pentapod Wave Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><mn>13.54</mn></mrow><annotation encoding="application/x-tex">F_z = 13.54</annotation></semantics></math> N): <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mn>2</mn></msub><mo>=</mo><mn>0.1760</mn><mo>×</mo><mn>13.54</mn><mo>×</mo><mn>1.08</mn><mo>=</mo><mstyle mathvariant="bold"><mn>0.965</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mstyle><mo>&lt;</mo><msub><mi>τ</mi><mtext mathvariant="normal">safe</mtext></msub></mrow><annotation encoding="application/x-tex">\tau_2 = 0.1760 \times 13.54 \times 1.08 = \mathbf{0.965\text{ N}\cdot\text{m}} &lt; \tau_{\text{safe}}</annotation></semantics></math> (Safe Continuous Operation).</li>
+</ul>
+<h3 id="f.-resonant-bandwidth-synchronization">F. Resonant Bandwidth Synchronization</h3>
+<p>At 9600 baud (960 bytes/s), full 18-servo binary command packets (61 bytes) transmit in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>63.54</mn><annotation encoding="application/x-tex">63.54</annotation></semantics></math> ms. The bridge node enforces a 10 Hz rate limit (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mtext mathvariant="normal">packet</mtext></msub><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">T_{\text{packet}} = 100</annotation></semantics></math> ms). At a gait cycle period of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">T = 0.8</annotation></semantics></math> s, exactly 8 command frames are issued per cycle, providing smooth hardware interpolation without UART buffer overruns.</p>
+<hr />
+<h2 id="vi.-3d-perception-and-volumetric-slam-pipeline">VI. 3D PERCEPTION AND VOLUMETRIC SLAM PIPELINE</h2>
+<h3 id="a.-lidar-driver-integration">A. LiDAR Driver Integration</h3>
+<p>The SICK MultiScan 100 interfaces via Ethernet UDP (LiDAR IP: 192.168.0.1, Jetson IP: 192.168.0.10). The SICK multi-layer scanner driver unpacks 16-layer point clouds into ROS cloud topics and internal IMU telemetry into IMU streams at 15 Hz.</p>
+<h3 id="b.-three-stage-spatial-filtering-pipeline">B. Three-Stage Spatial Filtering Pipeline</h3>
+<ol style="list-style-type: decimal">
+<li><em>IMU-Aware Ground Plane Rejection:</em> Uses IMU pitch <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>p</mi></msub><annotation encoding="application/x-tex">\theta_p</annotation></semantics></math> and roll <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mi>r</mi></msub><annotation encoding="application/x-tex">\phi_r</annotation></semantics></math> to compute true substrate height: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mtext mathvariant="normal">true</mtext></msub><mo>=</mo><msub><mi>h</mi><mtext mathvariant="normal">lidar</mtext></msub><mo>−</mo><msub><mi>x</mi><mi>l</mi></msub><mo>sin</mo><msub><mi>θ</mi><mi>p</mi></msub><mo>+</mo><msub><mi>y</mi><mi>l</mi></msub><mo>sin</mo><msub><mi>ϕ</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">Z_{\text{true}} = h_{\text{lidar}} - x_l \sin\theta_p + y_l \sin\phi_r</annotation></semantics></math> Points with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mtext mathvariant="normal">true</mtext></msub><mo>&lt;</mo><mn>0.050</mn></mrow><annotation encoding="application/x-tex">Z_{\text{true}} &lt; 0.050</annotation></semantics></math> m are discarded as floor reflections.</li>
+<li><em>Radial Appendage Self-Filtering:</em> Eliminates the navigation costmap occlusion by discarding all points within horizontal radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><msqrt><mrow><msubsup><mi>x</mi><mi>l</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>y</mi><mi>l</mi><mn>2</mn></msubsup></mrow></msqrt><mo>≤</mo><mn>0.450</mn></mrow><annotation encoding="application/x-tex">r_{xy} = \sqrt{x_l^2 + y_l^2} \le 0.450</annotation></semantics></math> m.</li>
+<li><em>Continuous 15 Hz Streaming:</em> Continuous transmission eliminates scan matcher covariance divergence on motion resumption.</li>
+</ol>
+<h3 id="c.-bifurcated-dual-manifold-coordinate-transforms">C. Bifurcated Dual-Manifold Coordinate Transforms</h3>
+<p>The spatial state estimator broadcasts two simultaneous spatial coordinate trees: - <code>odom</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> <code>base_link</code>: Strictly 2D planar (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SE(2)</annotation></semantics></math>, Roll = 0, Pitch = 0), feeding graph-based SLAM for 2D occupancy grid generation. - <code>odom</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> <code>base_link_3d</code>: Full 3D spatial orientation (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math>, full IMU Roll, Pitch, Yaw), feeding volumetric octree mapping for 5 cm voxel tree generation.</p>
+<hr />
+<h2 id="vii.-supervisory-teleoperation-and-diagnostics-console">VII. SUPERVISORY TELEOPERATION AND DIAGNOSTICS CONSOLE</h2>
+<p>A web-based teleoperation dashboard is integrated: - <em>Frontend:</em> React 18 + Vite, TailwindCSS, noVNC WebSocket streaming. - <em>Backend:</em> Node.js Express server + SQLite telemetry database. - <em>VNC Stream:</em> TigerVNC (display <code>:99</code>) <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> x11vnc (port 5905) <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> websockify (port 6080) embedded directly into HTML canvas. - <em>Topological Route Planner:</em> Interactive map waypoint placement, A* graph solving, and autonomous navigation dispatch. - <em>Intelligent Telemetry Supervisor:</em> Accelerated edge transformer model via NVIDIA TensorRT/NIM for automated mission scheduling and diagnostics.</p>
+<hr />
+<h2 id="viii.-experimental-results-and-benchmarks">VIII. EXPERIMENTAL RESULTS AND BENCHMARKS</h2>
+<h3 id="a.-proprioceptive-telemetry-calibration">A. Proprioceptive Telemetry Calibration</h3>
+<p>TABLE I presents angular calibration results for the retrofitted RDS3115MG servos across their operational envelopes.</p>
+<h3 id="table-i.-proprioceptive-feedback-calibration-benchmarks">TABLE I. Proprioceptive Feedback Calibration Benchmarks</h3>
+<div class="span-all-table" style="column-span: all; width: 100%; margin: 14pt 0; page-break-inside: avoid; break-inside: avoid;"><table class="styled-table">
+
+<thead>
+<tr class="header">
+<th align="left">Joint Channel</th>
+<th align="center">Command Angle (rad)</th>
+<th align="center">ADC Potential (V)</th>
+<th align="center">Measured Angle (rad)</th>
+<th align="center">Error (rad)</th>
+<th align="center">Absolute Error (deg)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Coxa Pivot (Center)</strong></td>
+<td align="center">0.0000</td>
+<td align="center">1.6000</td>
+<td align="center">+0.0028</td>
+<td align="center">0.0028</td>
+<td align="center">0.16°</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Coxa Pivot (Min)</strong></td>
+<td align="center">-0.7854</td>
+<td align="center">0.1000</td>
+<td align="center">-0.7821</td>
+<td align="center">0.0033</td>
+<td align="center">0.19°</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Coxa Pivot (Max)</strong></td>
+<td align="center">+0.7854</td>
+<td align="center">3.1000</td>
+<td align="center">+0.7819</td>
+<td align="center">0.0035</td>
+<td align="center">0.20°</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Femur Lift (Stand)</strong></td>
+<td align="center">+0.8000</td>
+<td align="center">2.2300</td>
+<td align="center">+0.7981</td>
+<td align="center">0.0019</td>
+<td align="center">0.11°</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Tibia Extension (Stand)</strong></td>
+<td align="center">-0.8000</td>
+<td align="center">0.9700</td>
+<td align="center">-0.7974</td>
+<td align="center">0.0026</td>
+<td align="center">0.15°</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mean absolute angular error across all 18 joints was <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0028</mn><annotation encoding="application/x-tex">0.0028</annotation></semantics></math> rad (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0.16</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">0.16^\circ</annotation></semantics></math>), with a worst-case error of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0048</mn><annotation encoding="application/x-tex">0.0048</annotation></semantics></math> rad (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0.27</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">0.27^\circ</annotation></semantics></math>).</p>
+<h3 id="b.-quantitative-locomotion-and-torque-performance">B. Quantitative Locomotion and Torque Performance</h3>
+<p>TABLE II benchmarks the mechanical performance comparing Tripod vs. Pentapod Wave Gait under the 4.50 kg LiDAR load.</p>
+<h3 id="table-ii.-locomotion-gait-and-mechanical-performance-benchmarks">TABLE II. Locomotion Gait and Mechanical Performance Benchmarks</h3>
+<div class="span-all-table" style="column-span: all; width: 100%; margin: 14pt 0; page-break-inside: avoid; break-inside: avoid;"><table class="styled-table">
+
+<thead>
+<tr class="header">
+<th align="left">Metric / Parameter</th>
+<th align="center">Tripod Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">\beta = 0.50</annotation></semantics></math>)</th>
+<th align="center">Pentapod Wave Gait (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\beta = 5/6</annotation></semantics></math>)</th>
+<th align="center">Improvement / Safety Margin</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Ground Contact Appendages</strong></td>
+<td align="center">3 legs</td>
+<td align="center">5 legs</td>
+<td align="center">+66.7% supporting base</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Vertical Load per Leg</strong></td>
+<td align="center">22.56 N</td>
+<td align="center">13.54 N</td>
+<td align="center">-40.0% reduction</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Static Femur Joint Torque</strong></td>
+<td align="center">1.489 N·m</td>
+<td align="center">0.894 N·m</td>
+<td align="center">-40.0% reduction</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Dynamic Peak Femur Torque</strong></td>
+<td align="center">1.712 N·m</td>
+<td align="center">0.965 N·m</td>
+<td align="center">-43.6% reduction</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Actuator Stall Ratio</strong></td>
+<td align="center">102.5% (Overload Failure)</td>
+<td align="center">57.8% (Continuous Safe)</td>
+<td align="center">Safe Operating Margin</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Continuous Operating Duration</strong></td>
+<td align="center">&lt; 90 seconds</td>
+<td align="center">&gt; 25 minutes</td>
+<td align="center">Continuous Thermal Equilibrium</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Static Stability Margin (SM)</strong></td>
+<td align="center">56.7 mm</td>
+<td align="center">118.0 mm</td>
+<td align="center">+108.1% enhancement</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Energy Stability Margin (ESM)</strong></td>
+<td align="center">0.701 J</td>
+<td align="center">2.765 J</td>
+<td align="center">+294.3% enhancement</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Chassis Incline Deviation</strong></td>
+<td align="center">± 4.2°</td>
+<td align="center">± 0.5°</td>
+<td align="center">Stable Horizontal Plane</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c.-comprehensive-architectural-benchmark">C. Comprehensive Architectural Benchmark</h3>
+<p>TABLE III contrasts our platform against commercial, academic, and hobbyist platforms.</p>
+<h3 id="table-iii.-multi-platform-architectural-and-economic-comparison">TABLE III. Multi-Platform Architectural and Economic Comparison</h3>
+<div class="span-all-table" style="column-span: all; width: 100%; margin: 14pt 0; page-break-inside: avoid; break-inside: avoid;"><table class="styled-table">
+
+<thead>
+<tr class="header">
+<th align="left">Architectural Dimension</th>
+<th align="center">Commercial Research Platforms</th>
+<th align="center">Academic Open-Source Systems</th>
+<th align="center">Budget Open-Loop Hobbyist</th>
+<th align="center">Autonomous Proprioceptive Platform (Ours)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>18-DOF Actuator Cost</strong></td>
+<td align="center">USD 4,500 – USD 8,100</td>
+<td align="center">USD 9,000 – USD 21,600</td>
+<td align="center">USD 72 – USD 144</td>
+<td align="center"><strong>USD 99 Total (USD 5.50 per joint)</strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Joint Telemetry</strong></td>
+<td align="center">12-bit digital bus</td>
+<td align="center">Optical encoders</td>
+<td align="center">None (Blind open-loop)</td>
+<td align="center"><strong>16-bit ADS1115 Analog Wiper Tap</strong></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Telemetry Latency</strong></td>
+<td align="center">&lt; 2 ms</td>
+<td align="center">&lt; 1 ms</td>
+<td align="center">N/A</td>
+<td align="center"><strong>&lt; 40 ms (Stall detection verified)</strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>3D Perception Sensor</strong></td>
+<td align="center">RGB-D (&lt; 0.5 kg)</td>
+<td align="center">LiDAR (&lt; 2.0 kg)</td>
+<td align="center">None / Webcam</td>
+<td align="center"><strong>SICK MultiScan 100 (4.50 kg)</strong></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Payload Mass Ratio</strong></td>
+<td align="center">5% – 10% platform mass</td>
+<td align="center">15% – 25% platform mass</td>
+<td align="center">&lt; 2% platform mass</td>
+<td align="center"><strong>65.2% of total platform mass</strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Compute Engine</strong></td>
+<td align="center">Intel NUC / Jetson AGX</td>
+<td align="center">Industrial x86 Box</td>
+<td align="center">Arduino / Raspberry Pi</td>
+<td align="center"><strong>NVIDIA Jetson Eagle 101 (4GB)</strong></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Locomotion Phasing</strong></td>
+<td align="center">Standard Tripod</td>
+<td align="center">Dynamic MPC / CPG</td>
+<td align="center">Open-loop keyframe</td>
+<td align="center"><strong>Pentapod Wave (43.6% torque cut)</strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Stability Margins</strong></td>
+<td align="center">SM ≈ 50 mm</td>
+<td align="center">Dynamic balance required</td>
+<td align="center">Chassis sags under load</td>
+<td align="center"><strong>SM = 118.0 mm, ESM = 2.765 J</strong></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>SLAM Pipeline</strong></td>
+<td align="center">Cartographer / RTAB-Map</td>
+<td align="center">LOAM / Laser Odometry</td>
+<td align="center">None</td>
+<td align="center"><strong>Dual-Manifold: 2D Grid + 3D Octree</strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Appendage Filtering</strong></td>
+<td align="center">URDF bounding clipping</td>
+<td align="center">Ray-trace mesh bounds</td>
+<td align="center">None</td>
+<td align="center"><strong>0.450 m Cylindrical Spatial Mask</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="ix.-failure-mode-remediation-and-discussion">IX. FAILURE MODE REMEDIATION AND DISCUSSION</h2>
+<ol style="list-style-type: decimal">
+<li><em>Hardware Abstraction Clamping:</em> A hidden global <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>1.3</mn></mrow><annotation encoding="application/x-tex">\pm 1.3</annotation></semantics></math> rad clamp in early serial bridge code prevented perpendicular tarsal ground contact (requiring <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2.35</mn></mrow><annotation encoding="application/x-tex">-2.35</annotation></semantics></math> rad). Relocating clamps to joint-specific kinematic limits resolved ground strike geometry.</li>
+<li><em>Contradictory Directional Matrices:</em> Multiplying the continuous rotation matrix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝐑</mi></mstyle><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mtext mathvariant="normal">leg</mtext></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{R}(\theta_{\text{leg}})</annotation></semantics></math> by an empirical sign vector produced antiphase leg stroking. Removing empirical scalars restored clean omnidirectional translation.</li>
+<li><em>Phase-Aware IMU Authority Governor:</em> Blind IMU feedback pushed mid-air swinging legs into the substrate during body tilt, causing actuator stall. Restricting IMU tilt compensation strictly to support-phase legs with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">\pm 0.15</annotation></semantics></math> rad authority ceiling and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.02</mn><annotation encoding="application/x-tex">0.02</annotation></semantics></math> rad dead-zone eliminated motor burnout.</li>
+<li><em>Sensor Interruption Discontinuity:</em> Gating LiDAR streaming to motion state caused scan-matching divergence upon acceleration. Continuous 15 Hz streaming anchored SLAM covariance matrices.</li>
+</ol>
+<hr />
+<h2 id="x.-conclusion-and-future-work">X. CONCLUSION AND FUTURE WORK</h2>
+<p>This work demonstrates that budget open-loop digital servos can be retrofitted into closed-loop proprioceptive nodes at a 98.8% cost reduction compared to commercial smart actuators. Pairing this telemetry with a payload-optimized pentapod wave gait enabled continuous 3D LiDAR SLAM on a resource-constrained 4GB Jetson microcomputer without thermal degradation.</p>
+<p>Future work will transition the discrete multiplexer wiring onto a consolidated planar PCB, implement closed-loop torque feedback via dynamic current shunt sensing, and incorporate terrain-adaptive reactive foothold selection using real-time point cloud surface normals.</p>
+<hr />
+<h2 id="references">REFERENCES</h2>
+<p>[1] M. Raibert, <em>Legged Robots That Balance</em>. Cambridge, MA, USA: MIT Press, 1986.<br />
+[2] R. B. McGhee and A. A. Frank, &quot;On the stability properties of quadruped creeping gaits,&quot; <em>Math. Biosci.</em>, vol. 3, pp. 331–351, 1968.<br />
+[3] ROBOTIS Co., Ltd., &quot;DYNAMIXEL MX-28AT/AR Smart Serial Actuator Technical Specification,&quot; Seoul, South Korea, 2022.<br />
+[4] J. E. Bares and D. S. Wettergreen, &quot;Dante II: Technical description and running results,&quot; <em>Int. J. Robot. Res.</em>, vol. 18, no. 7, pp. 621–649, 1999.<br />
+[5] SICK AG, <em>MultiScan100 3D LiDAR Operating Instructions and Interface Description</em>, Waldkirch, Germany, 2024.<br />
+[6] K. Berns et al., &quot;The walking robot LAURON IV,&quot; <em>Industrial Robot</em>, vol. 31, no. 4, pp. 362–370, 2004.<br />
+[7] D. Messuri and C. A. Klein, &quot;Automatic body regulation for compliant walking machines,&quot; <em>IEEE J. Robot. Autom.</em>, vol. 1, no. 2, pp. 78–89, 1985.<br />
+[8] R. Altendorfer et al., &quot;RHex: A biologically inspired hexapod runner,&quot; <em>Auton. Robots</em>, vol. 11, no. 3, pp. 207–213, 2001.<br />
+[9] A. J. Ijspeert, &quot;Central pattern generators for locomotion: Control, versatilities and hardware,&quot; <em>Neural Networks</em>, vol. 21, no. 4, pp. 642–653, 2008.<br />
+[10] S. Macenski et al., &quot;SLAM Toolbox: SLAM for the dynamic world,&quot; <em>J. Open Source Softw.</em>, vol. 6, no. 61, p. 2783, 2021.</p>
+
+    </div>
+    </body>
+    </html>

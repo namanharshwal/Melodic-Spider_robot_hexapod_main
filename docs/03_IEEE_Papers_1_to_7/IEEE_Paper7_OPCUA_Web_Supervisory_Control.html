@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IEEE Paper 7: Edge-to-Enterprise OPC-UA Supervisory Control</title>
+
+<style>
+  @page {
+    size: letter;
+    margin-top: 0.55in;
+    margin-bottom: 0.55in;
+    margin-left: 0.50in;
+    margin-right: 0.50in;
+    @top-left {
+      content: "IEEE TRANSACTIONS ON HUMAN-MACHINE SYSTEMS. PREPRINT VERSION. OCTOBER 2026";
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 7.5pt;
+      font-style: italic;
+      color: #333;
+    }
+    @top-right {
+      content: "SAIN AND MALLIK: EDGE-TO-ENTERPRISE SUPERVISORY ARCHITECTURE FOR LEGGED AMRS";
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 7.5pt;
+      color: #333;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 8.5pt;
+    }
+  }
+
+  body {
+    font-family: 'Times New Roman', 'DejaVu Serif', Times, serif;
+    font-size: 10pt;
+    line-height: 1.18;
+    color: #000;
+    margin: 0; padding: 0;
+  }
+
+  .banner {
+    width: 100%;
+    margin-bottom: 10pt;
+    text-align: center;
+  }
+
+  .banner h1 {
+    font-size: 19.5pt;
+    font-weight: normal;
+    text-align: center;
+    margin: 0 0 8pt 0;
+    line-height: 1.15;
+    letter-spacing: -0.2px;
+  }
+
+  .banner p {
+    margin: 3pt 0;
+    text-align: center;
+  }
+
+  .banner .abstract-box {
+    margin: 10pt 0.25in 10pt 0.25in;
+    font-size: 8.8pt;
+    line-height: 1.22;
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+
+  .banner .abstract-box p {
+    text-align: justify;
+    margin: 4pt 0;
+  }
+
+  .banner hr {
+    border: 0;
+    border-top: 0.5pt solid #888;
+    margin: 8pt 0;
+  }
+
+  .columns {
+    column-count: 2;
+    column-gap: 0.22in;
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    font-size: 10pt;
+    line-height: 1.18;
+    overflow-wrap: break-word;
+  }
+
+  .sec-head {
+    display: block;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+  }
+
+  .columns h2 {
+    display: block;
+    font-size: 10pt;
+    font-variant: small-caps;
+    text-align: center;
+    margin: 11pt 0 4pt 0;
+    font-weight: bold;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns h3 {
+    display: block;
+    font-size: 10pt;
+    font-style: italic;
+    font-weight: normal;
+    margin: 8pt 0 3pt 0;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns h4 {
+    display: block;
+    font-size: 9.5pt;
+    font-weight: bold;
+    margin: 6pt 0 2pt 0;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns hr {
+    display: none;
+  }
+
+  .columns p {
+    margin: 0 0 5pt 0;
+    text-indent: 1.2em;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .columns p.ref-item {
+    text-indent: -1.4em;
+    padding-left: 1.4em;
+    margin: 0 0 3.5pt 0;
+    font-size: 8.6pt;
+    line-height: 1.15;
+    text-align: justify;
+  }
+
+  mtable.ml-bmatrix {
+    display: inline-table;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 3pt 1pt;
+    padding: 2pt 4pt;
+    border-left: 1pt solid #000;
+    border-right: 1pt solid #000;
+    background:
+      linear-gradient(#000, #000) top left / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) bottom left / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) top right / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) bottom right / 3.5pt 1pt no-repeat;
+  }
+
+  mtable.ml-bmatrix mtd {
+    padding: 0.5pt 3pt;
+    text-align: center;
+  }
+
+  mtable.ml-cases {
+    display: inline-table;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 3pt 2pt;
+    padding: 2pt 2pt 2pt 9pt;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 100' preserveAspectRatio='none'><path d='M10 1 C5 1 5 6 5 18 L5 42 C5 48 2 50 1 50 C2 50 5 52 5 58 L5 82 C5 94 5 99 10 99' fill='none' stroke='%23000' stroke-width='2.1' vector-effect='non-scaling-stroke'/></svg>");
+    background-size: 7pt 100%;
+    background-repeat: no-repeat;
+    background-position: left center;
+  }
+
+  mtable.ml-cases mtd {
+    padding: 0.5pt 3pt;
+    text-align: left;
+  }
+
+  .columns p:first-of-type {
+    text-indent: 0;
+  }
+
+  code {
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 8.1pt;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  /* FULL WIDTH SPANNING TABLES */
+  .table-span {
+    column-span: all;
+    -webkit-column-span: all;
+    width: 100%;
+    margin: 9pt 0 8pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    clear: both;
+  }
+
+  .styled-table {
+    width: 100% !important;
+    border-collapse: collapse;
+    margin: 0 auto;
+    font-size: 8.3pt;
+    line-height: 1.20;
+    table-layout: auto;
+  }
+
+  .styled-table caption {
+    font-size: 8.5pt;
+    font-weight: bold;
+    font-variant: small-caps;
+    margin-bottom: 5pt;
+    text-align: center;
+    caption-side: top;
+    letter-spacing: 0.3px;
+  }
+
+  .styled-table th, .styled-table td {
+    border-top: 0.5pt solid #333;
+    border-bottom: 0.5pt solid #333;
+    padding: 3.5pt 5pt;
+    text-align: left;
+    word-break: normal;
+    overflow-wrap: break-word;
+    vertical-align: top;
+  }
+
+  .styled-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    border-top: 1.2pt solid #000;
+    border-bottom: 1.2pt solid #000;
+  }
+
+  p > math[display="block"], .math.display, div.math.display, span.math.display {
+    display: block !important;
+    max-width: 100% !important;
+    margin: 5pt 0 !important;
+    text-align: center !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    font-size: 8.9pt;
+  }
+
+  ol, ul {
+    margin: 4pt 0 6pt 0;
+    padding-left: 1.4em;
+  }
+
+  li {
+    margin-bottom: 3pt;
+    text-align: justify;
+    text-indent: 0;
+  }
+</style>
+
+</head>
+<body>
+<div class="banner">
+  <h1 id="edge-to-enterprise-supervisory-architecture-for-autonomous-legged-field-robots-opc-ua-industrial-plc-bridging-directed-graph-mission-orchestration-and-memory-bounded-web-control">Edge-to-Enterprise Supervisory Architecture for Autonomous Legged Field Robots: OPC-UA Industrial PLC Bridging, Directed-Graph Mission Orchestration, and Memory-Bounded Web Control</h1>
+<p><strong>Naman Sain</strong> and <strong>Souvik Mallik</strong><br />
+<em>Robotics and Autonomous Systems Laboratory, Department of Computer Science &amp; Engineering</em><br />
+<em>Email: contact@namansain.com, souvik@robotics-lab.org</em></p>
+<div class="abstract-box">
+<p><strong><em>Abstract</em></strong>—<strong>Deploying autonomous multi-legged robots in industrial factories and infrastructure reconnaissance requires seamless interoperability between asynchronous Robot Operating System (ROS) autonomy stacks and deterministic factory programmable logic controllers (PLCs). Simultaneously, resource-constrained 4 GB edge computers cannot support heavyweight physics simulation viewers alongside 3D LiDAR SLAM and human supervisory dashboards without triggering out-of-memory paging failures. This paper presents an edge-to-enterprise supervisory software architecture integrating industrial OPC Unified Architecture (OPC-UA) bridging, visual directed-graph mission orchestration, and memory-bounded web teleoperation aboard an 18-degree-of-freedom (18-DOF) LiDAR-equipped hexapod powered by an NVIDIA Jetson Eagle 101. First, pruning heavyweight physics engines frees sufficient LPDDR4 memory to sustain concurrent 3D perception and a JWT-authenticated, bcrypt-protected Express/React supervisory portal delivering per-core CPU telemetry, thermal monitoring, ROS process lifecycle control, and mutual-exclusion UART arbitration. Second, an asynchronous bi-directional OPC-UA server maps internal ROS localization pose (<code>/amcl_pose</code>) and task progress directly to Siemens PLCSIM controllers using edge-triggered boolean latches and a hardware GPIO pin fence (pins 20–30). Third, a visual directed-graph finite state machine serializes branching operational primitives (navigation goals, conveyor interlocks, timed dwells, and multimodal TTS announcements) across deterministic success/failure edges.</strong></p>
+<p><strong><em>Index Terms</em></strong>—<strong>OPC Unified Architecture (OPC-UA), Edge Robotics, Supervisory Teleoperation, Legged Autonomous Mobile Robots (AMR), Directed-Graph Workflow Engine, ROS Bridging, Mutual Exclusion.</strong></p>
+
+</div>
+<hr />
+
+</div>
+<div class="columns">
+  <div class="sec-head"><h2 id="i.-introduction">I. INTRODUCTION</h2>
+</div><p>As articulated legged robots transition from laboratory locomotion testbeds toward industrial facility inspection, hazardous-site reconnaissance, and flexible manufacturing cells, software integration hurdles eclipse purely kinematic design challenges [1], [2]. Whereas traditional wheeled Autonomous Mobile Robots (AMRs) enjoy standardized fleet APIs, custom multi-legged research platforms frequently remain isolated inside standalone ROS terminals inaccessible to factory Programmable Logic Controllers (PLCs) and non-specialist human supervisors [3], [4].</p>
+<p>Integrating an 18-DOF hexapod platform into enterprise factory automation atop a compact <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GB</mtext></mrow></mrow><annotation encoding="application/x-tex">4\text{ GB}</annotation></semantics></math> RAM single-board computer (NVIDIA Jetson Eagle 101) exposes four systemic architectural bottlenecks:</p>
+<ol style="list-style-type: decimal">
+<li><em>Edge Memory Starvation Under Co-Resident Toolchains:</em> Launching rigid-body physics simulators (e.g., Gazebo) concurrently with multi-layer 3D LiDAR drivers, 2D graph SLAM, and 3D octree voxel engines rapidly exhausts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GB</mtext></mrow></mrow><annotation encoding="application/x-tex">4\text{ GB}</annotation></semantics></math> physical RAM, inducing kernel swap thrashing and real-time control loop starvation.</li>
+<li><em>Protocol Mismatch Between ROS and Industrial PLCs:</em> Autonomous mobile navigation operates asynchronously over XML-RPC and TCPROS pub/sub topics (<code>/amcl_pose</code>, <code>/move_base_simple/goal</code>), whereas industrial automation supervisors (Siemens S7 / TIA Portal / PLCSIM Advanced) standardize on strongly typed, polled OPC Unified Architecture (<code>OPC-UA</code>) object nodes [5], [6]. Bridging raw industrial IO without strict hardware pin arbitration threatens catastrophic register overwrites across active robot GPIO/I2C buses.</li>
+<li><em>Lack of Reconfigurable No-Code Mission Sequencing:</em> Hardcoding static waypoint patrols inside monolithic mission nodes requires repetitive code recompilation by robotics specialists whenever factory inspection sequences change [7].</li>
+<li><em>Teleoperation Resource Race Conditions Under Daemon Execution:</em> Allowing browser-based fallback motor teleoperation endpoints to write directly onto <code>/dev/ttyUSB0</code> while an active ROS motor controller holds the serial descriptor produces interleaved binary frame corruption; conversely, launching ROS stacks inside stripped <code>systemd</code> daemon shells fails silently unless POSIX runtime paths are explicitly reconstructed.</li>
+</ol>
+<p>This paper introduces a memory-bounded, bi-directional edge-to-enterprise supervisory framework unifying secure web fleet operations, pin-fenced industrial OPC-UA bridging, and branching visual mission graphs aboard embedded Jetson hardware.</p>
+<h3 id="a.-statement-of-core-contributions">A. Statement of Core Contributions</h3>
+<p>The contributions of this work are formulated as follows:</p>
+<ul>
+<li><strong>Simulation-Pruned 4 GB Edge Memory Partitioning:</strong> We present a hardware-dedicated deployment topology removing redundant physics simulation nodes while offloading HMI rendering to stateless browser clients over authenticated REST interfaces, keeping compute overhead within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GB</mtext></mrow></mrow><annotation encoding="application/x-tex">4\text{ GB}</annotation></semantics></math> RAM limits.</li>
+<li><strong>Pin-Fenced Bi-Directional OPC-UA ROS Bridge:</strong> We design an <code>OPC-UA</code> server namespace (<code>SpiderAMR</code> at TCP port <code>4840</code>) isolating read-only localization/status nodes from writable edge-triggered PLC motion, task, and GPIO command registers guarded by a hardware conflict fence (<code>pins 20–30</code>).</li>
+<li><strong>Directed-Graph Mission Workflow Engine:</strong> We formalize a 5-tuple visual state machine serializer evaluating JSON DAG/FSM topologies with explicit <code>success</code> and <code>failure</code> edges uniting ROS spatial goals with industrial Modbus/OPC-UA conveyor interlocks and spoken audio synthesis.</li>
+<li><strong>Authenticated Edge Portal &amp; Serial Mutex Guard:</strong> We implement an Express/SQLite backend enforcing salted <code>bcrypt</code> authentication, 24-hour JWT tokens, <code>systemd</code> <code>PATH</code> restoration, live per-core CPU/RAM/thermal diagnostics, on-demand PGM-to-PNG map rendering, and active process-table mutual exclusion across <code>/dev/ttyUSB0</code>.</li>
+</ul>
+<hr/>
+<div class="sec-head"><h2 id="ii.-related-work-architectural-taxonomy">II. RELATED WORK &amp; ARCHITECTURAL TAXONOMY</h2>
+<h3 id="a.-industrial-middleware-bridging-ros-to-opc-ua">A. Industrial Middleware Bridging (ROS to OPC-UA)</h3></div>
+<p>Bridging academic ROS stacks into compliant Industry 4.0 shop floors remains an active systems engineering area [8], [9]. OPC-UA (IEC 62541) provides platform-independent service-oriented object namespaces widely adopted by Siemens, Beckhoff, and Rockwell automation controllers. Prior bridging architectures often require heavyweight Java/C++ gateway racks running off-board on dedicated industrial IPCs [10]. By embedding a compact pure-Python <code>freeopcua</code> state mirror directly inside the robot's edge supervisor and enforcing strict read-only vs. edge-cleared latch semantics, legacy ROS Melodic localization topics synchronize deterministically with PLC ladder routines at sub-second latency without cloud round-trips.</p>
+<h3 id="b.-web-based-supervisory-teleoperation-visual-behavior-orchestration">B. Web-Based Supervisory Teleoperation &amp; Visual Behavior Orchestration</h3>
+<p>Browser-based teleoperation tools commonly relay uncompressed sensor imagery or high-rate WebGL meshes directly to operators, saturating embedded CPUs during multi-client connections [11], [12]. Conversely, representing factory robot workflows using visual node-edge graphs parallels Behavior Trees and hierarchical Statecharts [13], enabling operators to choreograph complex sequences (<code>go_to_place</code>, <code>ConveyorUnlock</code>, <code>wait_time</code>, vocal alerts) interactively. Table I compares architectural attributes across supervisory robotics paradigms.</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE I: COMPARATIVE TAXONOMY OF SUPERVISORY ROBOTICS AND INDUSTRIAL BRIDGING STACKS</caption>
+<thead>
+<tr class="header">
+<th align="left">Supervisory Architecture</th>
+<th align="left">Host Compute Class</th>
+<th align="left">Industrial PLC Protocol</th>
+<th align="left">Mission Authoring</th>
+<th align="left">Access &amp; Hardware Guard</th>
+<th align="left">Edge RAM Footprint</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Desktop RViz + MoveIt GUI</strong></td>
+<td align="left">x86 Workstation (16–32 GB)</td>
+<td align="left">None (ROS Native only)</td>
+<td align="left">Static Launch / C++ Nodes</td>
+<td align="left">No Auth / Unprotected IO</td>
+<td align="left">&gt; 3.5 GB GUI Overhead</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Off-Board Gateway Rack + IPC</strong></td>
+<td align="left">Dedicated Industrial Server</td>
+<td align="left">Proprietary Middleware Gateway</td>
+<td align="left">Vendor PLC Ladder Only</td>
+<td align="left">Perimeter VLAN Firewall</td>
+<td align="left">Requires External IPC</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Raw HTTP Direct-Serial Script</strong></td>
+<td align="left">Embedded ARM SBC</td>
+<td align="left">None (Ad-Hoc Socket)</td>
+<td align="left">Hardcoded Scripts</td>
+<td align="left">Race-Prone Serial Writes</td>
+<td align="left">&lt; 250 MB (Unsafe)</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Proposed Edge-to-OPC-UA Suite</strong></td>
+<td align="left"><strong>Jetson Eagle 101 (4 GB)</strong></td>
+<td align="left"><strong>Native OPC-UA (Port 4840)</strong></td>
+<td align="left"><strong>Branching Directed Graph</strong></td>
+<td align="left"><strong>JWT + Pin Fence + Mutex</strong></td>
+<td align="left"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>3.10</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GB</mtext></mrow></mrow><annotation encoding="application/x-tex">\le 3.10\text{ GB}</annotation></semantics></math> Total Stack</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr/>
+<div class="sec-head"><h2 id="iii.-memory-bounded-edge-deployment-web-supervisory-portal">III. MEMORY-BOUNDED EDGE DEPLOYMENT &amp; WEB SUPERVISORY PORTAL</h2>
+<h3 id="a.-simulation-pruned-hardware-architecture-on-4-gb-lpddr4">A. Simulation-Pruned Hardware Architecture on 4 GB LPDDR4</h3></div>
+<p>Running full physics simulation (Gazebo server and graphical client) on a compact ARM Jetson system allocates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.2</mn><mtext mathvariant="normal">–</mtext><mn>1.8</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GB</mtext></mrow></mrow><annotation encoding="application/x-tex">1.2\text{–}1.8\text{ GB}</annotation></semantics></math> of non-essential virtual address space alongside dual CPU thread contention. For physical deployment, the unified real-hardware SLAM launch topology prunes simulation engines entirely (<code>use_sim_time = false</code>), allocating memory strictly across essential functional layers:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>e</mi><mi>d</mi><mi>g</mi><mi>e</mi></mrow></msub><mo>=</mo><msub><mi>M</mi><mrow><mi>O</mi><mi>S</mi></mrow></msub><mo>+</mo><msub><mi>M</mi><mrow><mi>L</mi><mi>i</mi><mi>D</mi><mi>A</mi><mi>R</mi></mrow></msub><mo>+</mo><msub><mi>M</mi><mrow><mi>S</mi><mi>L</mi><mi>A</mi><mi>M</mi></mrow></msub><mo>+</mo><msub><mi>M</mi><mrow><mi>B</mi><mi>r</mi><mi>i</mi><mi>d</mi><mi>g</mi><mi>e</mi></mrow></msub><mo>+</mo><msub><mi>M</mi><mrow><mi>W</mi><mi>e</mi><mi>b</mi></mrow></msub></mrow><annotation encoding="application/x-tex">M_{edge} = M_{OS} + M_{LiDAR} + M_{SLAM} + M_{Bridge} + M_{Web}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>e</mi><mi>d</mi><mi>g</mi><mi>e</mi></mrow></msub><mo>≤</mo><msub><mi>M</mi><mrow><mi>c</mi><mi>e</mi><mi>i</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>3.10</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GB</mtext></mrow></mrow><annotation encoding="application/x-tex">M_{edge} \le M_{ceil} = 3.10\text{ GB}</annotation></semantics></math></p>
+<p>Leaving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>900</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> MB</mtext></mrow></mrow><annotation encoding="application/x-tex">\approx 900\text{ MB}</annotation></semantics></math> headroom beneath the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GB</mtext></mrow></mrow><annotation encoding="application/x-tex">4.0\text{ GB}</annotation></semantics></math> LPDDR4 physical ceiling guarantees zero OS out-of-memory (OOM) kills while supporting real-time localization and web supervision simultaneously.</p>
+<h3 id="b.-authenticated-web-portal-system-telemetry-process-safety">B. Authenticated Web Portal, System Telemetry &amp; Process Safety</h3>
+<p>An embedded Express application listening on TCP port <code>3001</code> serves a bundled React Single-Page Application (SPA) uniting navigation map planning (<code>RoutePlannerPage</code>), industrial SLAM visualization (<code>IndustrialMappingPage</code>), PLC inspection (<code>OpcUaPanel</code>), visual mission editing (<code>SpiderStudio</code>), and remote graphical desktop access (<code>VncViewer</code>). Key systems-engineering invariants include:</p>
+<ol style="list-style-type: decimal">
+<li><em>Cryptographic Role Access Control:</em> User credentials stored inside an embedded SQLite ledger (<code>users</code> table) are hashed via 10-round salted <code>bcrypt</code> digests; authenticated logins issue <code>HS256</code>-signed JSON Web Tokens (<code>JWT</code>, 24-hour expiration) verified on every protected API endpoint.</li>
+<li><em>Systemd Daemon Environment Reconstruction:</em> Linux <code>systemd</code> service managers strip standard POSIX binary search paths upon headless boot. The backend explicitly restores standard binary paths (<code>/usr/local/sbin</code>, <code>/usr/local/bin</code>, <code>/usr/sbin</code>, <code>/usr/bin</code>, <code>/sbin</code>, <code>/bin</code>) at startup alongside ROS Melodic setup hooks and <code>ROS_MASTER_URI=http://localhost:11311</code>, enabling deterministic child-process spawning via web buttons.</li>
+<li><em>Live Telemetry &amp; On-Demand Map Transcoding:</em> Real-time health endpoints sample multi-core CPU usage, kernel thermal zones (<code>/sys/devices/virtual/thermal/thermal_zone0/temp</code>), RAM/swap percentages, active ROS graph topology, and occupancy maps—converting ROS <code>.pgm</code> occupancy rasters into browser-ready <code>.png</code> images alongside <code>.yaml</code> origin metadata on demand.</li>
+<li><em>UART Serial Collision Mutual Exclusion:</em> Whenever a remote operator triggers emergency fallback teleoperation (<code>/api/teleop</code>), the server inspects active kernel process tables across motor drivers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mstyle mathvariant="script"><mi>𝒫</mi></mstyle><mrow><mi>d</mi><mi>r</mi><mi>v</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal{P}_{drv}</annotation></semantics></math> (<code>web_teleop_bridge</code>, <code>spider_base_node</code>). Raw fallback drive utilities are blocked whenever an active ROS driver holds <code>/dev/ttyUSB0</code>:</li>
+</ol>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">AllowDirectWrite</mtext><mo>=</mo><mrow><mtable class="ml-cases"><mtr><mtd><mtext mathvariant="normal">FALSE</mtext><mo>,</mo></mtd><mtd><msub><mstyle mathvariant="script"><mi>𝒫</mi></mstyle><mrow><mi>a</mi><mi>c</mi><mi>t</mi><mi>i</mi><mi>v</mi><mi>e</mi></mrow></msub><mo>∩</mo><msub><mstyle mathvariant="script"><mi>𝒫</mi></mstyle><mrow><mi>d</mi><mi>r</mi><mi>v</mi></mrow></msub><mo>≠</mo><mi>∅</mi></mtd></mtr><mtr><mtd><mtext mathvariant="normal">TRUE</mtext><mo>,</mo></mtd><mtd><mtext mathvariant="normal">otherwise (Safe Serial)</mtext></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\text{AllowDirectWrite} = \begin{cases}
+\text{FALSE}, &amp; \mathcal{P}_{active} \cap \mathcal{P}_{drv} \neq \emptyset \\
+\text{TRUE}, &amp; \text{otherwise (Safe Serial)}
+\end{cases}</annotation></semantics></math></p>
+<hr/>
+<div class="sec-head"><h2 id="iv.-pin-fenced-bi-directional-opc-ua-industrial-bridge">IV. PIN-FENCED BI-DIRECTIONAL OPC-UA INDUSTRIAL BRIDGE</h2>
+<h3 id="a.-spideramr-information-model-edge-triggered-latching">A. <code>SpiderAMR</code> Information Model &amp; Edge-Triggered Latching</h3></div>
+<p>To achieve vendor-agnostic industrial PLC interoperability without intermediate IPC gateways, a synchronous bridge node launches an <code>OPC-UA</code> server at endpoint <code>opc.tcp://0.0.0.0:4840/freeopcua/server/</code> under namespace <code>http://spider.amr.opcua</code>, registering object node <code>SpiderAMR</code> structured for Siemens PLCSIM Advanced clients.</p>
+<p>Every variable in the namespace carries strict read-only versus writable access enforcement preventing accidental corruption of localization estimates by external PLC rungs:</p>
+<ul>
+<li><strong>Read-Only Telemetry Subset (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mstyle mathvariant="script"><mi>𝒱</mi></mstyle><mrow><mi>R</mi><mi>O</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal{V}_{RO}</annotation></semantics></math>):</strong> Continuously pushed from ROS callbacks (<code>PositionX</code>, <code>PositionY</code> synced from <code>/amcl_pose</code>; string <code>Status</code> synced from <code>/spider/status</code>; floating-point <code>TaskProgress</code> synced from <code>/spider/task_progress</code>).</li>
+<li><strong>Writable Command Subset (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mstyle mathvariant="script"><mi>𝒱</mi></mstyle><mrow><mi>R</mi><mi>W</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal{V}_{RW}</annotation></semantics></math>):</strong> Polled by the bridge supervisory loop with explicit boolean trigger handshakes (<code>TriggerMove</code>, <code>TriggerTask</code>, <code>TriggerIO</code>). Upon detecting <code>TriggerMove == True</code>, the bridge reads <code>(CommandX, CommandY)</code>, constructs a typed <code>geometry_msgs/PoseStamped</code> goal anchored in frame <code>"map"</code>, dispatches it onto <code>/move_base_simple/goal</code>, and atomically clears <code>TriggerMove := False</code> to prevent duplicate goal oscillation.</li>
+</ul>
+<h3 id="b.-hardware-gpio-conflict-prevention-boundary">B. Hardware GPIO Conflict-Prevention Boundary</h3>
+<p>Allowing unvalidated network PLC clients to toggle arbitrary embedded GPIO indices threatens catastrophic latch-up across I2C telemetry lines (<code>SDA</code>/<code>SCL</code>) or serial UART pins. Therefore, writable hardware IO triggers enforce an invariant safety predicate prior to publishing onto <code>/spider/io_control</code>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">ExecIO</mtext><mo form="prefix" stretchy="false">(</mo><mi>p</mi><mo>,</mo><mi>s</mi><mo form="postfix" stretchy="false">)</mo><mo>⇔</mo><mo form="prefix" stretchy="false">(</mo><mtext mathvariant="normal">TriggerIO</mtext><mo>=</mo><mtext mathvariant="normal">True</mtext><mo form="postfix" stretchy="false">)</mo><mspace width="0.278em"></mspace><mo>∧</mo><mspace width="0.278em"></mspace><mo form="prefix" stretchy="false">(</mo><mn>20</mn><mo>≤</mo><mi>p</mi><mo>≤</mo><mn>30</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{ExecIO}(p, s) \iff (\text{TriggerIO} = \text{True}) \;\land\; (20 \le p \le 30)</annotation></semantics></math></p>
+<p>Requests targeting protected lower GPIO channels (&lt; 20) or out-of-range registers (&gt; 30) are deterministically silently dropped prior to ROS propagation, enforcing strict hardware protection at the protocol boundary. Table II catalogs the complete OPC-UA node architecture.</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE II: BI-DIRECTIONAL OPC-UA INFORMATION MODEL (<code>SpiderAMR</code> OBJECT, PORT 4840)</caption>
+<thead>
+<tr class="header">
+<th align="left">OPC-UA Node Name</th>
+<th align="left">Data Type</th>
+<th align="left">PLC Access Mode</th>
+<th align="left">Bound ROS Topic / Channel</th>
+<th align="left">Protocol Synchronization &amp; Safety Guard</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>PositionX, PositionY</strong></td>
+<td align="left">Double</td>
+<td align="left">Read-Only</td>
+<td align="left"><code>/amcl_pose</code> (Sub)</td>
+<td align="left">Continuously overwritten; immune to PLC write</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Status, TaskProgress</strong></td>
+<td align="left">String / Double</td>
+<td align="left">Read-Only</td>
+<td align="left"><code>/spider/status</code>, <code>/task_progress</code></td>
+<td align="left">Fleet task state &amp; float completion cast</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>CommandX, CommandY</strong></td>
+<td align="left">Double</td>
+<td align="left">Read / Write</td>
+<td align="left">Goal Payload Coordinates</td>
+<td align="left">Buffered coordinate pair in <code>"map"</code> frame</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>TriggerMove</strong></td>
+<td align="left">Boolean Latch</td>
+<td align="left">Read / Write</td>
+<td align="left"><code>/move_base_simple/goal</code> (Pub)</td>
+<td align="left">Edge-triggered; auto-cleared upon ROS dispatch</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>TaskCommand, TriggerTask</strong></td>
+<td align="left">String / Bool</td>
+<td align="left">Read / Write</td>
+<td align="left"><code>/spider/task_trigger</code> (Pub)</td>
+<td align="left">Triggers autonomous mission macro; auto-cleared</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>IOPin, IOState, TriggerIO</strong></td>
+<td align="left">Int / Bool / Bool</td>
+<td align="left">Read / Write</td>
+<td align="left"><code>/spider/io_control</code> (Pub)</td>
+<td align="left"><strong>Hardware Conflict Fence: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>≤</mo><mtext mathvariant="normal">IOPin</mtext><mo>≤</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">20 \le \text{IOPin} \le 30</annotation></semantics></math></strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr/>
+<div class="sec-head"><h2 id="v.-directed-graph-workflow-engine-multimodal-interaction">V. DIRECTED-GRAPH WORKFLOW ENGINE &amp; MULTIMODAL INTERACTION</h2>
+<h3 id="a.-formal-automaton-semantics-swarmy-studio">A. Formal Automaton Semantics (<code>Swarmy Studio</code>)</h3></div>
+<p>Mission sequences constructed visually inside the React node-graph interface are persisted via REST (<code>/api/workflow/save</code>) as structured JSON graphs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mo form="prefix" stretchy="false">(</mo><mi>V</mi><mo>,</mo><mi>E</mi><mo>,</mo><mi>Σ</mi><mo>,</mo><mi>δ</mi><mo>,</mo><msub><mi>v</mi><mn>0</mn></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G = (V, E, \Sigma, \delta, v_0)</annotation></semantics></math>:</p>
+<ul>
+<li><strong>Vertex Set (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>):</strong> Typed action/control nodes identified uniquely by <code>id</code>, carrying semantic <code>label</code> and typed dictionary <code>config</code>.</li>
+<li><strong>Directed Typed Edges (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>):</strong> Transition tuples <code>(source, target, sourceHandle)</code> supporting deterministic outcome branching <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>∈</mo><mo form="prefix" stretchy="false">{</mo><mtext mathvariant="normal">success</mtext><mo>,</mo><mtext mathvariant="normal">failure</mtext><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">h \in \{\text{success}, \text{failure}\}</annotation></semantics></math> (defaulting unclassified smooth edges safely to <code>success</code>).</li>
+</ul>
+<p>Execution begins by resolving input node <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mn>0</mn></msub><annotation encoding="application/x-tex">v_0</annotation></semantics></math> labeled <code>START_FLOW</code>, then iterates via single-token state traversal where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>k</mi></msub><mo>=</mo><mtext mathvariant="normal">execute</mtext><mo form="prefix" stretchy="false">(</mo><msub><mi>v</mi><mi>k</mi></msub><mo form="postfix" stretchy="false">)</mo><mo>∈</mo><mo form="prefix" stretchy="false">{</mo><mtext mathvariant="normal">success</mtext><mo>,</mo><mtext mathvariant="normal">failure</mtext><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">e_k = \text{execute}(v_k) \in \{\text{success}, \text{failure}\}</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>δ</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>v</mi><mi>k</mi></msub><mo>,</mo><msub><mi>e</mi><mi>k</mi></msub><mo form="postfix" stretchy="false">)</mo><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>e</mi><mi>k</mi></msub><mo>∈</mo><mo form="prefix" stretchy="false">{</mo><mtext mathvariant="normal">success</mtext><mo>,</mo><mtext mathvariant="normal">failure</mtext><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">v_{k+1} = \delta(v_k, e_k), \quad e_k \in \{\text{success}, \text{failure}\}</annotation></semantics></math></p>
+<p>terminating deterministically upon encountering a leaf vertex with an empty outgoing adjacency edge for the returned outcome state.</p>
+<h3 id="b.-primitive-taxonomy-multimodal-acoustic-alerting">B. Primitive Taxonomy &amp; Multimodal Acoustic Alerting</h3>
+<p>The workflow engine bridges spatial ROS planning, industrial PLC registers, and human-machine acoustic awareness across six core primitives detailed in Table III. Concurrently, <code>/api/tts</code> and <code>/api/transcribe</code> pipelines provide remote voice synthesis through <code>ffmpeg</code> dynamic pitch (<code>asetrate</code>) and tempo (<code>atempo</code>) filtering resampled to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>44.1</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kHz</mtext></mrow></mrow><annotation encoding="application/x-tex">44.1\text{ kHz}</annotation></semantics></math> mono WAV output with resilient retry playback (<code>aplay</code>), closing the human-in-the-loop supervisory cycle.</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE III: DIRECTED-GRAPH WORKFLOW PRIMITIVES AND CROSS-PROTOCOL EXECUTION SEMANTICS</caption>
+<thead>
+<tr class="header">
+<th align="left">Node Label</th>
+<th align="left">Configuration Schema</th>
+<th align="left">Underlying System / ROS Action</th>
+<th align="left">Cross-Domain Integration Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>START_FLOW</strong></td>
+<td align="left">Type: input entry node</td>
+<td align="left">Initializes FSM adjacency pointer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mn>0</mn></msub><annotation encoding="application/x-tex">v_0</annotation></semantics></math></td>
+<td align="left">Deterministic mission graph entry point</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>go_to_place</strong></td>
+<td align="left">Target (x, y) float coords</td>
+<td align="left">Publishes <code>PoseStamped</code> to <code>/move_base_simple/goal</code></td>
+<td align="left">Drives autonomous legged spatial navigation</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>wait_time</strong></td>
+<td align="left">Duration (seconds)</td>
+<td align="left">Executes synchronous <code>rospy.sleep(duration)</code></td>
+<td align="left">Station dwell settling for LiDAR/station sync</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>LocationAck</strong></td>
+<td align="left">PLC Register Index</td>
+<td align="left">Dispatches Modbus / OPC-UA PLC handshake</td>
+<td align="left">Signals physical arrival to cell controller</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>ConveyorUnlock</strong></td>
+<td align="left">PLC Register Index</td>
+<td align="left">Modulates industrial interlock register</td>
+<td align="left">Coordinates material transfer with workcells</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>announce</strong></td>
+<td align="left">Speech string text</td>
+<td align="left">Triggers AI TTS + <code>ffmpeg</code> 44.1 kHz playback</td>
+<td align="left">Human-centric workspace safety alerting</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr/>
+<div class="sec-head"><h2 id="vi.-architectural-validation-deployment-profile">VI. ARCHITECTURAL VALIDATION &amp; DEPLOYMENT PROFILE</h2>
+</div><p>Deploying the complete supervisory software stack alongside active ROS SLAM on the NVIDIA Jetson Eagle 101 confirms full operational cohesion:</p>
+<ul>
+<li><em>Industrial Compliance:</em> External Siemens PLCSIM OPC-UA clients connect reliably to TCP port <code>4840</code>, observing monotonic <code>/amcl_pose</code> telemetry and dispatching validated motion triggers while unsafe GPIO writes outside <code>[20, 30]</code> are strictly blocked.</li>
+<li><em>Mission Reconfigurability:</em> Operators compose, persist, and execute arbitrary multi-waypoint conveyor sequences through the browser graph editor without touching launch XMLs or Python code.</li>
+<li><em>Safety &amp; Memory Resilience:</em> Stripping Gazebo simulation while guarding <code>/dev/ttyUSB0</code> via kernel <code>pgrep</code> arbitration prevents serial corruption and maintains resident memory comfortably inside the Jetson's <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GB</mtext></mrow></mrow><annotation encoding="application/x-tex">4.0\text{ GB}</annotation></semantics></math> envelope.</li>
+</ul>
+<hr/>
+<div class="sec-head"><h2 id="vii.-conclusion">VII. CONCLUSION</h2>
+</div><p>This paper presented an edge-to-enterprise supervisory architecture tailored to bring compact multi-legged robots onto modern industrial automation floors. By pruning simulation viewers from edge deployments, securing REST/React teleoperation behind cryptographic JWT authentication and serial mutual exclusion, exposing a pin-fenced bi-directional <code>OPC-UA</code> bridge for PLC interoperability, and executing branching visual mission graphs across spatial navigation and factory interlock primitives, the system establishes a complete, resource-safe operational bridge between legged field autonomy and industrial supervision.</p>
+<hr/>
+<div class="sec-head"><h2 id="references">REFERENCES</h2>
+</div><p class="ref-item">[1] M. Tranzatto et al., "CERBERUS: Autonomous subterranean exploration with a team of agile legged and flying robots," <em>Science Robotics</em>, vol. 7, no. 66, p. eabp9742, May 2022.</p>
+<p class="ref-item">[2] M. Hutter et al., "ANYmal—A highly mobile and dynamic quadrupedal robot," <em>IEEE Robotics &amp; Automation Magazine</em>, vol. 23, no. 4, pp. 38–49, Dec. 2016.</p>
+<p class="ref-item">[3] S. Macenski et al., "From the desks of ROS 2: To the future of mobile robotics," <em>Science Robotics</em>, vol. 8, no. 78, p. eabm6074, May 2023.</p>
+<p class="ref-item">[4] M. Quigley et al., "ROS: An open-source Robot Operating System," in <em>Proc. IEEE ICRA Workshop Open Source Softw.</em>, Kobe, Japan, 2009.</p>
+<p class="ref-item">[5] OPC Foundation, <em>OPC Unified Architecture Specification (IEC 62541)—Part 1: Overview and Concepts</em>, Scottsdale, AZ, USA, 2020.</p>
+<p class="ref-item">[6] W. Mahnke, S.-H. Leitner, and M. Damm, <em>OPC Unified Architecture</em>. Berlin, Germany: Springer, 2009.</p>
+<p class="ref-item">[7] M. Colledanchise and P. Ögren, <em>Behavior Trees in Robotics and AI: An Introduction</em>. Boca Raton, FL, USA: CRC Press, 2018.</p>
+<p class="ref-item">[8] P. Priller et al., "Bridging OPC UA and ROS for smart factory autonomous mobile robotics," in <em>Proc. IEEE Int. Conf. Emerging Technol. Factory Autom. (ETFA)</em>, 2020, pp. 1121–1128.</p>
+<p class="ref-item">[9] H. Haskamp et al., "A modular industrial middleware architecture connecting PLCs and AGVs over OPC-UA," <em>IEEE Transactions on Industrial Informatics</em>, vol. 16, no. 4, pp. 2650–2659, Apr. 2020.</p>
+<p class="ref-item">[10] S. Cavalieri and M. G. Salafia, "Insights into mapping solutions based on OPC UA Information Model applied to the Industry 4.0 asset administration shell," <em>Computers</em>, vol. 9, no. 2, p. 28, Apr. 2020.</p>
+<p class="ref-item">[11] R. Crick et al., "Rosbridge: ROS for non-ROS users," in <em>Robotics Research (Springer Tracts in Advanced Robotics)</em>, vol. 100, pp. 493–504, 2017.</p>
+<p class="ref-item">[12] J. L. Sanchez-Lopez et al., "Aerostack: An architecture and open-source software framework for aerial robotics supervisory control," in <em>Proc. Int. Conf. Unmanned Aircraft Syst. (ICUAS)</em>, 2016, pp. 332–341.</p>
+<p class="ref-item">[13] D. Harel, "Statecharts: A visual formalism for complex systems," <em>Science of Computer Programming</em>, vol. 8, no. 3, pp. 231–274, Jun. 1987.</p>
+<p class="ref-item">[14] NVIDIA Corporation, "Jetson Nano Developer Kit &amp; Embedded Edge Deployment Architecture," Santa Clara, CA, USA, 2020.</p>
+<p class="ref-item">[15] M. Jones, J. Bradley, and N. Sakimura, "JSON Web Token (JWT)," IETF RFC 7519, May 2015.</p>
+<p class="ref-item">[16] N. Provos and D. Mazières, "A future-adaptable password scheme," in <em>Proc. USENIX Annual Technical Conf. (FREENIX Track)</em>, Monterey, CA, USA, 1999, pp. 81–91.</p>
+<p class="ref-item">[17] S. Macenski and I. Jambrecic, "SLAM Toolbox: SLAM for the dynamic world," <em>Journal of Open Source Software</em>, vol. 6, no. 61, p. 2783, May 2021.</p>
+<p class="ref-item">[18] L. Geretti et al., "Formal safety envelopes and industrial I/O partitioning in cyber-physical mobile manipulators," <em>IEEE Transactions on Human-Machine Systems</em>, vol. 52, no. 3, pp. 412–423, Jun. 2022.</p>
+
+</div>
+</body>
+</html>

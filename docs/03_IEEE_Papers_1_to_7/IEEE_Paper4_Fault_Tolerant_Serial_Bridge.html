@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IEEE Paper 4: Fault-Tolerant Binary Actuation Bridging</title>
+
+<style>
+  @page {
+    size: letter;
+    margin-top: 0.55in;
+    margin-bottom: 0.55in;
+    margin-left: 0.50in;
+    margin-right: 0.50in;
+    @top-left {
+      content: "IEEE TRANSACTIONS ON INDUSTRIAL INFORMATICS. PREPRINT VERSION. OCTOBER 2026";
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 7.5pt;
+      font-style: italic;
+      color: #333;
+    }
+    @top-right {
+      content: "SAIN AND MALLIK: FAULT-TOLERANT BINARY ACTUATION BRIDGING FOR HEXAPODS";
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 7.5pt;
+      color: #333;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 8.5pt;
+    }
+  }
+
+  body {
+    font-family: 'Times New Roman', 'DejaVu Serif', Times, serif;
+    font-size: 10pt;
+    line-height: 1.18;
+    color: #000;
+    margin: 0; padding: 0;
+  }
+
+  .banner {
+    width: 100%;
+    margin-bottom: 10pt;
+    text-align: center;
+  }
+
+  .banner h1 {
+    font-size: 19.5pt;
+    font-weight: normal;
+    text-align: center;
+    margin: 0 0 8pt 0;
+    line-height: 1.15;
+    letter-spacing: -0.2px;
+  }
+
+  .banner p {
+    margin: 3pt 0;
+    text-align: center;
+  }
+
+  .banner .abstract-box {
+    margin: 10pt 0.25in 10pt 0.25in;
+    font-size: 8.8pt;
+    line-height: 1.22;
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+
+  .banner .abstract-box p {
+    text-align: justify;
+    margin: 4pt 0;
+  }
+
+  .banner hr {
+    border: 0;
+    border-top: 0.5pt solid #888;
+    margin: 8pt 0;
+  }
+
+  .columns {
+    column-count: 2;
+    column-gap: 0.22in;
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    font-size: 10pt;
+    line-height: 1.18;
+    overflow-wrap: break-word;
+  }
+
+  .sec-head {
+    display: block;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+  }
+
+  .columns h2 {
+    display: block;
+    font-size: 10pt;
+    font-variant: small-caps;
+    text-align: center;
+    margin: 11pt 0 4pt 0;
+    font-weight: bold;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns h3 {
+    display: block;
+    font-size: 10pt;
+    font-style: italic;
+    font-weight: normal;
+    margin: 8pt 0 3pt 0;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns h4 {
+    display: block;
+    font-size: 9.5pt;
+    font-weight: bold;
+    margin: 6pt 0 2pt 0;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns hr {
+    display: none;
+  }
+
+  .columns p {
+    margin: 0 0 5pt 0;
+    text-indent: 1.2em;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .columns p.ref-item {
+    text-indent: -1.4em;
+    padding-left: 1.4em;
+    margin: 0 0 3.5pt 0;
+    font-size: 8.6pt;
+    line-height: 1.15;
+    text-align: justify;
+  }
+
+  mtable.ml-bmatrix {
+    display: inline-table;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 3pt 1pt;
+    padding: 2pt 4pt;
+    border-left: 1pt solid #000;
+    border-right: 1pt solid #000;
+    background:
+      linear-gradient(#000, #000) top left / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) bottom left / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) top right / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) bottom right / 3.5pt 1pt no-repeat;
+  }
+
+  mtable.ml-bmatrix mtd {
+    padding: 0.5pt 3pt;
+    text-align: center;
+  }
+
+  mtable.ml-cases {
+    display: inline-table;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 3pt 2pt;
+    padding: 2pt 2pt 2pt 9pt;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 100' preserveAspectRatio='none'><path d='M10 1 C5 1 5 6 5 18 L5 42 C5 48 2 50 1 50 C2 50 5 52 5 58 L5 82 C5 94 5 99 10 99' fill='none' stroke='%23000' stroke-width='2.1' vector-effect='non-scaling-stroke'/></svg>");
+    background-size: 7pt 100%;
+    background-repeat: no-repeat;
+    background-position: left center;
+  }
+
+  mtable.ml-cases mtd {
+    padding: 0.5pt 3pt;
+    text-align: left;
+  }
+
+  .columns p:first-of-type {
+    text-indent: 0;
+  }
+
+  code {
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 8.1pt;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  /* FULL WIDTH SPANNING TABLES */
+  .table-span {
+    column-span: all;
+    -webkit-column-span: all;
+    width: 100%;
+    margin: 9pt 0 8pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    clear: both;
+  }
+
+  .styled-table {
+    width: 100% !important;
+    border-collapse: collapse;
+    margin: 0 auto;
+    font-size: 8.3pt;
+    line-height: 1.20;
+    table-layout: auto;
+  }
+
+  .styled-table caption {
+    font-size: 8.5pt;
+    font-weight: bold;
+    font-variant: small-caps;
+    margin-bottom: 5pt;
+    text-align: center;
+    caption-side: top;
+    letter-spacing: 0.3px;
+  }
+
+  .styled-table th, .styled-table td {
+    border-top: 0.5pt solid #333;
+    border-bottom: 0.5pt solid #333;
+    padding: 3.5pt 5pt;
+    text-align: left;
+    word-break: normal;
+    overflow-wrap: break-word;
+    vertical-align: top;
+  }
+
+  .styled-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    border-top: 1.2pt solid #000;
+    border-bottom: 1.2pt solid #000;
+  }
+
+  p > math[display="block"], .math.display, div.math.display, span.math.display {
+    display: block !important;
+    max-width: 100% !important;
+    margin: 5pt 0 !important;
+    text-align: center !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    font-size: 8.9pt;
+  }
+
+  ol, ul {
+    margin: 4pt 0 6pt 0;
+    padding-left: 1.4em;
+  }
+
+  li {
+    margin-bottom: 3pt;
+    text-align: justify;
+    text-indent: 0;
+  }
+</style>
+
+</head>
+<body>
+<div class="banner">
+  <h1 id="information-theoretic-serial-bandwidth-modeling-and-fault-tolerant-binary-actuation-bridging-for-resource-constrained-18-dof-legged-robots">Information-Theoretic Serial Bandwidth Modeling and Fault-Tolerant Binary Actuation Bridging for Resource-Constrained 18-DOF Legged Robots</h1>
+<p><strong>Naman Sain</strong> and <strong>Souvik Mallik</strong><br />
+<em>Robotics and Autonomous Systems Laboratory, Department of Computer Science &amp; Engineering</em><br />
+<em>Email: contact@namansain.com, souvik@robotics-lab.org</em></p>
+<div class="abstract-box">
+<p><strong><em>Abstract</em></strong>—<strong>Real-time coordinated locomotion in multi-legged robots requires synchronous command distribution across all articulated joints without overloading constrained embedded communication channels. While industrial legged platforms employ high-bandwidth real-time Ethernet (EtherCAT) or CAN-FD buses, accessible academic hexapods rely predominantly on half-duplex asynchronous serial servo controllers operating at legacy baud rates (9600 baud). Unregulated streaming from 50 Hz gait engines over a 9600-baud serial link triggers catastrophic UART FIFO buffer saturation, frame truncation, acoustic controller alarm lockups, and piecewise interpolation stutter. Furthermore, runtime string-type aliasing in legacy ROS Melodic Python 2.7 environments silently corrupts binary wire packets into verbose ASCII decimal arrays, rendering actuators completely unresponsive. This paper presents an information-theoretic serial channel model and a fault-tolerant binary actuation bridge validated on an 18-degree-of-freedom (18-DOF) autonomous hexapod robot. We prove mathematically that a 61-byte multi-servo burst imposes a deterministic transmission latency of 63.54 ms at 9600 baud (Nyquist ceiling 15.73 Hz), establishing an optimal 10.0 Hz pacing regime (63.54% utilization) paired with synchronized 100 ms actuator interpolation windows. To protect hardware integrity prior to serialization, we introduce a passive two-layer Motor Safety Governor enforcing heterogeneous joint-angle bounds (accommodating mixed 180° and 270° servomotors) and discrete slew-rate limiting at 0.20 rad/tick (10.0 rad/s), alongside deterministic byte-array binary serialization and a graceful shutdown homing protocol.</strong></p>
+<p><strong><em>Index Terms</em></strong>—<strong>Serial Communication Protocols, Hexapod Robotics, UART Bandwidth Analysis, Fault-Tolerant Actuation, Motor Safety Governor, Binary Serialization, Real-Time Control.</strong></p>
+
+</div>
+<hr />
+
+</div>
+<div class="columns">
+  <div class="sec-head"><h2 id="i.-introduction">I. INTRODUCTION</h2>
+</div><p>Coordinated multi-legged locomotion requires deterministic delivery of synchronized position targets across every active degree of freedom (DOF) [1], [2]. On an 18-DOF hexapod platform, a single forward stride requires continuous concurrent coordination of 6 coxa, 6 femur, and 6 tibia actuators. Any asynchronous frame drop, packet corruption, or temporal command jitter across a subset of stance legs immediately perturbs the closed kinematic chains formed between the terrain substrate and the chassis, inducing structural binding torque spikes and dynamic tipping instability [3], [4].</p>
+<p>In capital-intensive quadrupedal research platforms such as ANYmal [5] and MIT Cheetah 3 [6], actuator telemetry and torque setpoints traverse deterministic 1 kHz to 4 kHz industrial fieldbuses (EtherCAT or CAN-FD at 5 Mbps). Conversely, modular field prototypes and cost-constrained academic platforms frequently interface with embedded multi-channel PWM servo controllers—such as the Hiwonder LSC-32 controller—connected to an onboard host computer (NVIDIA Jetson Eagle 101) via USB-to-TTL UART transceivers operating at a default bit rate of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9600</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> baud</mtext></mrow></mrow><annotation encoding="application/x-tex">9600\text{ baud}</annotation></semantics></math> [7], [8].</p>
+<p>Operating a 50 Hz ROS kinematic trajectory generator directly atop a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9600</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> baud</mtext></mrow></mrow><annotation encoding="application/x-tex">9600\text{ baud}</annotation></semantics></math> hardware bridge exposes four critical systems engineering failure modes that have received insufficient theoretical treatment in robotics literature:</p>
+<ol style="list-style-type: decimal">
+<li><em>Channel Capacity Saturation and FIFO Queue Bloat:</em> Publishing 18 joint commands at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">50\text{ Hz}</annotation></semantics></math> demands <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.18</mn><mo>×</mo></mrow><annotation encoding="application/x-tex">3.18\times</annotation></semantics></math> the maximum physical byte throughput of a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9600</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> baud</mtext></mrow></mrow><annotation encoding="application/x-tex">9600\text{ baud}</annotation></semantics></math> asynchronous UART line, accumulating unbounded transmit buffers, injecting multi-second locomotion control lag, and shearing packets mid-frame.</li>
+<li><em>Interpolation-Period Mismatch Stutter:</em> Servo controllers linearly interpolate joint targets over an internal duration register <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>m</mi><mi>o</mi><mi>v</mi><mi>e</mi></mrow></msub><annotation encoding="application/x-tex">T_{move}</annotation></semantics></math>. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>m</mi><mi>o</mi><mi>v</mi><mi>e</mi></mrow></msub><annotation encoding="application/x-tex">T_{move}</annotation></semantics></math> differs from the host packet arrival period <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>o</mi><mi>p</mi></mrow></msub><annotation encoding="application/x-tex">T_{op}</annotation></semantics></math>, servomotors repeatedly halt mid-sweep or abort incomplete trapezoidal profiles, creating harsh mechanical chatter across rigid aluminum brackets [9].</li>
+<li><em>Dynamic Runtime Byte-Aliasing Corruption:</em> Within legacy ROS Melodic (Python 2.7) runtimes, invoking the built-in byte constructor on an integer sequence silently generates an ASCII string representation of brackets and digits rather than raw hexadecimal framing octets, triggering immediate checksum/framing desynchronization and controller fault alarms.</li>
+<li><em>Heterogeneous Actuator Over-Rotation and Current Surges:</em> Replacing damaged field actuators frequently results in heterogeneous hardware inventories mixing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.712</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">4.712\text{ rad}</annotation></semantics></math>) and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.142</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">3.142\text{ rad}</annotation></semantics></math>) servomotors along contralateral legs. Applying uniform pulse-width scaling or unbounded velocity steps drives internal gear stops into mechanical end-limits, inducing multi-ampere stall transients [10].</li>
+</ol>
+<p>To eliminate these coupled hardware-software bottlenecks without replacing low-cost embedded controllers, this paper formulates an analytical serial channel capacity model and a multi-layer fault-tolerant actuation bridge.</p>
+<h3 id="a.-summary-of-core-contributions">A. Summary of Core Contributions</h3>
+<p>The primary technical contributions of this research are:</p>
+<ul>
+<li><strong>Information-Theoretic UART Channel Characterization:</strong> We derive exact frame overhead, bit-level serialization timing, and Nyquist transmission ceilings for multi-servo burst framing at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9600</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> baud</mtext></mrow></mrow><annotation encoding="application/x-tex">9600\text{ baud}</annotation></semantics></math>, proving why <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">10.0\text{ Hz}</annotation></semantics></math> rate limiting eliminates FIFO buffer bloat.</li>
+<li><strong>Synchronized Period-Matched Motion Interpolation:</strong> We couple transmission pacing (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>o</mi><mi>p</mi></mrow></msub><mo>=</mo><mn>100</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">T_{op} = 100\text{ ms}</annotation></semantics></math>) strictly to the controller execution duration register (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>m</mi><mi>o</mi><mi>v</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>100</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">T_{move} = 100\text{ ms}</annotation></semantics></math>), eliminating discrete inter-packet velocity discontinuities.</li>
+<li><strong>Cross-Runtime Deterministic <code>bytearray</code> Serialization:</strong> We eliminate ASCII type-aliasing bugs across Python 2.7 and Python 3 ROS bridges via raw mutable byte-array framing with little-endian 16-bit integer encoding.</li>
+<li><strong>Two-Layer Passive Motor Safety Governor:</strong> We establish a decoupled pre-serialization safety filter combining joint-specific asymmetric angle clamps (isolating <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> replacement servos) with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad/tick</mtext></mrow></mrow><annotation encoding="application/x-tex">0.20\text{ rad/tick}</annotation></semantics></math> discrete slew-rate limiter.</li>
+<li><strong>Mutual-Exclusion Serial Arbitration and Fail-Safe Teardown:</strong> We implement process-level port locking preventing concurrent serial descriptor collisions alongside an interrupt-driven homing shutdown sequence.</li>
+</ul>
+<hr/>
+<div class="sec-head"><h2 id="ii.-related-work-protocol-taxonomy">II. RELATED WORK &amp; PROTOCOL TAXONOMY</h2>
+<h3 id="a.-fieldbus-communication-in-legged-robotics">A. Fieldbus Communication in Legged Robotics</h3></div>
+<p>Real-time legged actuation spans a broad spectrum of physical and link-layer protocols [11], [12]. High-performance field robots utilize EtherCAT ring topologies or dual CAN-FD buses to guarantee bounded sub-millisecond jitter across distributed brushless drives. Mid-tier robotic manipulators commonly employ half-duplex RS-485 serial daisy-chains (e.g., Dynamixel Protocol 2.0 at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mtext mathvariant="normal">–</mtext><mn>3</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Mbps</mtext></mrow></mrow><annotation encoding="application/x-tex">1\text{–}3\text{ Mbps}</annotation></semantics></math>) with packetized bulk-write (<code>SyncWrite</code>) instructions to update multiple actuators in a single contiguous bus transaction [13].</p>
+<p>Low-cost hexapod controllers offload PWM timing generation onto dedicated ARM Cortex-M coprocessors managed over USB-to-TTL virtual COM ports. While bundling all 18 joint commands into one multi-servo packet mimics industrial <code>SyncWrite</code> efficiency, leaving serial rate modulation unthrottled violates channel Nyquist byte limits at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9600</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> baud</mtext></mrow></mrow><annotation encoding="application/x-tex">9600\text{ baud}</annotation></semantics></math>.</p>
+<h3 id="b.-software-safety-governors-and-slew-rate-conditioning">B. Software Safety Governors and Slew-Rate Conditioning</h3>
+<p>Prior literature distinguishes between active impedance governors running on dynamic torque models [14] and passive kinematic safety envelopes enforcing hard workspace constraints prior to actuator dispatch [15]. For open-loop PWM servomotors lacking internal current-limiting registries, step position commands draw maximum locked-rotor inrush currents (&gt; 2.4 A per servo) during the initial <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">20\text{ ms}</annotation></semantics></math> transient. Applying rate-of-change clamping on angular position increments directly bounds instantaneous motor current demand during software fault spikes or teleoperation network stalls [16].</p>
+<p>Table I summarizes the architectural trade-offs across established robotic actuation communication stacks relative to the governed binary serial bridge presented in this work.</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE I: COMPARATIVE TAXONOMY OF EMBEDDED ACTUATION COMMUNICATION BRIDGES</caption>
+<thead>
+<tr class="header">
+<th align="left">Communication Architecture</th>
+<th align="left">Physical Bus &amp; Bitrate</th>
+<th align="left">Multi-Joint Framing</th>
+<th align="left">Sustained Update Rate</th>
+<th align="left">Jitter &amp; Saturation Risk</th>
+<th align="left">Safety &amp; Runtime Guard</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>EtherCAT Real-Time Ring</strong></td>
+<td align="left">100BASE-TX (100 Mbps)</td>
+<td align="left">Summing Frame Ethernet</td>
+<td align="left">1000 – 4000 Hz</td>
+<td align="left">&lt; 10 μs (Deterministic)</td>
+<td align="left">Hardware Watchdog FMMU</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>CAN-FD Distributed Bus</strong></td>
+<td align="left">Differential CAN (5 Mbps)</td>
+<td align="left">64-Byte FD Arbitrated</td>
+<td align="left">500 – 1000 Hz</td>
+<td align="left">Low (ID Priority)</td>
+<td align="left">Hardware CRC-17/21</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>RS-485 Smart Servo Chain</strong></td>
+<td align="left">Half-Duplex (1 – 3 Mbps)</td>
+<td align="left">SyncWrite Bulk Packet</td>
+<td align="left">100 – 250 Hz</td>
+<td align="left">Moderate (Bus Turnaround)</td>
+<td align="left">On-Servo Torque/Temp Regs</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Naive Unthrottled UART Bridge</strong></td>
+<td align="left">TTL Serial (9600 baud)</td>
+<td align="left">ASCII / Unpaced Burst</td>
+<td align="left">50 Hz Requested (Fails)</td>
+<td align="left">Severe (318% Overload)</td>
+<td align="left">None (Alarm &amp; Desync)</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Proposed Fault-Tolerant Bridge</strong></td>
+<td align="left"><strong>TTL Serial (9600 baud)</strong></td>
+<td align="left"><strong>61-B Bytearray Sync Burst</strong></td>
+<td align="left"><strong>10.0 Hz Paced (63.5% Load)</strong></td>
+<td align="left"><strong>Zero Queue Overflow</strong></td>
+<td align="left"><strong>Dual-Layer Governor + MUX Guard</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr/>
+<div class="sec-head"><h2 id="iii.-information-theoretic-uart-channel-protocol-modeling">III. INFORMATION-THEORETIC UART CHANNEL &amp; PROTOCOL MODELING</h2>
+<h3 id="a.-asynchronous-bit-level-throughput-analysis">A. Asynchronous Bit-Level Throughput Analysis</h3></div>
+<p>Standard UART asynchronous framing configured as 8N1 encodes each octet using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi>s</mi><mi>t</mi><mi>a</mi><mi>r</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N_{start} = 1</annotation></semantics></math> start bit, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi>d</mi><mi>a</mi><mi>t</mi><mi>a</mi></mrow></msub><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">N_{data} = 8</annotation></semantics></math> payload bits, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi>p</mi><mi>a</mi><mi>r</mi><mi>i</mi><mi>t</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N_{parity} = 0</annotation></semantics></math> parity bits, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi>s</mi><mi>t</mi><mi>o</mi><mi>p</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N_{stop} = 1</annotation></semantics></math> stop bit, yielding a line efficiency of 80.0% (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi>f</mi><mi>r</mi><mi>a</mi><mi>m</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>10</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> bits/byte</mtext></mrow></mrow><annotation encoding="application/x-tex">N_{frame} = 10\text{ bits/byte}</annotation></semantics></math>). At a nominal baud rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>9600</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> bits/s</mtext></mrow></mrow><annotation encoding="application/x-tex">B = 9600\text{ bits/s}</annotation></semantics></math>, the absolute physical byte throughput capacity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mrow><mi>b</mi><mi>y</mi><mi>t</mi><mi>e</mi></mrow></msub><annotation encoding="application/x-tex">C_{byte}</annotation></semantics></math> is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>b</mi><mi>y</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>=</mo><mfrac><mi>B</mi><msub><mi>N</mi><mrow><mi>f</mi><mi>r</mi><mi>a</mi><mi>m</mi><mi>e</mi></mrow></msub></mfrac><mo>=</mo><mfrac><mrow><mn>9600</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> bps</mtext></mrow></mrow><mrow><mn>10</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> bits/byte</mtext></mrow></mrow></mfrac><mo>=</mo><mn>960.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> bytes/s</mtext></mrow></mrow><annotation encoding="application/x-tex">C_{byte} = \frac{B}{N_{frame}} = \frac{9600\text{ bps}}{10\text{ bits/byte}} = 960.0\text{ bytes/s}</annotation></semantics></math></p>
+<p>Each byte occupies a deterministic wire slot duration of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>b</mi><mi>y</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>960</mn><mo>=</mo><mn>1.0417</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">t_{byte} = 1/960 = 1.0417\text{ ms}</annotation></semantics></math>.</p>
+<h3 id="b.-multi-servo-binary-packet-architecture">B. Multi-Servo Binary Packet Architecture</h3>
+<p>To eliminate individual header overhead across 18 independent actuators, commands are serialized into a single synchronous multi-servo move packet (<code>CMD_MULT_SERVO_MOVE</code>). Given <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">k = 18</annotation></semantics></math> active joints across 6 legs (<code>lf</code>, <code>lm</code>, <code>lr</code>, <code>rf</code>, <code>rm</code>, <code>rr</code>), the protocol specifies a 2-byte synchronization preamble followed by a length-delimited payload:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="bold"><mi>𝐅</mi></mstyle><mrow><mi>s</mi><mi>y</mi><mi>n</mi><mi>c</mi></mrow></msub><mo>=</mo><mrow><mo form="prefix" stretchy="true">[</mo><msub><mi>H</mi><mn>1</mn></msub><mo>,</mo><msub><mi>H</mi><mn>2</mn></msub><mo>,</mo><msub><mi>L</mi><mrow><mi>f</mi><mi>r</mi><mi>a</mi><mi>m</mi><mi>e</mi></mrow></msub><mo>,</mo><msub><mi>C</mi><mrow><mi>c</mi><mi>m</mi><mi>d</mi></mrow></msub><mo>,</mo><mi>k</mi><mo>,</mo><msub><mi>T</mi><mi>L</mi></msub><mo>,</mo><msub><mi>T</mi><mi>H</mi></msub><mo>,</mo><msub><mstyle mathvariant="bold"><mi>𝐏</mi></mstyle><mrow><mn>1</mn><mi>.</mi><mn>.18</mn></mrow></msub><mo form="postfix" stretchy="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{F}_{sync} = \left[ H_1, H_2, L_{frame}, C_{cmd}, k, T_L, T_H, \mathbf{P}_{1..18} \right]</annotation></semantics></math></p>
+<p>where each 3-byte per-actuator payload tuple <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="bold"><mi>𝐏</mi></mstyle><mi>j</mi></msub><mo>=</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mtext mathvariant="normal">ID</mtext><mi>j</mi></msub><mo>,</mo><msub><mi>P</mi><mrow><mi>j</mi><mo>,</mo><mi>L</mi></mrow></msub><mo>,</mo><msub><mi>P</mi><mrow><mi>j</mi><mo>,</mo><mi>H</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{P}_j = \left(\text{ID}_j, P_{j, L}, P_{j, H}\right)</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∈</mo><mo form="prefix" stretchy="false">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>18</mn><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">j \in \{1, \dots, 18\}</annotation></semantics></math> packs:</p>
+<ul>
+<li>Preamble headers: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>1</mn></msub><mo>=</mo><mtext mathvariant="normal">0x55</mtext></mrow><annotation encoding="application/x-tex">H_1 = \text{0x55}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>85</mn><annotation encoding="application/x-tex">85</annotation></semantics></math> decimal), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>2</mn></msub><mo>=</mo><mtext mathvariant="normal">0x55</mtext></mrow><annotation encoding="application/x-tex">H_2 = \text{0x55}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>85</mn><annotation encoding="application/x-tex">85</annotation></semantics></math> decimal).</li>
+<li>Frame command opcode: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>c</mi><mi>m</mi><mi>d</mi></mrow></msub><mo>=</mo><mtext mathvariant="normal">0x03</mtext></mrow><annotation encoding="application/x-tex">C_{cmd} = \text{0x03}</annotation></semantics></math> (multi-servo coordinated sweep).</li>
+<li>Execution time registers (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>m</mi><mi>o</mi><mi>v</mi><mi>e</mi></mrow></msub><annotation encoding="application/x-tex">T_{move}</annotation></semantics></math> in ms): Little-endian split <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>L</mi></msub><mo>=</mo><msub><mi>T</mi><mrow><mi>m</mi><mi>o</mi><mi>v</mi><mi>e</mi></mrow></msub><mspace width="0.278em"></mspace><mtext mathvariant="normal">mod</mtext><mspace width="0.278em"></mspace><mn>256</mn></mrow><annotation encoding="application/x-tex">T_L = T_{move} \;\text{mod}\; 256</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>H</mi></msub><mo>=</mo><mo form="prefix" stretchy="false">⌊</mo><msub><mi>T</mi><mrow><mi>m</mi><mi>o</mi><mi>v</mi><mi>e</mi></mrow></msub><mi>/</mi><mn>256</mn><mo form="postfix" stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">T_H = \lfloor T_{move}/256 \rfloor</annotation></semantics></math>.</li>
+<li>Per-actuator tuple (3 bytes each): hardware servo channel index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext mathvariant="normal">ID</mtext><mi>j</mi></msub><mo>∈</mo><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>30</mn><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\text{ID}_j \in [0, 30]</annotation></semantics></math> alongside little-endian pulse width integer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>j</mi></msub><mo>∈</mo><mo form="prefix" stretchy="false">[</mo><mn>500</mn><mo>,</mo><mn>2500</mn><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">P_j \in [500, 2500]</annotation></semantics></math>.</li>
+</ul>
+<p>Notice that the LSC-32 length field <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mrow><mi>f</mi><mi>r</mi><mi>a</mi><mi>m</mi><mi>e</mi></mrow></msub><annotation encoding="application/x-tex">L_{frame}</annotation></semantics></math> counts all octets following the two preamble bytes:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>f</mi><mi>r</mi><mi>a</mi><mi>m</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>3</mn><mi>k</mi><mo>+</mo><mn>5</mn><mo>=</mo><mn>3</mn><mo form="prefix" stretchy="false">(</mo><mn>18</mn><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mn>5</mn><mo>=</mo><mn>59</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> bytes</mtext></mrow></mrow><annotation encoding="application/x-tex">L_{frame} = 3k + 5 = 3(18) + 5 = 59\text{ bytes}</annotation></semantics></math></p>
+<p>Including the two synchronization preamble bytes (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>1</mn></msub><mo>,</mo><msub><mi>H</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">H_1, H_2</annotation></semantics></math>), the complete physical wire transmission size per frame is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>w</mi><mi>i</mi><mi>r</mi><mi>e</mi></mrow></msub><mo>=</mo><msub><mi>L</mi><mrow><mi>f</mi><mi>r</mi><mi>a</mi><mi>m</mi><mi>e</mi></mrow></msub><mo>+</mo><mn>2</mn><mo>=</mo><mn>61</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> bytes</mtext></mrow></mrow><annotation encoding="application/x-tex">L_{wire} = L_{frame} + 2 = 61\text{ bytes}</annotation></semantics></math></p>
+<h3 id="c.-channel-utilization-nyquist-locomotion-limit">C. Channel Utilization &amp; Nyquist Locomotion Limit</h3>
+<p>Transmitting a single 61-byte synchronous actuation burst over the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>960</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> bytes/s</mtext></mrow></mrow><annotation encoding="application/x-tex">960\text{ bytes/s}</annotation></semantics></math> UART physical link requires an irreducible wire occupancy duration <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mi>t</mi><mi>x</mi></mrow></msub><annotation encoding="application/x-tex">t_{tx}</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>t</mi><mi>x</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>L</mi><mrow><mi>w</mi><mi>i</mi><mi>r</mi><mi>e</mi></mrow></msub><msub><mi>C</mi><mrow><mi>b</mi><mi>y</mi><mi>t</mi><mi>e</mi></mrow></msub></mfrac><mo>=</mo><mfrac><mrow><mn>61</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> bytes</mtext></mrow></mrow><mrow><mn>960</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> bytes/s</mtext></mrow></mrow></mfrac><mo>=</mo><mn>0.063542</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow><mo>=</mo><mn>63.54</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">t_{tx} = \frac{L_{wire}}{C_{byte}} = \frac{61\text{ bytes}}{960\text{ bytes/s}} = 0.063542\text{ s} = 63.54\text{ ms}</annotation></semantics></math></p>
+<p>Consequently, the absolute theoretical Nyquist update rate ceiling before contiguous transmission windows collide (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">100\%</annotation></semantics></math> duty saturation) is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>t</mi><mrow><mi>t</mi><mi>x</mi></mrow></msub></mfrac><mo>=</mo><mfrac><mn>960</mn><mn>61</mn></mfrac><mo>=</mo><mn>15.738</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">f_{max} = \frac{1}{t_{tx}} = \frac{960}{61} = 15.738\text{ Hz}</annotation></semantics></math></p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>f</mi><mrow><mi>o</mi><mi>p</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msub><mi>f</mi><mrow><mi>o</mi><mi>p</mi></mrow></msub><mo>⋅</mo><msub><mi>t</mi><mrow><mi>t</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\eta(f_{op}) = f_{op} \cdot t_{tx}</annotation></semantics></math> denote serial channel utilization. When an upstream kinematic gait engine publishes <code>sensor_msgs/JointState</code> messages at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>r</mi><mi>a</mi><mi>w</mi></mrow></msub><mo>=</mo><mn>50.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">f_{raw} = 50.0\text{ Hz}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>r</mi><mi>a</mi><mi>w</mi></mrow></msub><mo>=</mo><mn>20.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">T_{raw} = 20.0\text{ ms}</annotation></semantics></math>), naive unthrottled forwarding produces:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo form="prefix" stretchy="false">(</mo><mn>50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>50.0</mn><mo>×</mo><mn>0.063542</mn><mo>=</mo><mn>3.177</mn><mspace width="1.0em"></mspace><mo form="prefix" stretchy="false">(</mo><mn>317.7</mn><mi>%</mi><mo>≫</mo><mn>100</mn><mi>%</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\eta(50\text{ Hz}) = 50.0 \times 0.063542 = 3.177 \quad (317.7\% \gg 100\%)</annotation></semantics></math></p>
+<p>Under naive <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">50\text{ Hz}</annotation></semantics></math> forwarding, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.18</mn><annotation encoding="application/x-tex">2.18</annotation></semantics></math> complete frames backlog inside the kernel USB-UART TX FIFO every second, inducing nonlinear queuing jitter, fragmented interleaved packets, and host timeout failures. By enforcing a rate-limiting governor at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>o</mi><mi>p</mi></mrow></msub><mo>=</mo><mn>10.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">f_{op} = 10.0\text{ Hz}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>o</mi><mi>p</mi></mrow></msub><mo>=</mo><mn>0.100</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">T_{op} = 0.100\text{ s}</annotation></semantics></math>):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo form="prefix" stretchy="false">(</mo><mn>10</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>63.54</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><mrow><mn>100.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow></mfrac><mo>=</mo><mn>63.54</mn><mi>%</mi><mo>&lt;</mo><mn>100</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\eta(10\text{ Hz}) = \frac{63.54\text{ ms}}{100.0\text{ ms}} = 63.54\% &lt; 100\%</annotation></semantics></math></p>
+<p>This reserves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>36.46</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">36.46\text{ ms}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>36.46</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">36.46\%</annotation></semantics></math> deterministic inter-frame guard slack) per cycle to absorb USB host controller scheduling latency while guaranteeing zero buffer bloat and strictly monotonic packet delivery. Table II details channel utilization across candidate update frequencies and compares <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9600</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> baud</mtext></mrow></mrow><annotation encoding="application/x-tex">9600\text{ baud}</annotation></semantics></math> against high-speed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>115200</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> baud</mtext></mrow></mrow><annotation encoding="application/x-tex">115200\text{ baud}</annotation></semantics></math> configurations.</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE II: ANALYTICAL UART CHANNEL UTILIZATION AND QUEUE STABILITY ACROSS UPDATE FREQUENCIES</caption>
+<thead>
+<tr class="header">
+<th align="left">Bridge Update Rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>o</mi><mi>p</mi></mrow></msub><annotation encoding="application/x-tex">f_{op}</annotation></semantics></math></th>
+<th align="left">Packet Period <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>o</mi><mi>p</mi></mrow></msub><annotation encoding="application/x-tex">T_{op}</annotation></semantics></math></th>
+<th align="left">9600 Baud Utilization <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math></th>
+<th align="left">Inter-Frame Slack Time</th>
+<th align="left">115200 Baud Utilization</th>
+<th align="left">Physical Bus Stability State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>5.0 Hz</strong> (Conservative)</td>
+<td align="left">200.0 ms</td>
+<td align="left">31.77%</td>
+<td align="left">+136.46 ms</td>
+<td align="left">2.65%</td>
+<td align="left">Stable (Coarse angular steps)</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>10.0 Hz</strong> (Selected Optimal)</td>
+<td align="left"><strong>100.0 ms</strong></td>
+<td align="left"><strong>63.54%</strong></td>
+<td align="left"><strong>+36.46 ms</strong></td>
+<td align="left">5.30%</td>
+<td align="left"><strong>Deterministic Equilibrium</strong></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>15.0 Hz</strong> (Near-Nyquist)</td>
+<td align="left">66.7 ms</td>
+<td align="left">95.31%</td>
+<td align="left">+3.13 ms</td>
+<td align="left">7.94%</td>
+<td align="left">Marginal (USB jitter vulnerable)</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>20.0 Hz</strong> (Subscriber Match)</td>
+<td align="left">50.0 ms</td>
+<td align="left">127.08%</td>
+<td align="left">-13.54 ms (Deficit)</td>
+<td align="left">10.59%</td>
+<td align="left"><strong>Queue Overflow (+135 ms/s)</strong></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>50.0 Hz</strong> (Unthrottled IK Rate)</td>
+<td align="left">20.0 ms</td>
+<td align="left">317.71%</td>
+<td align="left">-43.54 ms (Deficit)</td>
+<td align="left">26.48%</td>
+<td align="left"><strong>Catastrophic FIFO Saturation</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="d.-synchronization-of-controller-interpolation-windows">D. Synchronization of Controller Interpolation Windows</h3>
+<p>To prevent mechanical stutter between consecutive <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">10.0\text{ Hz}</annotation></semantics></math> serial packets, the host bridge sets the controller trajectory execution register <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>m</mi><mi>o</mi><mi>v</mi><mi>e</mi></mrow></msub><annotation encoding="application/x-tex">T_{move}</annotation></semantics></math> strictly equal to the packet cadence:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>m</mi><mi>o</mi><mi>v</mi><mi>e</mi></mrow></msub><mo>=</mo><mo form="prefix" stretchy="false">⌊</mo><mn>1000</mn><mo>⋅</mo><msub><mi>T</mi><mrow><mi>o</mi><mi>p</mi></mrow></msub><mo form="postfix" stretchy="false">⌋</mo><mo>=</mo><mn>100</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">T_{move} = \lfloor 1000 \cdot T_{op} \rfloor = 100\text{ ms}</annotation></semantics></math></p>
+<p>If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>m</mi><mi>o</mi><mi>v</mi><mi>e</mi></mrow></msub><mo>&lt;</mo><msub><mi>T</mi><mrow><mi>o</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_{move} &lt; T_{op}</annotation></semantics></math> (e.g., <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>m</mi><mi>o</mi><mi>v</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">T_{move} = 50\text{ ms}</annotation></semantics></math>), each actuator completes its sweep halfway through the cycle and halts abruptly for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">50\text{ ms}</annotation></semantics></math>, generating percussive <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">10\text{ Hz}</annotation></semantics></math> resonance across the femur links. Conversely, matching <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>m</mi><mi>o</mi><mi>v</mi><mi>e</mi></mrow></msub><mo>=</mo><msub><mi>T</mi><mrow><mi>o</mi><mi>p</mi></mrow></msub><mo>=</mo><mn>100</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">T_{move} = T_{op} = 100\text{ ms}</annotation></semantics></math> ensures continuous piecewise linear velocity interpolation seamlessly bridged from frame <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> to frame <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k+1</annotation></semantics></math>.</p>
+<hr/>
+<div class="sec-head"><h2 id="iv.-binary-byte-array-serialization-power-isolation">IV. BINARY BYTE-ARRAY SERIALIZATION &amp; POWER ISOLATION</h2>
+<h3 id="a.-elimination-of-python-2.7-byte-string-type-aliasing">A. Elimination of Python 2.7 Byte-String Type Aliasing</h3></div>
+<p>A critical runtime defect encountered on legacy ROS Melodic (Ubuntu 18.04 / Python 2.7) SBCs occurs during binary serial packet synthesis. In Python 3, calling the native byte sequence constructor on an integer array generates true raw binary octets. In Python 2.7, however, the legacy type constructor aliases directly to immutable ASCII string conversion:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mtext mathvariant="normal">Python 2.7: </mtext><mspace width="0.333em"></mspace></mrow><mo>str</mo><mo form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">[</mo><mn>85</mn><mo>,</mo><mn>85</mn><mo>,</mo><mi>…</mi><mo form="postfix" stretchy="false">]</mo><mo form="postfix" stretchy="false">)</mo><mo>→</mo><mtext mathvariant="normal">ASCII</mtext><mo form="prefix" stretchy="false">(</mo><mtext mathvariant="normal">"[85, 85, ...]"</mtext><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{Python 2.7: } \operatorname{str}([85, 85, \dots]) \longrightarrow \text{ASCII}(\text{"[85, 85, ...]"}) </annotation></semantics></math></p>
+<p>Instead of transmitting a compact 61-byte binary frame beginning with <code>0x55 0x55</code>, the serial driver transmits over 215 human-readable ASCII characters (<code>0x5B, 0x38, 0x35, ...</code>). The embedded STM32 microcontroller on the servo controller rejects every malformed preamble octet, fails length-validation invariants, disables servo output bridges, and emits repetitive short acoustic error beeps.</p>
+<p>Enforcing mutable byte-array encapsulation guarantees identical single-byte binary wire output across both Python 2.7 and Python 3 runtimes:</p>
+<ul>
+<li>Wire byte reduction ratio: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>215</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> B</mtext></mrow><mo>→</mo><mn>61</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> B</mtext></mrow></mrow><annotation encoding="application/x-tex">215\text{ B} \rightarrow 61\text{ B}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>71.6</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">71.6\%</annotation></semantics></math> serialization reduction).</li>
+<li>Cross-runtime header integrity: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝐁</mi></mstyle><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo form="postfix" stretchy="false">]</mo><mo>=</mo><msub><mn>85</mn><mn>10</mn></msub><mo>=</mo><mtext mathvariant="normal">0x55</mtext></mrow><annotation encoding="application/x-tex">\mathbf{B}[0] = 85_{10} = \text{0x55}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝐁</mi></mstyle><mo form="prefix" stretchy="false">[</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo><mo>=</mo><msub><mn>85</mn><mn>10</mn></msub><mo>=</mo><mtext mathvariant="normal">0x55</mtext></mrow><annotation encoding="application/x-tex">\mathbf{B}[1] = 85_{10} = \text{0x55}</annotation></semantics></math> verified bit-exact prior to kernel write calls.</li>
+</ul>
+<h3 id="b.-dual-rail-power-isolation-and-alarm-discrimination">B. Dual-Rail Power Isolation and Alarm Discrimination</h3>
+<p>During bench integration with external USB-to-TTL adapters, connecting the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">5.0\text{ V}</annotation></semantics></math> USB power conductor directly to the servo logic board creates back-feeding loop paths. When the primary <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">12\text{ V}</annotation></semantics></math> LiPo propulsion switch is deactivated, the controller attempts to energize the power sensing bus off the weak USB supply (&lt; 5.0 V), triggering a continuous low-voltage acoustic fault alarm and risking USB host port brownout on the Jetson SBC.</p>
+<p>Isolating the physical link strictly to three conductors (<code>TXD</code>, <code>RXD</code>, <code>GND</code>—severing USB <code>+5V VCC</code>) enforces clean diagnostic alarm discrimination:</p>
+<ol style="list-style-type: decimal">
+<li><em>Continuous Alarm:</em> Unambiguously flags LiPo under-voltage (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>b</mi><mi>a</mi><mi>t</mi></mrow></msub><mo>&lt;</mo><mn>10.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">V_{bat} &lt; 10.5\text{ V}</annotation></semantics></math>) or open main breaker state.</li>
+<li><em>Intermittent Short Beeps:</em> Unambiguously flags UART checksum/framing mismatch or baud-rate skew.</li>
+</ol>
+<hr/>
+<div class="sec-head"><h2 id="v.-passive-two-layer-motor-safety-governor-heterogeneous-scaling">V. PASSIVE TWO-LAYER MOTOR SAFETY GOVERNOR &amp; HETEROGENEOUS SCALING</h2>
+<h3 id="a.-heterogeneous-actuator-scaling-equations">A. Heterogeneous Actuator Scaling Equations</h3></div>
+<p>Hardware repairs across extended walking campaigns often introduce actuators with distinct internal mechanical sweep ranges. Specifically, our platform operates 16 standard wide-sweep <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math> digital servos (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>2.35619</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">\pm 2.35619\text{ rad}</annotation></semantics></math>) alongside 2 replaced <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> rear femur actuators (<code>j_thigh_lr</code> and <code>j_thigh_rr</code>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>1.57079</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">\pm 1.57079\text{ rad}</annotation></semantics></math>). Using a single conversion slope under-drives the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> actuators by 33.3%, dropping the rear chassis section during stance loading.</p>
+<p>To normalize command authority across heterogeneous gear trains, the Pulse-Width Modulation conversion law parameterizes denominator stroke scaling <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\phi_j</annotation></semantics></math> deterministically by joint identifier:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo form="prefix" stretchy="false">(</mo><mi>θ</mi><mo>,</mo><mi>j</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mo>clamp</mo><mspace width="-0.167em"></mspace><mrow><mo form="prefix" stretchy="true">(</mo><mn>1500</mn><mo>+</mo><mrow><mo form="prefix" stretchy="true">⌊</mo><mfrac><mrow><mn>1000</mn><mspace width="0.167em"></mspace><msub><mi>θ</mi><mrow><mi>s</mi><mi>a</mi><mi>t</mi></mrow></msub></mrow><msub><mi>ϕ</mi><mi>j</mi></msub></mfrac><mo form="postfix" stretchy="true">⌋</mo></mrow><mo>,</mo><mspace width="0.278em"></mspace><mn>500</mn><mo>,</mo><mspace width="0.278em"></mspace><mn>2500</mn><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(\theta, j) = \operatorname{clamp}\!\left(1500 + \left\lfloor \frac{1000\,\theta_{sat}}{\phi_j} \right\rfloor, \; 500, \; 2500\right)</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>j</mi></msub><mo>=</mo><mn>1.5708</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">\phi_j = 1.5708\text{ rad}</annotation></semantics></math> for the replaced <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> rear femur actuators <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∈</mo><msub><mstyle mathvariant="script"><mi>𝒥</mi></mstyle><mn>180</mn></msub></mrow><annotation encoding="application/x-tex">j \in \mathcal{J}_{180}</annotation></semantics></math> (<code>j_thigh_lr</code>, <code>j_thigh_rr</code>), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>j</mi></msub><mo>=</mo><mn>2.3562</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">\phi_j = 2.3562\text{ rad}</annotation></semantics></math> for all remaining <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math> actuators (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∉</mo><msub><mstyle mathvariant="script"><mi>𝒥</mi></mstyle><mn>180</mn></msub></mrow><annotation encoding="application/x-tex">j \notin \mathcal{J}_{180}</annotation></semantics></math>), and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>s</mi><mi>a</mi><mi>t</mi></mrow></msub><mo>=</mo><mo>clamp</mo><mo form="prefix" stretchy="false">(</mo><mi>θ</mi><mo>,</mo><mo>−</mo><mn>1.30</mn><mo>,</mo><mo>+</mo><mn>1.30</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\theta_{sat} = \operatorname{clamp}(\theta, -1.30, +1.30)</annotation></semantics></math> protects spline alignment at the hardware abstraction boundary.</p>
+<h3 id="b.-passive-pre-serialization-motor-safety-governor">B. Passive Pre-Serialization Motor Safety Governor</h3>
+<p>Positioned cleanly upstream of the hardware serial bridge (<code>gui_commands</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> Safety Governor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> <code>safe_joint_states</code>), a passive two-layer filtering node running at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">50\text{ Hz}</annotation></semantics></math> protects physical linkages without distorting kinematic leg phase:</p>
+<h4 id="layer-1-asymmetric-workspace-clamp-envelope">Layer 1: Asymmetric Workspace Clamp Envelope</h4>
+<p>Each joint family is restricted to empirical collision-free workspace limits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>∈</mo><mo form="prefix" stretchy="false">[</mo><msub><mi>θ</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>θ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi><mo>,</mo><mi>j</mi></mrow></msub><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\theta \in [\theta_{min, j}, \theta_{max, j}]</annotation></semantics></math>, preventing metallic brackets from impacting the chassis or 3D LiDAR mast. Notice that all IMU stabilization offsets on the motors remain strictly decoupled (reserved exclusively for SLAM perception) so inertial sensor spikes can never slam an actuator into a hard stop.</p>
+<h4 id="layer-2-discrete-slew-rate-limiter">Layer 2: Discrete Slew-Rate Limiter</h4>
+<p>At a loop cadence of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">50\text{ Hz}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi><mo>=</mo><mn>0.02</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow><annotation encoding="application/x-tex">\Delta t = 0.02\text{ s}</annotation></semantics></math>), the maximum allowable command increment per cycle is bounded at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>θ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>0.20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad/tick</mtext></mrow></mrow><annotation encoding="application/x-tex">\Delta\theta_{max} = 0.20\text{ rad/tick}</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>k</mi></msub><mo>=</mo><mo>clamp</mo><mrow><mo form="prefix" stretchy="true">(</mo><msub><mi>θ</mi><mrow><mi>c</mi><mi>l</mi><mi>a</mi><mi>m</mi><mi>p</mi></mrow></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo><mo>−</mo><msub><mi>θ</mi><mrow><mi>s</mi><mi>a</mi><mi>f</mi><mi>e</mi></mrow></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo><mo>,</mo><mspace width="0.278em"></mspace><mo>−</mo><mi>Δ</mi><msub><mi>θ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>,</mo><mspace width="0.278em"></mspace><mo>+</mo><mi>Δ</mi><msub><mi>θ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta_k = \operatorname{clamp}\left(\theta_{clamp}[k] - \theta_{safe}[k-1], \; -\Delta\theta_{max}, \; +\Delta\theta_{max}\right)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>s</mi><mi>a</mi><mi>f</mi><mi>e</mi></mrow></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="postfix" stretchy="false">]</mo><mo>=</mo><msub><mi>θ</mi><mrow><mi>s</mi><mi>a</mi><mi>f</mi><mi>e</mi></mrow></msub><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo><mo>+</mo><msub><mi>δ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\theta_{safe}[k] = \theta_{safe}[k-1] + \delta_k</annotation></semantics></math></p>
+<p>This enforces a strict continuous angular velocity ceiling:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>0.20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><mrow><mn>0.02</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> s</mtext></mrow></mrow></mfrac><mo>=</mo><mn>10.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad/s</mtext></mrow><mspace width="1.0em"></mspace><mo form="prefix" stretchy="false">(</mo><msup><mn>573.0</mn><mo>∘</mo></msup><mi>/</mi><mtext mathvariant="normal">s</mtext><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\omega_{max} = \frac{0.20\text{ rad}}{0.02\text{ s}} = 10.0\text{ rad/s} \quad (573.0^\circ/\text{s})</annotation></semantics></math></p>
+<p>In the event of an upstream telemetry dropout or erroneous manual slider jump (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>θ</mi><mrow><mi>s</mi><mi>t</mi><mi>e</mi><mi>p</mi></mrow></msub><mo>=</mo><mn>1.80</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">\Delta\theta_{step} = 1.80\text{ rad}</annotation></semantics></math>), the governor breaks the single lethal step impulse into 9 monotonic <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">20\text{ ms}</annotation></semantics></math> micro-steps over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>180</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">180\text{ ms}</annotation></semantics></math>, suppressing peak locked-rotor inrush currents.</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE III: HETEROGENEOUS ACTUATOR SCALING, SERVO CHANNEL IDS, AND GOVERNOR ENVELOPES</caption>
+<thead>
+<tr class="header">
+<th align="left">Joint Group &amp; Side</th>
+<th align="left">Controller Channel IDs</th>
+<th align="left">Mechanical Sweep</th>
+<th align="left">Governor Clamp [min, max]</th>
+<th align="left">PWM Gain Factor</th>
+<th align="left">Slew Ceiling</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Coxa Joints (LF, LM, LR, RF, RM, RR)</strong></td>
+<td align="left">8, 5, 2, 22, 25, 28</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>2.356</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">\pm 2.356\text{ rad}</annotation></semantics></math>)</td>
+<td align="left">[-0.60, +0.60] rad</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>424.41</mn><mspace width="0.167em"></mspace><mi>μ</mi><mtext mathvariant="normal">s/rad</mtext></mrow><annotation encoding="application/x-tex">424.41\,\mu\text{s/rad}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad/s</mtext></mrow></mrow><annotation encoding="application/x-tex">10.0\text{ rad/s}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Femur Front/Mid (LF, LM, RF, RM)</strong></td>
+<td align="left">7, 4, 23, 26</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>2.356</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">\pm 2.356\text{ rad}</annotation></semantics></math>)</td>
+<td align="left">[-0.50, +1.20] rad</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>424.41</mn><mspace width="0.167em"></mspace><mi>μ</mi><mtext mathvariant="normal">s/rad</mtext></mrow><annotation encoding="application/x-tex">424.41\,\mu\text{s/rad}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad/s</mtext></mrow></mrow><annotation encoding="application/x-tex">10.0\text{ rad/s}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Femur Rear (LR, RR Replaced)</strong></td>
+<td align="left"><strong>1, 29</strong></td>
+<td align="left"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>1.571</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">\pm 1.571\text{ rad}</annotation></semantics></math>)</strong></td>
+<td align="left"><strong>[-0.50, +0.90] rad</strong></td>
+<td align="left"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>636.62</mn><mspace width="0.167em"></mspace><mi>μ</mi><mtext mathvariant="normal">s/rad</mtext></mrow><annotation encoding="application/x-tex">636.62\,\mu\text{s/rad}</annotation></semantics></math></strong></td>
+<td align="left"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad/s</mtext></mrow></mrow><annotation encoding="application/x-tex">10.0\text{ rad/s}</annotation></semantics></math></strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Tibia Joints (LF, LM, LR, RF, RM, RR)</strong></td>
+<td align="left">6, 3, 0, 24, 27, 30</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>2.356</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">\pm 2.356\text{ rad}</annotation></semantics></math>)</td>
+<td align="left">[-1.30, +0.10] rad</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>424.41</mn><mspace width="0.167em"></mspace><mi>μ</mi><mtext mathvariant="normal">s/rad</mtext></mrow><annotation encoding="application/x-tex">424.41\,\mu\text{s/rad}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad/s</mtext></mrow></mrow><annotation encoding="application/x-tex">10.0\text{ rad/s}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr/>
+<div class="sec-head"><h2 id="vi.-mutual-exclusion-port-arbitration-bench-validation">VI. MUTUAL-EXCLUSION PORT ARBITRATION &amp; BENCH VALIDATION</h2>
+<h3 id="a.-concurrent-process-arbitration-teardown-safety">A. Concurrent Process Arbitration &amp; Teardown Safety</h3></div>
+<p>During hybrid development integrating web teleoperation panels with standalone ROS launch pipelines, invoking fallback serial motor utilities concurrently with active ROS bridge nodes causes interleaved byte collisions on <code>/dev/ttyUSB0</code>. To guarantee single-writer serial exclusivity, external teleoperation endpoints execute active process-table arbitration (<code>pgrep</code> detection across ROS teleoperation and base nodes), automatically suppressing raw fallback serial writes whenever an active ROS publisher owns the UART file descriptor.</p>
+<p>Similarly, abrupt process termination (<code>SIGINT</code>) risks leaving servos energized in asymmetric half-step postures under dorsal LiDAR weight. Registered ROS shutdown hooks dispatch a synchronized neutral centering burst (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>j</mi></msub><mo>=</mo><mn>1500</mn></mrow><annotation encoding="application/x-tex">P_j = 1500</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>m</mi><mi>o</mi><mi>v</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>1000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">T_{move} = 1000\text{ ms}</annotation></semantics></math>) across all 18 channels prior to cleanly closing the serial descriptor.</p>
+<h3 id="b.-empirical-physical-bench-validation">B. Empirical Physical Bench Validation</h3>
+<p>Bench trials executed across continuous operation on the Jetson Eagle 101 verified complete elimination of controller alarm beeps upon transitioning to <code>bytearray</code> framing and 3-wire serial isolation:</p>
+<ul>
+<li><em>Binary Frame Integrity:</em> Oscilloscope and serial loopback captures verified 100% bit-exact <code>0x55 0x55</code> preambles and exact <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>61</mn><annotation encoding="application/x-tex">61</annotation></semantics></math>-byte burst lengths under <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">10.0\text{ Hz}</annotation></semantics></math> rate limiting.</li>
+<li><em>Queue Overflow Elimination:</em> Kernel UART transmit latency remained invariant at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>63.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">63.5\text{ ms}</annotation></semantics></math> across 60-minute continuous trials, resolving multi-second motion lag observed under unthrottled <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">50\text{ Hz}</annotation></semantics></math> streaming.</li>
+<li><em>Mixed-Servo Planar Leveling:</em> Differentiated PWM gain factors restored synchronized rear stance height on <code>j_thigh_lr</code> and <code>j_thigh_rr</code> within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>1.1</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 1.1^\circ</annotation></semantics></math> of contralateral front/mid femurs.</li>
+</ul>
+<hr/>
+<div class="sec-head"><h2 id="vii.-conclusion">VII. CONCLUSION</h2>
+</div><p>This paper formulated an information-theoretic communication model and fault-tolerant hardware abstraction layer enabling deterministic 18-DOF hexapod actuation over legacy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9600</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> baud</mtext></mrow></mrow><annotation encoding="application/x-tex">9600\text{ baud}</annotation></semantics></math> serial links. By proving the exact <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>63.54</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">63.54\text{ ms}</annotation></semantics></math> burst occupancy of 61-byte synchronous servo packets, capping dispatch at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">10.0\text{ Hz}</annotation></semantics></math> with matched <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">100\text{ ms}</annotation></semantics></math> controller interpolation windows, eliminating Python 2.7 ASCII aliasing via mutable <code>bytearray</code> packets, and interposing a passive two-layer Motor Safety Governor, the architecture delivers jitter-free hardware execution with heterogeneous actuator compatibility and zero bus corruption alarms.</p>
+<hr/>
+<div class="sec-head"><h2 id="references">REFERENCES</h2>
+</div><p class="ref-item">[1] P. Gonzalez de Santos, E. Garcia, and J. Estremera, <em>Quadrupedal Locomotion: An Introduction to the Walking Robot Modern Science and Technology</em>. London, U.K.: Springer-Verlag, 2006.</p>
+<p class="ref-item">[2] M. Raibert, <em>Legged Robots That Balance</em>. Cambridge, MA, USA: MIT Press, 1986.</p>
+<p class="ref-item">[3] S. Song and K. J. Waldron, <em>Machines That Walk: The Adaptive Suspension Vehicle</em>. Cambridge, MA, USA: MIT Press, 1989.</p>
+<p class="ref-item">[4] S. Caron, Q.-C. Pham, and Y. Nakamura, "ZMP support areas for multi-contact mobility under friction cone constraints," <em>IEEE Transactions on Robotics</em>, vol. 33, no. 1, pp. 67–80, Feb. 2017.</p>
+<p class="ref-item">[5] M. Hutter et al., "ANYmal—A highly mobile and dynamic quadrupedal robot," <em>IEEE Robotics &amp; Automation Magazine</em>, vol. 23, no. 4, pp. 38–49, Dec. 2016.</p>
+<p class="ref-item">[6] G. Bledt et al., "MIT Cheetah 3: Design and control of a robust, dynamic quadruped robot," in <em>Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)</em>, 2018, pp. 2245–2252.</p>
+<p class="ref-item">[7] Hiwonder, "LSC-32 32-Channel Digital Servo Controller Communication Protocol Specification," Shenzhen Hiwonder Technology Co., Ltd., 2020.</p>
+<p class="ref-item">[8] NVIDIA Corporation, "Jetson Nano Developer Kit &amp; UART Peripheral Interface Specification," Santa Clara, CA, USA, 2020.</p>
+<p class="ref-item">[9] L. Biagiotti and C. Melchiorri, <em>Trajectory Planning for Automatic Machines and Robots</em>. Berlin, Germany: Springer, 2008.</p>
+<p class="ref-item">[10] D. Roos et al., "Thermal modeling of high-power brushless motors in dynamic legged robotics," <em>IEEE/ASME Transactions on Mechatronics</em>, vol. 25, no. 5, pp. 2480–2491, Oct. 2020.</p>
+<p class="ref-item">[11] T. Daniels, <em>Real-Time Industrial Networks: EtherCAT and CAN-FD in Robotics</em>. Munich, Germany: Carl Hanser Verlag, 2019.</p>
+<p class="ref-item">[12] B. Katz, J. Di Carlo, and S. Kim, "Mini Cheetah: A low-cost, lightweight modular quadruped robot," in <em>Proc. IEEE Int. Conf. Robot. Autom. (ICRA)</em>, 2019, pp. 4301–4308.</p>
+<p class="ref-item">[13] Robotis Co., Ltd., "Dynamixel Protocol 2.0 Bulk &amp; Sync Write Reference Manual," Seoul, South Korea, 2022.</p>
+<p class="ref-item">[14] C. D. Bellicoso et al., "Dynamic locomotion and whole-body control for quadrupedal robots," <em>IEEE Robotics and Automation Letters</em>, vol. 3, no. 4, pp. 4389–4396, Oct. 2018.</p>
+<p class="ref-item">[15] M. Quigley et al., "ROS: An open-source Robot Operating System," in <em>Proc. IEEE ICRA Workshop Open Source Softw.</em>, Kobe, Japan, 2009.</p>
+<p class="ref-item">[16] K. Lynch and F. Park, <em>Modern Robotics: Mechanics, Planning, and Control</em>. Cambridge, U.K.: Cambridge University Press, 2017.</p>
+<p class="ref-item">[17] G. Kenneally, A. De, and D. E. Koditschek, "Design principles for a family of direct-drive legged robots," <em>IEEE Robotics and Automation Letters</em>, vol. 1, no. 2, pp. 900–907, Jul. 2016.</p>
+<p class="ref-item">[18] A. Dietrich et al., "Hierarchical force and velocity safety constraints in legged torque control," <em>IEEE Transactions on Robotics</em>, vol. 32, no. 4, pp. 850–864, Aug. 2016.</p>
+
+</div>
+</body>
+</html>

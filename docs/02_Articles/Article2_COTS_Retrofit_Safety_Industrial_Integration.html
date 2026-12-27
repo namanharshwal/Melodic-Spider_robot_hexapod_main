@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Article 2: Retrofitting Mixed COTS Servomotors into Closed-Loop Industrial Collaborators</title>
+<style>
+  @page {
+    size: letter;
+    margin-top: 0.55in;
+    margin-bottom: 0.55in;
+    margin-left: 0.50in;
+    margin-right: 0.50in;
+    @top-left {
+      content: "EMBEDDED ROBOTICS & INDUSTRIAL AUTOMATION FEATURE. 2026";
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 7.5pt;
+      font-style: italic;
+      color: #333;
+    }
+    @top-right {
+      content: "SAIN & MALLIK: RETROFITTING COTS SERVOS WITH UART GUARDS & OPC-UA WORKFLOWS";
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 7.5pt;
+      color: #333;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 8.5pt;
+    }
+  }
+  body {
+    font-family: 'Times New Roman', 'DejaVu Serif', Times, serif;
+    font-size: 10pt;
+    line-height: 1.18;
+    color: #000;
+    margin: 0; padding: 0;
+  }
+  .banner { width: 100%; margin-bottom: 10pt; text-align: center; }
+  .banner h1 {
+    font-size: 18.5pt;
+    font-weight: normal;
+    text-align: center;
+    margin: 0 0 8pt 0;
+    line-height: 1.16;
+    letter-spacing: -0.2px;
+  }
+  .banner p { margin: 3pt 0; text-align: center; }
+  .banner .abstract-box {
+    margin: 10pt 0.25in 10pt 0.25in;
+    font-size: 8.8pt;
+    line-height: 1.22;
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+  .banner .abstract-box p { text-align: justify; margin: 4pt 0; }
+  .banner hr { border: 0; border-top: 0.5pt solid #888; margin: 8pt 0; }
+  .banner .table-span { margin: 8pt 0; text-align: left; }
+
+  .columns {
+    column-count: 2;
+    column-gap: 0.22in;
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    font-size: 10pt;
+    line-height: 1.18;
+    overflow-wrap: break-word;
+  }
+  .sec-head {
+    display: block;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+  }
+  .columns h2 {
+    display: block;
+    font-size: 10pt;
+    font-variant: small-caps;
+    text-align: center;
+    margin: 11pt 0 4pt 0;
+    font-weight: bold;
+    break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .columns h3 {
+    display: block;
+    font-size: 10pt;
+    font-style: italic;
+    font-weight: normal;
+    margin: 8pt 0 3pt 0;
+    break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .columns h4 {
+    display: block;
+    font-size: 9.5pt;
+    font-weight: bold;
+    margin: 6pt 0 2pt 0;
+    break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .columns hr { display: none; }
+  .columns p {
+    margin: 0 0 5pt 0;
+    text-indent: 1.2em;
+    orphans: 3;
+    widows: 3;
+  }
+  .columns p.ref-item {
+    text-indent: -1.4em;
+    padding-left: 1.4em;
+    margin: 0 0 3.5pt 0;
+    font-size: 8.6pt;
+    line-height: 1.15;
+    text-align: justify;
+  }
+  code {
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 8.1pt;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .table-span {
+    column-span: all;
+    -webkit-column-span: all;
+    width: 100%;
+    margin: 9pt 0 8pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    clear: both;
+  }
+  .figure-span {
+    column-span: all;
+    -webkit-column-span: all;
+    width: 100%;
+    margin: 8pt 0 9pt 0;
+    text-align: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    clear: both;
+  }
+  .figure-span figure {
+    margin: 0 auto;
+    padding: 0;
+    width: 100%;
+    text-align: center;
+  }
+  .figure-span img {
+    max-width: 96%;
+    max-height: 3.15in;
+    height: auto;
+    width: auto;
+    border: 0.4pt solid #ccc;
+    padding: 2pt;
+    background: #fff;
+  }
+  .figure-span figcaption {
+    font-size: 8.4pt;
+    color: #111;
+    margin-top: 4pt;
+    text-align: center;
+    font-style: italic;
+  }
+  .styled-table {
+    width: 100% !important;
+    border-collapse: collapse;
+    margin: 0 auto;
+    font-size: 8.2pt;
+    line-height: 1.20;
+    table-layout: auto;
+  }
+  .styled-table caption {
+    font-size: 8.5pt;
+    font-weight: bold;
+    font-variant: small-caps;
+    margin-bottom: 5pt;
+    text-align: center;
+    caption-side: top;
+    letter-spacing: 0.3px;
+  }
+  .styled-table th, .styled-table td {
+    border-top: 0.5pt solid #333;
+    border-bottom: 0.5pt solid #333;
+    padding: 3.5pt 5pt;
+    text-align: left;
+    word-break: normal;
+    overflow-wrap: break-word;
+    vertical-align: top;
+  }
+  .styled-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    border-top: 1.2pt solid #000;
+    border-bottom: 1.2pt solid #000;
+  }
+  p > math[display="block"], .math.display, div.math.display, span.math.display {
+    display: block !important;
+    max-width: 100% !important;
+    margin: 5pt 0 !important;
+    text-align: center !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    font-size: 8.9pt;
+  }
+  ol, ul { margin: 4pt 0 6pt 0; padding-left: 1.4em; }
+  li { margin-bottom: 3pt; text-align: justify; text-indent: 0; }
+  
+  mtable.ml-bmatrix {
+    display: inline-table;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 3pt 1pt;
+    padding: 2pt 4pt;
+    border-left: 1pt solid #000;
+    border-right: 1pt solid #000;
+    background:
+      linear-gradient(#000, #000) top left / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) bottom left / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) top right / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) bottom right / 3.5pt 1pt no-repeat;
+  }
+  mtable.ml-bmatrix mtd { padding: 0.5pt 3pt; text-align: center; }
+
+  mtable.ml-cases {
+    display: inline-table;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 3pt 2pt;
+    padding: 2pt 2pt 2pt 9pt;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 100' preserveAspectRatio='none'><path d='M10 1 C5 1 5 6 5 18 L5 42 C5 48 2 50 1 50 C2 50 5 52 5 58 L5 82 C5 94 5 99 10 99' fill='none' stroke='%23000' stroke-width='2.1' vector-effect='non-scaling-stroke'/></svg>");
+    background-size: 7pt 100%;
+    background-repeat: no-repeat;
+    background-position: left center;
+  }
+  mtable.ml-cases mtd { padding: 0.5pt 3pt; text-align: left; }
+
+</style>
+</head>
+<body>
+<div class="banner">
+<h1 id="retrofitting-mixed-cots-servomotors-into-closed-loop-industrial-collaborators-from-wiper-taps-and-9600-baud-guards-to-opc-ua-workflows">Retrofitting Mixed COTS Servomotors into Closed-Loop Industrial Collaborators: From Wiper Taps and 9600-Baud Guards to OPC-UA Workflows</h1>
+<p><strong>Naman Sain</strong> and <strong>Souvik Mallik</strong><br/>
+<em>Robotics and Autonomous Systems Laboratory, Department of Computer Science &amp; Engineering</em><br/>
+<em>NIMS Institute of Engineering and Technology, NIMS University Rajasthan, Jaipur, India</em></p>
+<hr/>
+<p><strong><em>Overview</em></strong>—<strong>Transitioning a commodity 18-DOF hexapod from hobbyist open-loop actuators to an industrial cyber-physical node demands deterministic feedback, fault-tolerant serial bridging, and secure automation integration. Rather than discarding affordable servos for multi-thousand-dollar fieldbus drives, this engineering blueprint explains how four targeted hardware-software upgrades bridge the industrial gap: (1) tapping internal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> k</mtext></mrow><mi>Ω</mi></mrow><annotation encoding="application/x-tex">10\text{ k}\Omega</annotation></semantics></math> servo potentiometers through a <code>TCA9548A</code> + six <code>ADS1115</code> 16-bit I2C matrix with second-order polynomial calibration and sub-40 ms stall reflexes; (2) taming <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9600</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> baud</mtext></mrow></mrow><annotation encoding="application/x-tex">9600\text{ baud}</annotation></semantics></math> UART packet saturation via <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">10.0\text{ Hz}</annotation></semantics></math> 61-byte <code>bytearray</code> pacing and Python 2/3 compatibility; (3) protecting repaired mixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math>/<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> joints behind a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">50\text{ Hz}</annotation></semantics></math> passive slew governor and quintic Hermite filtering; and (4) uniting JWT web diagnostics, process-table serial mutex locks, pin-fenced OPC-UA <code>[20, 30]</code> PLC registers, and visual workflow automation.</strong></p>
+<p><strong><em>Key Topics</em></strong>—<strong>Hardware retrofitting, I2C multiplexing, UART pacing, Python 2/3 serialization, Safety Governor, OPC-UA PLC bridging.</strong></p>
+<hr/>
+
+</div>
+<div class="columns">
+<div class="sec-head"><h2 id="i.-introduction">I. INTRODUCTION</h2>
+</div><p>Every low-cost legged robotics team eventually hits the "open-loop wall." Commodity digital PWM servos provide generous stall torque (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.96</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> N</mtext></mrow><mo>⋅</mo><mtext mathvariant="normal">m</mtext></mrow><annotation encoding="application/x-tex">1.96\text{ N}\cdot\text{m}</annotation></semantics></math>) at fraction-of-a-percent cost relative to closed-loop industrial drives, yet reveal nothing back to the computer. A caught leg keeps drawing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">2.5\text{ A}</annotation></semantics></math> until gears melt. Meanwhile, connecting a mixed bag of legacy ROS Melodic scripts, field-replaced <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> repair servos alongside stock <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math> units, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9600</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> baud</mtext></mrow></mrow><annotation encoding="application/x-tex">9600\text{ baud}</annotation></semantics></math> serial controllers, and external enterprise Siemens PLC tools quickly invites serial collisions and silent protocol crashes.</p>
+<p>Rather than rewriting everything on custom PCBs, we designed modular, reproducible engineering layers around stock off-the-shelf components (<code>TCA9548A</code>, <code>ADS1115</code>, <code>Hiwonder LSC-32</code>) and verified software guards (Table I).</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE I: RETROFIT HARDWARE, PROTOCOL FIXES, AND SUPERVISORY INTERLOCK SUMMARY</caption>
+<thead>
+<tr class="header">
+<th align="left">Engineering Barrier</th>
+<th align="left">Legacy / Naive Pitfall</th>
+<th align="left">Deployed Hardware / Software Fix</th>
+<th align="left">Verified Metric</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>18-Joint Feedback &amp; I2C Clash</strong></td>
+<td align="left">Single-bus address cap (<code>0x48–0x4B</code>), blind PWM</td>
+<td align="left"><strong><code>TCA9548A</code> (<code>0x70</code>) + 6x <code>ADS1115</code> + 2nd OLS</strong></td>
+<td align="left"><strong>20.0 Hz (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>42.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">42.5\text{ ms}</annotation></semantics></math>), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>0.14</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 0.14^\circ</annotation></semantics></math></strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Legacy ROS UART Alarms</strong></td>
+<td align="left">Python 2.7 <code>bytes</code> expands <code>215 B</code>; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">50\text{ Hz}</annotation></semantics></math> FIFO choke</td>
+<td align="left"><strong><code>bytearray</code> (<code>61 B</code>) @ <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">10.0\text{ Hz}</annotation></semantics></math>, 3-Wire No-+5V</strong></td>
+<td align="left"><strong>63.54% Bus Equilibrium, Zero Beeps</strong></td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Startup Jerk &amp; Mixed Repairs</strong></td>
+<td align="left">Instantaneous steps; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math> gain sags <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> rear hips</td>
+<td align="left"><strong>Hermite <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mn>5</mn></msub><annotation encoding="application/x-tex">s_5</annotation></semantics></math> + IIR + Mixed Governor (<code>0.20 rad/tk</code>)</strong></td>
+<td align="left"><strong>-21.1 dB @ 10 Hz, Level Stance</strong></td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Factory PLC &amp; Serial Races</strong></td>
+<td align="left">Direct web serial collision; raw GPIO hazard</td>
+<td align="left"><strong><code>pgrep</code> Mutex + OPC-UA Fence (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>≤</mo><mi>p</mi><mo>≤</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">20\le p \le 30</annotation></semantics></math>)</strong></td>
+<td align="left"><strong>Siemens PLCSIM Ready (<code>3.03 GiB</code>)</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr/>
+<div class="sec-head"><h2 id="ii.-multiplexed-16-bit-acquisition-without-bus-collisions">II. MULTIPLEXED 16-BIT ACQUISITION WITHOUT BUS COLLISIONS</h2>
+</div><p>Internal servo control PCBs already contain a linear rotary potentiometer voltage tracking horn position cleanly across <code>[0.080 V, 3.013 V]</code>. Soldering a thin 30 AWG wire directly onto the center wiper pad and routing it through a 1 mm milled notch preserves mechanical envelopes while yielding live position potential. Isolating a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.60</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">6.60\text{ V}</annotation></semantics></math> high-current buck bus for servo motors from a clean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">5.0\text{ V}</annotation></semantics></math> compute/ADC rail joined at a single star ground keeps analog ripple below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.5</mn><msub><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mV</mtext></mrow><mtext mathvariant="normal">pp</mtext></msub></mrow><annotation encoding="application/x-tex">2.5\text{ mV}_{\text{pp}}</annotation></semantics></math>.</p>
+<p>To read all 18 taps without I2C address collisions or trace capacitance bloat (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>400</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> pF</mtext></mrow></mrow><annotation encoding="application/x-tex">&gt;400\text{ pF}</annotation></semantics></math>), a <code>TCA9548A</code> 8-channel multiplexer (<code>0x70</code>) feeds six identical <code>ADS1115</code> modules (<code>0x48</code>) assigned individually to channels <code>0, 1, 2, 5, 6, 7</code> (Coxa=<code>AIN0</code>, Femur=<code>AIN1</code>, Tibia=<code>AIN2</code>). Sampling at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>860</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> SPS</mtext></mrow></mrow><annotation encoding="application/x-tex">860\text{ SPS}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>4.096</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> V</mtext></mrow></mrow><annotation encoding="application/x-tex">\pm 4.096\text{ V}</annotation></semantics></math> FSR = <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>125.0</mn><mspace width="0.167em"></mspace><mi>μ</mi><mtext mathvariant="normal">V/count</mtext></mrow><annotation encoding="application/x-tex">125.0\,\mu\text{V/count}</annotation></semantics></math>) sweeps all 6 legs cleanly inside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>42.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">42.5\text{ ms}</annotation></semantics></math>, sustaining <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">20.0\text{ Hz}</annotation></semantics></math> closed-loop telemetry and overlaying real hardware angles onto Gazebo simulation controllers via <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="script"><mi>𝒬</mi></mstyle><mrow><mi>z</mi><mi>e</mi><mi>r</mi><mi>o</mi></mrow></msub><mo>⊲</mo><msub><mstyle mathvariant="script"><mi>𝒬</mi></mstyle><mrow><mi>s</mi><mi>i</mi><mi>m</mi></mrow></msub><mo>⊲</mo><msub><mstyle mathvariant="script"><mi>𝒬</mi></mstyle><mrow><mi>p</mi><mi>h</mi><mi>y</mi><mi>s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathcal{Q}_{zero} \triangleleft \mathcal{Q}_{sim} \triangleleft \mathcal{Q}_{phys}</annotation></semantics></math>. Second-order polynomial curves (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>≥</mo><mn>0.9989</mn></mrow><annotation encoding="application/x-tex">R^2 \ge 0.9989</annotation></semantics></math>) reduce error to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>0.14</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 0.14^\circ</annotation></semantics></math>, while tracking lags <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>q</mi><mi>i</mi></msub><mo>≥</mo><mn>0.120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">\Delta q_i \ge 0.120\text{ rad}</annotation></semantics></math> cut stall currents from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.48</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">2.48\text{ A}</annotation></semantics></math> down to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.11</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> A</mtext></mrow></mrow><annotation encoding="application/x-tex">0.11\text{ A}</annotation></semantics></math> in under <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">40\text{ ms}</annotation></semantics></math> (Fig. 1).</p>
+<div class="figure">
+<img alt="Fig. 1. Polynomial potentiometer calibration accuracy (MAE 0.071 deg) and sub-40 ms obstacle stall reflex protection response." src="../figures/fig4_proprioceptive_i2c_calibration.png"/>
+<p class="caption">Fig. 1. Polynomial potentiometer calibration accuracy (MAE 0.071 deg) and sub-40 ms obstacle stall reflex protection response.</p>
+</div>
+<hr/>
+<div class="sec-head"><h2 id="iii.-taming-9600-baud-bottlenecks-mixed-actuators">III. TAMING 9600-BAUD BOTTLENECKS &amp; MIXED ACTUATORS</h2>
+</div><p>A surprising silent failure on older ROS Melodic (Python 2.7) hosts occurs in binary UART bridges: calling <code>bytes([0x55, 0x55, ...])</code> returns ASCII text <code>"[85, 85, ...]"</code> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>215</mn></mrow><annotation encoding="application/x-tex">&gt;215</annotation></semantics></math> characters) rather than raw binary bytes, triggering continuous STM32 frame error beeps on the LSC-32 board. Switching strictly to <code>bytearray</code> restores deterministic 61-byte synchronous frames (<code>-71.6%</code> overhead).</p>
+<p>Even with binary encoding, bandwidth arithmetic sets a hard speed limit. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9600</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> bps</mtext></mrow></mrow><annotation encoding="application/x-tex">9600\text{ bps}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>960.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> B/s</mtext></mrow></mrow><annotation encoding="application/x-tex">960.0\text{ B/s}</annotation></semantics></math>), sending 61 bytes consumes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>63.54</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">63.54\text{ ms}</annotation></semantics></math> of unbroken wire time—imposing an unyielding <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15.738</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">15.738\text{ Hz}</annotation></semantics></math> Nyquist ceiling</strong> (Fig. 2a). Forwarding <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">50.0\text{ Hz}</annotation></semantics></math> gait messages floods kernel TX FIFOs at <strong>317.7% utilization</strong>. Enforcing a deterministic <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">10.0\text{ Hz}</annotation></semantics></math> rate limiter (<code>63.54%</code> occupancy, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>36.46</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">36.46\text{ ms}</annotation></semantics></math> guard slack) matched exactly to <code>move_time = 100 ms</code> eliminates stutter. Meanwhile, severing the USB-TTL <code>+5V</code> VCC conductor removes phantom low-voltage board alarms when the main 12 V LiPo breaker opens.</p>
+<p>Above the wire, a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">50.0\text{ Hz}</annotation></semantics></math> <strong>Passive Motor Safety Governor</strong> safeguards mixed field hardware: replaced <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math> rear femurs (<code>j_thigh_lr</code>, <code>j_thigh_rr</code>) apply tighter <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mo>−</mo><mn>0.5</mn><mo>,</mo><mo>+</mo><mn>0.9</mn><mo form="postfix" stretchy="false">]</mo><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad</mtext></mrow></mrow><annotation encoding="application/x-tex">[-0.5, +0.9]\text{ rad}</annotation></semantics></math> clamps and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>636.62</mn><mspace width="0.167em"></mspace><mi>μ</mi><mtext mathvariant="normal">s/rad</mtext></mrow><annotation encoding="application/x-tex">636.62\,\mu\text{s/rad}</annotation></semantics></math> gain (<code>1.5708</code> divisor vs. <code>2.3562</code> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math> units), preventing rear chassis sag, while a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> rad/tick</mtext></mrow></mrow><annotation encoding="application/x-tex">0.20\text{ rad/tick}</annotation></semantics></math> slew filter breaks accidental step jumps into smooth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">20\text{ ms}</annotation></semantics></math> increments. Pairing Quintic Hermite <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>5</mn></msub><mo form="prefix" stretchy="false">(</mo><mi>τ</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s_5(\tau)</annotation></semantics></math> lifts with cascaded IIR filtering (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>v</mi></msub><mo>=</mo><mn>0.100</mn></mrow><annotation encoding="application/x-tex">\alpha_v=0.100</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>q</mi></msub><mo>=</mo><mn>0.500</mn></mrow><annotation encoding="application/x-tex">\alpha_q=0.500</annotation></semantics></math>) eliminates boundary shocks and cuts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">10\text{ Hz}</annotation></semantics></math> structural wobble by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>21</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> dB</mtext></mrow></mrow><annotation encoding="application/x-tex">&gt;21\text{ dB}</annotation></semantics></math> (Fig. 2b–c).</p>
+<div class="figure">
+<img alt="Fig. 2. 9600-baud bus utilization saturation curve, Hermite S5 zero-boundary acceleration profile, and cascaded IIR attenuation." src="../figures/fig5_uart_bandwidth_hermite_filters.png"/>
+<p class="caption">Fig. 2. 9600-baud bus utilization saturation curve, Hermite S5 zero-boundary acceleration profile, and cascaded IIR attenuation.</p>
+</div>
+<hr/>
+<div class="sec-head"><h2 id="iv.-factory-floor-readiness-opc-ua-guards-swarmy-dags">IV. FACTORY FLOOR READINESS: OPC-UA GUARDS &amp; SWARMY DAGS</h2>
+</div><p>Industrial integration runs natively on the Jetson inside <code>3.03 GiB</code> RAM alongside SLAM (Fig. 3, Table II):</p>
+<ul>
+<li><strong>Express Web Portal &amp; <code>pgrep</code> Mutex (<code>port 3001</code>):</strong> Restores stripped <code>systemd</code> POSIX paths, guards endpoints with 10-round <code>bcrypt</code> + <code>HS256</code> JWT tokens, serves on-demand <code>.pgm -&gt; .png</code> map renders and 44.1 kHz <code>ffmpeg</code> TTS prompts, and executes <code>pgrep</code> checks across active ROS drivers (<code>web_teleop_bridge</code>, <code>spider_base_node</code>) so emergency web buttons never collide over <code>/dev/ttyUSB0</code>.</li>
+<li><strong>Pin-Fenced <code>SpiderAMR</code> OPC-UA Server (<code>port 4840</code>):</strong> Syncs read-only telemetry (<code>PositionX</code>, <code>PositionY</code>, <code>Status</code>, <code>TaskProgress</code>) directly to Siemens PLCSIM clients while gating writable edge-cleared triggers (<code>TriggerMove</code>, <code>TriggerTask</code>, <code>TriggerIO</code>) and silently dropping unsafe GPIO writes outside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>≤</mo><mtext mathvariant="normal">IOPin</mtext><mo>≤</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">20 \le \text{IOPin} \le 30</annotation></semantics></math>.</li>
+<li><strong><code>Swarmy Studio</code> DAG Workflows:</strong> Operators wire <code>START_FLOW</code>, <code>go_to_place</code>, <code>wait_time</code>, <code>LocationAck</code>, <code>ConveyorUnlock</code>, and <code>announce</code> blocks with explicit <code>success</code>/<code>failure</code> branching without modifying Python launch files.</li>
+</ul>
+<div class="figure">
+<img alt="Fig. 3. End-to-end SpiderAMR OPC-UA bridge, pgrep serial mutex guard, and Swarmy Studio DAG workflow execution pipeline." src="../figures/fig7_opcua_swarmy_supervisor.png"/>
+<p class="caption">Fig. 3. End-to-end SpiderAMR OPC-UA bridge, pgrep serial mutex guard, and Swarmy Studio DAG workflow execution pipeline.</p>
+</div>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE II: SUPERVISORY PORTS, AUTHENTICATION MECHANISMS, AND CONCURRENCY LOCKS</caption>
+<thead>
+<tr class="header">
+<th align="left">Component</th>
+<th align="center">Network / Port</th>
+<th align="left">Authentication &amp; Safety Gate</th>
+<th align="left">Downstream Function</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Express Supervisor</strong></td>
+<td align="center">TCP <code>3001</code></td>
+<td align="left">10-round <code>bcrypt</code> + 24h <code>JWT</code>, <code>pgrep</code> Lock</td>
+<td align="left">Web SPA, Telemetry, Safe Fallback</td>
+</tr>
+<tr class="even">
+<td align="left"><strong><code>SpiderAMR</code> OPC-UA</strong></td>
+<td align="center">TCP <code>4840</code></td>
+<td align="left">Read-Only Pose/Status + Fence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mn>20</mn><mo>,</mo><mn>30</mn><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[20, 30]</annotation></semantics></math></td>
+<td align="left">Siemens PLCSIM Navigation &amp; IO</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong><code>Swarmy Studio</code> Engine</strong></td>
+<td align="center">REST -&gt; JSON DAG</td>
+<td align="left">Typed Edge <code>success</code>/<code>failure</code> Routing</td>
+<td align="left">Autonomous Conveyor / Voice Flows</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr/>
+<div class="sec-head"><h2 id="v.-conclusion">V. CONCLUSION</h2>
+</div><p>By pairing clean 16-bit potentiometer multiplexing with strict <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">10.0\text{ Hz}</annotation></semantics></math> binary UART pacing, mixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math>/<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math> safety governors, Hermite/IIR motion conditioning, and pin-fenced OPC-UA orchestration, open-loop commodity robotics transforms smoothly into reliable, factory-compliant autonomy.</p>
+<hr/>
+<div class="sec-head"><h2 id="references">REFERENCES</h2>
+</div><p class="ref-item">[1] Hiwonder, "LSC-32 32-Channel Digital Servo Controller Communication Manual," Shenzhen, China, 2020.</p>
+<p class="ref-item">[2] Texas Instruments, "ADS1115 16-Bit ADC &amp; TCA9548A I2C Multiplexer Datasheets," Dallas, TX, 2019.</p>
+<p class="ref-item">[3] NXP Semiconductors, "UM10204: I2C-Bus Fast-Mode Capacitance &amp; Multiplexing," 2021.</p>
+<p class="ref-item">[4] OPC Foundation, <em>OPC Unified Architecture Specification (IEC 62541)</em>, Scottsdale, AZ, 2020.</p>
+<p class="ref-item">[5] P. Priller et al., "Bridging OPC UA and ROS for smart factory mobile robotics," in <em>Proc. IEEE ETFA</em>, 2020.</p>
+<p class="ref-item">[6] H. Haskamp et al., "Modular middleware connecting PLCs and AGVs over OPC-UA," <em>IEEE Trans. Ind. Informatics</em>, vol. 16, no. 4, 2020.</p>
+<p class="ref-item">[7] L. Biagiotti and C. Melchiorri, <em>Trajectory Planning for Automatic Machines and Robots</em>. Springer, 2008.</p>
+<p class="ref-item">[8] A. V. Oppenheim and R. W. Schafer, <em>Discrete-Time Signal Processing</em>, 3rd ed. Prentice Hall, 2009.</p>
+<p class="ref-item">[9] M. Jones et al., "JSON Web Token (JWT)," IETF RFC 7519, May 2015.</p>
+<p class="ref-item">[10] D. Harel, "Statecharts: A visual formalism for complex systems," <em>Sci. Comput. Program.</em>, vol. 8, no. 3, 1987.</p>
+<p class="ref-item">[11] M. Quigley et al., "ROS: An open-source Robot Operating System," in <em>Proc. IEEE ICRA Workshop</em>, 2009.</p>
+<p class="ref-item">[12] L. Geretti et al., "Formal safety envelopes and I/O partitioning in cyber-physical manipulators," <em>IEEE Trans. HMS</em>, 2022.</p>
+
+</div>
+</body>
+</html>

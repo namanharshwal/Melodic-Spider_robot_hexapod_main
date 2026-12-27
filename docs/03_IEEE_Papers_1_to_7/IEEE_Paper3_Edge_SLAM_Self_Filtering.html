@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IEEE Paper 3: Edge-Centric Volumetric 3D SLAM</title>
+
+<style>
+  @page {
+    size: letter;
+    margin-top: 0.55in;
+    margin-bottom: 0.55in;
+    margin-left: 0.50in;
+    margin-right: 0.50in;
+    @top-left {
+      content: "IEEE/ASME TRANSACTIONS ON MECHATRONICS. PREPRINT VERSION. OCTOBER 2026";
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 7.5pt;
+      font-style: italic;
+      color: #333;
+    }
+    @top-right {
+      content: "SAIN AND MALLIK: EDGE-CENTRIC VOLUMETRIC 3D SLAM FOR AN 18-DOF HEXAPOD";
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 7.5pt;
+      color: #333;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 8.5pt;
+    }
+  }
+
+  body {
+    font-family: 'Times New Roman', 'DejaVu Serif', Times, serif;
+    font-size: 10pt;
+    line-height: 1.18;
+    color: #000;
+    margin: 0; padding: 0;
+  }
+
+  .banner {
+    width: 100%;
+    margin-bottom: 10pt;
+    text-align: center;
+  }
+
+  .banner h1 {
+    font-size: 19.5pt;
+    font-weight: normal;
+    text-align: center;
+    margin: 0 0 8pt 0;
+    line-height: 1.15;
+    letter-spacing: -0.2px;
+  }
+
+  .banner p {
+    margin: 3pt 0;
+    text-align: center;
+  }
+
+  .banner .abstract-box {
+    margin: 10pt 0.25in 10pt 0.25in;
+    font-size: 8.8pt;
+    line-height: 1.22;
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+
+  .banner .abstract-box p {
+    text-align: justify;
+    margin: 4pt 0;
+  }
+
+  .banner hr {
+    border: 0;
+    border-top: 0.5pt solid #888;
+    margin: 8pt 0;
+  }
+
+  .columns {
+    column-count: 2;
+    column-gap: 0.22in;
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    font-size: 10pt;
+    line-height: 1.18;
+    overflow-wrap: break-word;
+  }
+
+  .sec-head {
+    display: block;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+  }
+
+  .columns h2 {
+    display: block;
+    font-size: 10pt;
+    font-variant: small-caps;
+    text-align: center;
+    margin: 11pt 0 4pt 0;
+    font-weight: bold;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns h3 {
+    display: block;
+    font-size: 10pt;
+    font-style: italic;
+    font-weight: normal;
+    margin: 8pt 0 3pt 0;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns h4 {
+    display: block;
+    font-size: 9.5pt;
+    font-weight: bold;
+    margin: 6pt 0 2pt 0;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    break-after: avoid;
+    -webkit-column-break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns hr {
+    display: none;
+  }
+
+  .columns p {
+    margin: 0 0 5pt 0;
+    text-indent: 1.2em;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .columns p.ref-item {
+    text-indent: -1.4em;
+    padding-left: 1.4em;
+    margin: 0 0 3.5pt 0;
+    font-size: 8.6pt;
+    line-height: 1.15;
+    text-align: justify;
+  }
+
+  mtable.ml-bmatrix {
+    display: inline-table;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 3pt 1pt;
+    padding: 2pt 4pt;
+    border-left: 1pt solid #000;
+    border-right: 1pt solid #000;
+    background:
+      linear-gradient(#000, #000) top left / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) bottom left / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) top right / 3.5pt 1pt no-repeat,
+      linear-gradient(#000, #000) bottom right / 3.5pt 1pt no-repeat;
+  }
+
+  mtable.ml-bmatrix mtd {
+    padding: 0.5pt 3pt;
+    text-align: center;
+  }
+
+  mtable.ml-cases {
+    display: inline-table;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 3pt 2pt;
+    padding: 2pt 2pt 2pt 9pt;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 100' preserveAspectRatio='none'><path d='M10 1 C5 1 5 6 5 18 L5 42 C5 48 2 50 1 50 C2 50 5 52 5 58 L5 82 C5 94 5 99 10 99' fill='none' stroke='%23000' stroke-width='2.1' vector-effect='non-scaling-stroke'/></svg>");
+    background-size: 7pt 100%;
+    background-repeat: no-repeat;
+    background-position: left center;
+  }
+
+  mtable.ml-cases mtd {
+    padding: 0.5pt 3pt;
+    text-align: left;
+  }
+
+  .columns p:first-of-type {
+    text-indent: 0;
+  }
+
+  code {
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 8.1pt;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  /* FULL WIDTH SPANNING TABLES */
+  .table-span {
+    column-span: all;
+    -webkit-column-span: all;
+    width: 100%;
+    margin: 9pt 0 8pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    clear: both;
+  }
+
+  .styled-table {
+    width: 100% !important;
+    border-collapse: collapse;
+    margin: 0 auto;
+    font-size: 8.3pt;
+    line-height: 1.20;
+    table-layout: auto;
+  }
+
+  .styled-table caption {
+    font-size: 8.5pt;
+    font-weight: bold;
+    font-variant: small-caps;
+    margin-bottom: 5pt;
+    text-align: center;
+    caption-side: top;
+    letter-spacing: 0.3px;
+  }
+
+  .styled-table th, .styled-table td {
+    border-top: 0.5pt solid #333;
+    border-bottom: 0.5pt solid #333;
+    padding: 3.5pt 5pt;
+    text-align: left;
+    word-break: normal;
+    overflow-wrap: break-word;
+    vertical-align: top;
+  }
+
+  .styled-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    border-top: 1.2pt solid #000;
+    border-bottom: 1.2pt solid #000;
+  }
+
+  p > math[display="block"], .math.display, div.math.display, span.math.display {
+    display: block !important;
+    max-width: 100% !important;
+    margin: 5pt 0 !important;
+    text-align: center !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    font-size: 8.9pt;
+  }
+
+  ol, ul {
+    margin: 4pt 0 6pt 0;
+    padding-left: 1.4em;
+  }
+
+  li {
+    margin-bottom: 3pt;
+    text-align: justify;
+    text-indent: 0;
+  }
+</style>
+
+</head>
+<body>
+<div class="banner">
+  <h1 id="edge-centric-volumetric-3d-slam-and-real-time-cylindrical-self-filter-for-dense-multi-layer-lidar-on-an-18-dof-hexapod-platform">Edge-Centric Volumetric 3D SLAM and Real-Time Cylindrical Self-Filter for Dense Multi-Layer LiDAR on an 18-DOF Hexapod Platform</h1>
+<p><strong>Naman Sain</strong> and <strong>Souvik Mallik</strong><br />
+<em>Robotics and Autonomous Systems Laboratory, Department of Computer Science &amp; Engineering</em><br />
+<em>Email: contact@namansain.com, souvik@robotics-lab.org</em></p>
+<div class="abstract-box">
+<p><strong><em>Abstract</em></strong>—<strong>Integrating multi-layer 3D LiDAR sensors onto articulated multi-legged walking robots provides dense volumetric environmental awareness, yet introduces two acute challenges: (i) self-occlusion artifacts caused by articulated appendages continuously sweeping through the sensor downward field of view, creating phantom obstacle clusters that trap local costmaps in artificial collision states, and (ii) severe computational bottlenecks when running spatial six-degree-of-freedom (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math>) simultaneous localization and mapping (SLAM) alongside dense octree voxel reconstruction on embedded edge computing hardware. This paper presents an edge-centric volumetric 3D perception and SLAM architecture deployed on an 18-degree-of-freedom (18-DOF) hexapod powered by an embedded NVIDIA Jetson Eagle 101 single-board computer carrying an industrial SICK MultiScan 100 16-layer 3D LiDAR (160 m range, 20 Hz rotation, -22.5° to +22.5° vertical field of view). To eliminate spurious point returns from swinging appendages, we design a GPU-accelerated 0.450 m cylindrical self-occlusion filter executing in &lt; 0.8 ms within the sensor driver pipeline, scrubbing 100% of limb returns within the kinematic sweep envelope. To overcome edge CPU and memory exhaustion, we formulate a bifurcated dual-manifold coordinate transform (TF) tree: a planar <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SE(2)</annotation></semantics></math> manifold decouples high-frequency 20 Hz dead-reckoning scan matching and graph SLAM (slam_toolbox) from dynamic body pitch and roll walking oscillations, while a spatial <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math> manifold supplies 6-DOF quaternion transforms to an octree volumetric engine (octomap_server, 0.05 m voxel resolution). Furthermore, a quaternion-based ground plane filter isolates traversable substrates from positive and negative obstacles. A low-latency supervisory teleoperation interface streams point clouds, occupancy grids, and 18-joint telemetry over WebSockets at &lt; 85 ms latency while enforcing a strict 3.1 GB system memory ceiling. Extensive experimental validation in multi-room indoor corridors and uneven outdoor terrains verifies loop-closure translation errors below 0.038 m, zero costmap trapping, and sustained real-time edge execution.</strong></p>
+<p><strong><em>Index Terms</em></strong>—<strong>3D LiDAR SLAM, Volumetric Mapping, Hexapod Robots, Cylindrical Self-Filtering, Dual-Manifold Decoupling, Edge Computing, Robot Operating System.</strong></p>
+
+</div>
+<hr />
+
+</div>
+<div class="columns">
+  <div class="sec-head"><h2 id="i.-introduction">I. INTRODUCTION</h2>
+</div><p>Autonomous mobile robots operating in complex, unstructured, or GPS-denied environments—such as collapsed disaster sites, subterranean tunnels, and industrial facilities—demand rich, three-dimensional (3D) volumetric spatial awareness [1]–[3]. While wheeled and tracked systems are restricted to relatively flat ground, multi-legged walking platforms, particularly six-legged (hexapod) robots, can step over chasms, negotiate steep inclines, and maneuver through disjointed rubble [4], [5].</p>
+<p>To achieve perceptual autonomy, legged robots must construct accurate geometric representations of their surroundings while simultaneously estimating their six-degree-of-freedom (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math>) trajectory [6], [7]. Among spatial exteroceptive sensors, multi-layer 3D LiDARs provide distinct advantages over stereo vision and structured-light RGB-D cameras: they operate independently of ambient illumination, provide millimeter-level ranging accuracy over hundreds of meters, and capture ultra-wide vertical and horizontal fields of view (FOV) [8], [9].</p>
+<p>In our physical platform, an industrial SICK MultiScan 100 16-layer 3D LiDAR (mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg</mtext></mrow></mrow><annotation encoding="application/x-tex">1.20\text{ kg}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>160</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">160\text{ m}</annotation></semantics></math> range, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msup><mn>22.5</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">-22.5^\circ</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><msup><mn>22.5</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">+22.5^\circ</annotation></semantics></math> vertical FOV) is mounted on an elevated dorsal turret above an 18-degree-of-freedom (18-DOF) hexapod chassis. An onboard NVIDIA Jetson Eagle 101 single-board computer (Quad-core ARM Cortex-A57, 128-core Maxwell GPU, 4 GB LPDDR4 memory) serves as the centralized edge computing unit.</p>
+<p>However, deploying dense 3D LiDAR perception onto an articulated hexapod platform introduces two fundamental technical dilemmas that cause standard mobile robot navigation algorithms to fail:</p>
+<h3 id="the-self-occlusion-leg-costmap-enclosure-dilemma">1) The Self-Occlusion "Leg Costmap Enclosure" Dilemma</h3>
+<p>Unlike wheeled vehicles where running gear is shielded beneath the chassis rim, hexapod legs continuously sweep outward and upward through free space during locomotion (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.240</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.240\text{ m}</annotation></semantics></math> reach, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.040</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.040\text{ m}</annotation></semantics></math> swing clearance). Because the LiDAR sensor possesses a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msup><mn>22.5</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">-22.5^\circ</annotation></semantics></math> downward look angle, its lower scan layers continuously strike the moving coxa, femur, and tibia links.</p>
+<p>When uncorrected, standard sensor pipeline software projects these appendage point reflections into the 2D local costmap (<code>costmap_2d</code>) and 3D voxel grid (<code>octomap</code>). The navigation planner interprets these dynamic limb returns as impassable physical obstacles surrounding the robot at a radius of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.15</mn><annotation encoding="application/x-tex">0.15</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.35</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.35\text{ m}</annotation></semantics></math>. Consequently, the local trajectory planner concludes that the robot is physically trapped in an impenetrable obstacle cage, halting navigation with recurrent collision aborts.</p>
+<h3 id="the-embedded-edge-resource-motion-decoupling-dilemma">2) The Embedded Edge Resource &amp; Motion Decoupling Dilemma</h3>
+<p>Running unconstrained <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math> 3D graph SLAM alongside continuous octree voxel insertion on an embedded edge computer with only 4 GB of RAM causes rapid memory saturation and CPU thread thrashing [10], [11]. Furthermore, during physical walking gaits (e.g., tripod or wave gaits), the hexapod body experiences unavoidable cyclic pitch and roll oscillations (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>3.5</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 3.5^\circ</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><msup><mn>6.0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\pm 6.0^\circ</annotation></semantics></math>) at the stride frequency. If these rotational oscillations are directly coupled into 2D laser scan matchers, the horizontal projection of vertical walls experiences periodic perspective foreshortening, inducing severe "accordion" wall splitting and gross trajectory drift.</p>
+<p>To resolve these challenges, this paper presents an end-to-end edge-centric volumetric 3D SLAM architecture. We design a real-time GPU-accelerated <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.450</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.450\text{ m}</annotation></semantics></math> cylindrical self-filter that scrubs all appendage returns in &lt; 0.8 ms. We formulate a bifurcated dual-manifold coordinate transform (TF) tree that isolates planar <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(2)</annotation></semantics></math> odometry and scan matching from 3D <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math> spatial voxelization. Finally, we implement an optimized web-based supervisory dashboard streaming point clouds and telemetry at &lt; 85 ms latency under a strict 3.1 GB memory budget.</p>
+<h3 id="a.-summary-of-key-contributions">A. Summary of Key Contributions</h3>
+<p>The primary contributions of this work are:</p>
+<ul>
+<li><strong>Real-Time Cylindrical Self-Occlusion Filter:</strong> We design and implement an analytical geometric cylindrical bounding filter running within the sensor driver pipeline. The filter eliminates 100% of appendage reflections within the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.450</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.450\text{ m}</annotation></semantics></math> kinematic sweep envelope in &lt; 0.8 ms, completely preventing costmap trapping.</li>
+<li><strong>Bifurcated Dual-Manifold Coordinate Architecture:</strong> We formulate a decoupled spatial transform tree that projects planar locomotion into an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(2)</annotation></semantics></math> manifold for high-frequency (20 Hz) 2D graph SLAM (<code>slam_toolbox</code>), while feeding an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math> manifold with 6-DOF quaternion transforms to an octree engine (<code>octomap_server</code>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.05</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.05\text{ m}</annotation></semantics></math> voxel resolution), eliminating walking tilt distortion.</li>
+<li><strong>Quaternion-Based Ground Substrate Classification:</strong> We derive a spatial plane rejection algorithm that dynamically separates horizontal ground plane hits from positive and negative obstacles across body pitch and roll tilt.</li>
+<li><strong>Resource-Constrained Edge Optimization:</strong> We achieve sustained real-time operation on an NVIDIA Jetson Eagle 101, maintaining total system memory below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.1</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GB</mtext></mrow></mrow><annotation encoding="application/x-tex">3.1\text{ GB}</annotation></semantics></math> (77.5% capacity) with aggregate CPU load under 68.4%.</li>
+<li><strong>Low-Latency Supervisory Teleoperation Suite:</strong> We implement an asynchronous WebSocket streaming bridge delivering point clouds, occupancy grids, and 18-joint state vectors to a remote browser operator at &lt; 85 ms latency.</li>
+</ul>
+<hr/>
+<div class="sec-head"><h2 id="ii.-related-work-architectural-taxonomy">II. RELATED WORK &amp; ARCHITECTURAL TAXONOMY</h2>
+<h3 id="a.-3d-lidar-slam-in-legged-and-mobile-robotics">A. 3D LiDAR SLAM in Legged and Mobile Robotics</h3></div>
+<p>Simultaneous Localization and Mapping using 3D LiDARs has advanced rapidly through point cloud feature matching algorithms such as LOAM (Lidar Odometry and Mapping) [12], LeGO-LOAM [13], and LIO-SAM [14]. These frameworks extract planar and edge geometric features from successive LiDAR sweeps and minimize point-to-plane and point-to-edge Euclidean distances via Levenberg-Marquardt optimization.</p>
+<p>However, feature-based 3D LiDAR SLAM methods are computationally intensive: processing 16-to-64 layer point clouds at 10–20 Hz requires multi-threaded desktop-class x86 processors (e.g., Intel Core i7) and dedicated graphics cards drawing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>65</mn><annotation encoding="application/x-tex">65</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> W</mtext></mrow></mrow><annotation encoding="application/x-tex">120\text{ W}</annotation></semantics></math> of electrical power [15]. On small-to-medium legged robots constrained by 15W thermal design power (TDP) budgets and 4 GB RAM, running full 3D graph optimization results in dropped point cloud frames, delayed scan matching, and catastrophic memory pagination (swap thrashing).</p>
+<h3 id="b.-robot-self-filtering-and-dynamic-artifact-removal">B. Robot Self-Filtering and Dynamic Artifact Removal</h3>
+<p>In articulated manipulators and humanoid robots, sensor self-occlusion is traditionally resolved using Unified Robot Description Format (URDF) mesh raycasting [16], [17]. For each point in the acquired point cloud, the algorithm tests for geometric intersection against the 3D meshes of all robot links transformed by forward kinematics.</p>
+<p>While URDF mesh filtering achieves high boundary precision, it is computationally prohibitive on embedded hardware: raycasting tens of thousands of points against 18 multi-joint CAD meshes requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>45</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">45\text{ ms}</annotation></semantics></math> per frame on an ARM processor, consuming over 80% of available frame budgets. In contrast, evaluating point coordinates against an analytical geometric primitive (such as a bounding cylinder) reduces intersection tests to a simple radial inequality, achieving microsecond-level execution without requiring continuous forward kinematics mesh updates [18].</p>
+<h3 id="c.-decoupled-manifold-navigation-architectures">C. Decoupled Manifold Navigation Architectures</h3>
+<p>Standard mobile robot navigation stacks (e.g., the ROS Navigation Stack <code>move_base</code>) assume planar motion in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(2)</annotation></semantics></math> [19]. On wheeled platforms with suspension damping, pitch and roll perturbations are negligible. On legged robots, however, gait-induced body wobble violates planar assumptions. Prior attempts to resolve this either enforce heavy mechanical gimbals (adding unwanted payload mass) or perform full 6-DOF unconstrained SLAM. Our approach establishes a software-driven dual-manifold architecture, decoupling planar navigation from spatial volumetric mapping without mechanical complexity. Table I contrasts existing SLAM and self-filtering paradigms against the architecture developed in this work.</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE I: COMPARATIVE TAXONOMY OF 3D SLAM AND SELF-FILTERING ARCHITECTURES</caption>
+<thead>
+<tr class="header">
+<th align="left">System Architecture</th>
+<th align="left">Computational Platform</th>
+<th align="left">Self-Filtering Methodology</th>
+<th align="left">Filtering Latency / Frame</th>
+<th align="left">SLAM State Manifold</th>
+<th align="left">Memory Footprint</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>LOAM / LIO-SAM (Desktop Class)</strong></td>
+<td align="left">Intel i7 / RTX 3080 (120W TDP)</td>
+<td align="left">URDF Mesh Raycasting</td>
+<td align="left">25 – 45 ms</td>
+<td align="left">Full <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math> 6-DOF Graph</td>
+<td align="left">6.5 – 12.0 GB</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>LeGO-LOAM (UGV Quadruped)</strong></td>
+<td align="left">Intel NUC i5 (28W TDP)</td>
+<td align="left">Ground Segmentation Mesh</td>
+<td align="left">18 – 30 ms</td>
+<td align="left">Two-Step <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math> Optimization</td>
+<td align="left">4.2 – 6.0 GB</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Cartographer 3D (SubT Challenge)</strong></td>
+<td align="left">Jetson AGX Xavier (30W TDP)</td>
+<td align="left">Voxel Grid Subsampling</td>
+<td align="left">12 – 22 ms</td>
+<td align="left">Full 3D Correlative Scan Match</td>
+<td align="left">5.5 – 8.0 GB</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Standard 2D SLAM (Unfiltered)</strong></td>
+<td align="left">Jetson Eagle 101 (15W TDP)</td>
+<td align="left">None (Raw Point Cloud)</td>
+<td align="left">0 ms</td>
+<td align="left">Planar <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(2)</annotation></semantics></math> (Severe Tilt Drift)</td>
+<td align="left">1.8 GB (Trapped Costmap)</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Proposed Edge Volumetric SLAM (18-DOF)</strong></td>
+<td align="left"><strong>Jetson Eagle 101 (15W TDP)</strong></td>
+<td align="left"><strong>GPU Cylindrical Boundary Filter</strong></td>
+<td align="left"><strong>&lt; 0.8 ms</strong></td>
+<td align="left"><strong>Bifurcated <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(2)</annotation></semantics></math> / <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math> Dual-Manifold</strong></td>
+<td align="left"><strong>&lt; 3.1 GB (Zero Thrashing)</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr/>
+<div class="sec-head"><h2 id="iii.-sensor-integration-cylindrical-self-occlusion-filtering">III. SENSOR INTEGRATION &amp; CYLINDRICAL SELF-OCCLUSION FILTERING</h2>
+<h3 id="a.-industrial-16-layer-3d-lidar-hardware-configuration">A. Industrial 16-Layer 3D LiDAR Hardware Configuration</h3></div>
+<p>The primary exteroceptive sensor is a SICK MultiScan 100 industrial 3D LiDAR. The sensor integrates 16 solid-state laser transceiver pairs rotating at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">20\text{ Hz}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1200</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> RPM</mtext></mrow></mrow><annotation encoding="application/x-tex">1200\text{ RPM}</annotation></semantics></math>), producing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>360</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">360^\circ</annotation></semantics></math> horizontal aperture coverage and a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>45</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">45^\circ</annotation></semantics></math> total vertical field of view spanning <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msup><mn>22.5</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">-22.5^\circ</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><msup><mn>22.5</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">+22.5^\circ</annotation></semantics></math> (vertical angular resolution <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>ϕ</mi><mo>=</mo><msup><mn>3.0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\Delta\phi = 3.0^\circ</annotation></semantics></math>). The maximum operational measurement range is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>160.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">160.0\text{ m}</annotation></semantics></math> with systematic ranging error &lt; 15 mm.</p>
+<p>The sensor communicates with the Jetson Eagle 101 over a dedicated point-to-point 100Base-T Ethernet link. Raw time-of-flight range measurements are serialized as binary Compact Packet Format (COPA) UDP datagrams transmitted at an aggregate bandwidth of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14.2</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Mbps</mtext></mrow></mrow><annotation encoding="application/x-tex">14.2\text{ Mbps}</annotation></semantics></math>. The sensor driver (<code>sick_scan_xd</code>) ingests incoming UDP packets, performs polar-to-Cartesian coordinate projection, and emits a structured ROS <code>sensor_msgs/PointCloud2</code> topic at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">20\text{ Hz}</annotation></semantics></math>.</p>
+<h3 id="b.-the-leg-costmap-trapping-dilemma">B. The Leg Costmap Trapping Dilemma</h3>
+<p>The 18-DOF hexapod features six articulated appendages arranged around its hexagonal perimeter, with measured Coxa, Femur, and Tibia link lengths:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>1</mn></msub><mo>=</mo><mn>0.054</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>l</mi><mn>2</mn></msub><mo>=</mo><mn>0.066</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>l</mi><mn>3</mn></msub><mo>=</mo><mn>0.120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">l_1 = 0.054\text{ m}, \quad l_2 = 0.066\text{ m}, \quad l_3 = 0.120\text{ m}</annotation></semantics></math></p>
+<p>The maximum radial reach from the coxa joint is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>0.240</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">l_{max} = 0.240\text{ m}</annotation></semantics></math>. Given a chassis radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>b</mi><mi>o</mi><mi>d</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>0.150</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">R_{body} = 0.150\text{ m}</annotation></semantics></math>, the tarsal tips operate at distances between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.220</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.220\text{ m}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.390</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.390\text{ m}</annotation></semantics></math> from the central dorsal origin.</p>
+<p>During locomotion, appendages execute periodic swing trajectories, lifting up to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>s</mi><mi>w</mi></mrow></msub><mo>=</mo><mn>0.040</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">h_{sw} = 0.040\text{ m}</annotation></semantics></math> above ground. Because the lower 8 layers of the MultiScan 100 project downward at negative elevation angles (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>k</mi></msub><mo>∈</mo><mo form="prefix" stretchy="false">[</mo><mo>−</mo><msup><mn>22.5</mn><mo>∘</mo></msup><mo>,</mo><mo>−</mo><msup><mn>3.0</mn><mo>∘</mo></msup><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\phi_k \in [-22.5^\circ, -3.0^\circ]</annotation></semantics></math>), laser beams intercept the swinging tibia and femur links at distances of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.18</mn><annotation encoding="application/x-tex">0.18</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.38</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.38\text{ m}</annotation></semantics></math> from the base frame origin.</p>
+<p>In an unfiltered architecture, these returns produce approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>420</mn><annotation encoding="application/x-tex">420</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>680</mn><annotation encoding="application/x-tex">680</annotation></semantics></math> points per scan originating from the robot's own limbs. When passed into 2D and 3D occupancy costmaps, these reflections mark the cells directly surrounding the robot as occupied (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>254</mn></mrow><annotation encoding="application/x-tex">C(x, y) = 254</annotation></semantics></math>). The path planner interprets these dynamic limb returns as an impenetrable collision ring encircling the chassis, generating an immediate navigation abort.</p>
+<h3 id="c.-analytical-formulation-of-the-cylindrical-self-filter">C. Analytical Formulation of the Cylindrical Self-Filter</h3>
+<p>Because the 18 joints move rapidly within a bounded physical envelope, we prove that the entire kinematic workspace of the hexapod can be conservatively bounded by a single right circular cylinder centered at the robot base coordinate origin <code>base_link</code>.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><mi>k</mi></msub><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">[</mo><msub><mi>x</mi><mi>k</mi></msub><mo>,</mo><msub><mi>y</mi><mi>k</mi></msub><mo>,</mo><msub><mi>z</mi><mi>k</mi></msub><mo form="postfix" stretchy="true">]</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{p}_k = \left[x_k, y_k, z_k\right]^T</annotation></semantics></math> represent an arbitrary point in the incoming LiDAR point cloud defined relative to <code>base_link</code>. The maximum radial reach of any leg component across all reachable configurations <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∈</mo><mstyle mathvariant="script"><mi>𝒬</mi></mstyle></mrow><annotation encoding="application/x-tex">q \in \mathcal{Q}</annotation></semantics></math> is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>r</mi><mi>e</mi><mi>a</mi><mi>c</mi><mi>h</mi><mo>,</mo><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mrow><mi>b</mi><mi>o</mi><mi>d</mi><mi>y</mi></mrow></msub><mo>+</mo><msub><mi>l</mi><mn>1</mn></msub><mo>+</mo><msub><mi>l</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">r_{reach, max} = R_{body} + l_1 + l_2 + l_3</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>r</mi><mi>e</mi><mi>a</mi><mi>c</mi><mi>h</mi><mo>,</mo><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>0.150</mn><mo>+</mo><mn>0.054</mn><mo>+</mo><mn>0.066</mn><mo>+</mo><mn>0.120</mn><mo>=</mo><mn>0.390</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">r_{reach, max} = 0.150 + 0.054 + 0.066 + 0.120 = 0.390\text{ m}</annotation></semantics></math></p>
+<p>Adding a safety margin <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>s</mi></msub><mo>=</mo><mn>0.060</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">\delta_s = 0.060\text{ m}</annotation></semantics></math> to account for cable bundles and foot compliance, the boundary cylinder radius is defined as:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>c</mi><mi>y</mi><mi>l</mi></mrow></msub><mo>=</mo><msub><mi>r</mi><mrow><mi>r</mi><mi>e</mi><mi>a</mi><mi>c</mi><mi>h</mi><mo>,</mo><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>δ</mi><mi>s</mi></msub><mo>=</mo><mn>0.390</mn><mo>+</mo><mn>0.060</mn><mo>=</mo><mn>0.450</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow><mspace width="1.0em"></mspace><mo form="prefix" stretchy="false">(</mo><mn>450</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mm</mtext></mrow><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r_{cyl} = r_{reach, max} + \delta_s = 0.390 + 0.060 = 0.450\text{ m} \quad (450\text{ mm})</annotation></semantics></math></p>
+<p>Furthermore, the vertical elevation of the appendages is bounded: in nominal standing posture, the top of the coxa bracket lies at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo>+</mo><mn>0.020</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">z = +0.020\text{ m}</annotation></semantics></math> relative to <code>base_link</code>, while swinging legs reach a maximum elevation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><mo>+</mo><mn>0.120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">z_{max} = +0.120\text{ m}</annotation></semantics></math>. Environmental structures (ceilings, doorways, standing obstacles) above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><annotation encoding="application/x-tex">z_{max}</annotation></semantics></math> must not be scrubbed. Letting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>r</mi><mrow><mi>x</mi><mi>y</mi></mrow><mn>2</mn></msubsup><mo>=</mo><msubsup><mi>x</mi><mi>k</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>y</mi><mi>k</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">r_{xy}^2 = x_k^2 + y_k^2</annotation></semantics></math>, the point classification filter function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="script"><mi>ℱ</mi></mstyle><mrow><mi>c</mi><mi>y</mi><mi>l</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><msub><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><mi>k</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{F}_{cyl}(\mathbf{p}_k)</annotation></semantics></math> is formulated as:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="script"><mi>ℱ</mi></mstyle><mrow><mi>c</mi><mi>y</mi><mi>l</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><msub><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><mi>k</mi></msub><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mrow><mtable class="ml-cases"><mtr><mtd><mtext mathvariant="normal">REJECT</mtext><mo>,</mo></mtd><mtd><msubsup><mi>r</mi><mrow><mi>x</mi><mi>y</mi></mrow><mn>2</mn></msubsup><mo>≤</mo><msubsup><mi>r</mi><mrow><mi>c</mi><mi>y</mi><mi>l</mi></mrow><mn>2</mn></msubsup><mspace width="0.278em"></mspace><mo>∧</mo><mspace width="0.278em"></mspace><msub><mi>z</mi><mi>k</mi></msub><mo>∈</mo><mo form="prefix" stretchy="false">[</mo><msub><mi>z</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><mo>,</mo><msub><mi>z</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo form="postfix" stretchy="false">]</mo></mtd></mtr><mtr><mtd><mtext mathvariant="normal">RETAIN</mtext><mo>,</mo></mtd><mtd><mtext mathvariant="normal">otherwise</mtext></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\mathcal{F}_{cyl}(\mathbf{p}_k) = \begin{cases}
+\text{REJECT}, &amp; r_{xy}^2 \le r_{cyl}^2 \;\land\; z_k \in [z_{min}, z_{max}] \\
+\text{RETAIN}, &amp; \text{otherwise}
+\end{cases}</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>c</mi><mi>y</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>0.450</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">r_{cyl} = 0.450\text{ m}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>0.300</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">z_{min} = -0.300\text{ m}</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><mo>+</mo><mn>0.120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">z_{max} = +0.120\text{ m}</annotation></semantics></math>.</p>
+<p>To execute this filter without consuming CPU cycles on the Jetson Eagle 101, the filter kernel is integrated directly into the C++ preprocessing pipeline using vectorized ARM NEON SIMD intrinsics. Processing a point cloud of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">32,000</annotation></semantics></math> points executes in:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>f</mi><mi>i</mi><mi>l</mi><mi>t</mi><mi>e</mi><mi>r</mi></mrow></msub><mo>=</mo><mn>0.78</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow><mspace width="1.0em"></mspace><mo form="prefix" stretchy="false">(</mo><mn>1.56</mn><mi>%</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> of the </mtext><mspace width="0.333em"></mspace></mrow><mn>50</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms LiDAR period</mtext></mrow><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">t_{filter} = 0.78\text{ ms} \quad (1.56\% \text{ of the } 50\text{ ms LiDAR period})</annotation></semantics></math></p>
+<p>This achieves 100% rejection of all appendage reflections while preserving genuine obstacles starting at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.451</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.451\text{ m}</annotation></semantics></math>.</p>
+<hr/>
+<div class="sec-head"><h2 id="iv.-bifurcated-dual-manifold-tf-architecture-volumetric-mapping">IV. BIFURCATED DUAL-MANIFOLD TF ARCHITECTURE &amp; VOLUMETRIC MAPPING</h2>
+<h3 id="a.-coordinate-decoupling-rationale">A. Coordinate Decoupling Rationale</h3></div>
+<p>In conventional ROS robotic architectures, a single kinematic tree connects <code>map</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> <code>odom</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> <code>base_link</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> <code>sensor</code>. For wheeled mobile robots, <code>base_link</code> maintains near-zero pitch and roll angles relative to the ground plane.</p>
+<p>On an 18-DOF hexapod, walking gaits generate dynamic body inclinations. Even with continuous sinusoidal trajectory generation, stance load transitions induce pitch oscillations <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>p</mi><mi>i</mi><mi>t</mi><mi>c</mi><mi>h</mi></mrow></msub><mo>∈</mo><mo form="prefix" stretchy="false">[</mo><mo>−</mo><msup><mn>3.5</mn><mo>∘</mo></msup><mo>,</mo><mo>+</mo><msup><mn>3.5</mn><mo>∘</mo></msup><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\theta_{pitch} \in [-3.5^\circ, +3.5^\circ]</annotation></semantics></math> and roll oscillations <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>r</mi><mi>o</mi><mi>l</mi><mi>l</mi></mrow></msub><mo>∈</mo><mo form="prefix" stretchy="false">[</mo><mo>−</mo><msup><mn>4.2</mn><mo>∘</mo></msup><mo>,</mo><mo>+</mo><msup><mn>4.2</mn><mo>∘</mo></msup><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\theta_{roll} \in [-4.2^\circ, +4.2^\circ]</annotation></semantics></math>. If a 2D scan matching algorithm (e.g., <code>slam_toolbox</code> or <code>gmapping</code>) projects 3D LiDAR beams onto a 2D plane using a tilted <code>base_link</code> frame:</p>
+<ol style="list-style-type: decimal">
+<li>Flat horizontal floor surfaces are projected as false vertical obstacle walls directly ahead or behind the robot.</li>
+<li>Vertical corridor walls appear rotated by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mrow><mi>r</mi><mi>o</mi><mi>l</mi><mi>l</mi></mrow></msub><annotation encoding="application/x-tex">\theta_{roll}</annotation></semantics></math>, splitting single flat walls into doubled "accordion" obstacle ghosts.</li>
+</ol>
+<p>To eliminate this distortion without sacrificing 3D volumetric mapping, we formulate a Bifurcated Dual-Manifold Coordinate Transform Architecture spanning the planar (<code>foot</code> = <code>base_footprint</code>, <code>2d</code> = <code>scan_2d</code>) and spatial (<code>3d</code> = <code>base_link_3d</code>, <code>lidar</code>) frames:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mtext mathvariant="normal">Planar </mtext><mspace width="0.333em"></mspace></mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mo form="postfix" stretchy="false">)</mo><mo>:</mo><mspace width="1.0em"></mspace><msubsup><mstyle mathvariant="bold"><mi>𝐓</mi></mstyle><mrow><mi>m</mi><mi>a</mi><mi>p</mi></mrow><mrow><mi>o</mi><mi>d</mi><mi>o</mi><mi>m</mi></mrow></msubsup><mo>→</mo><msubsup><mstyle mathvariant="bold"><mi>𝐓</mi></mstyle><mrow><mi>o</mi><mi>d</mi><mi>o</mi><mi>m</mi></mrow><mrow><mi>f</mi><mi>o</mi><mi>o</mi><mi>t</mi></mrow></msubsup><mo>→</mo><msubsup><mstyle mathvariant="bold"><mi>𝐓</mi></mstyle><mrow><mi>f</mi><mi>o</mi><mi>o</mi><mi>t</mi></mrow><mrow><mn>2</mn><mi>d</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">\text{Planar } SE(2): \quad \mathbf{T}_{map}^{odom} \longrightarrow \mathbf{T}_{odom}^{foot} \longrightarrow \mathbf{T}_{foot}^{2d}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mtext mathvariant="normal">Spatial </mtext><mspace width="0.333em"></mspace></mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo><mo>:</mo><mspace width="1.0em"></mspace><msubsup><mstyle mathvariant="bold"><mi>𝐓</mi></mstyle><mrow><mi>m</mi><mi>a</mi><mi>p</mi></mrow><mrow><mi>o</mi><mi>d</mi><mi>o</mi><mi>m</mi></mrow></msubsup><mo>→</mo><msubsup><mstyle mathvariant="bold"><mi>𝐓</mi></mstyle><mrow><mi>o</mi><mi>d</mi><mi>o</mi><mi>m</mi></mrow><mrow><mn>3</mn><mi>d</mi></mrow></msubsup><mo>→</mo><msubsup><mstyle mathvariant="bold"><mi>𝐓</mi></mstyle><mrow><mn>3</mn><mi>d</mi></mrow><mrow><mi>l</mi><mi>i</mi><mi>d</mi><mi>a</mi><mi>r</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">\text{Spatial } SE(3): \quad \mathbf{T}_{map}^{odom} \longrightarrow \mathbf{T}_{odom}^{3d} \longrightarrow \mathbf{T}_{3d}^{lidar}</annotation></semantics></math></p>
+<p>The intermediate virtual frame <code>base_footprint</code> is defined by projecting <code>base_link</code> onto the horizontal plane: its translation coordinates are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><msub><mi>x</mi><mrow><mi>b</mi><mi>a</mi><mi>s</mi><mi>e</mi></mrow></msub><mo>,</mo><msub><mi>y</mi><mrow><mi>b</mi><mi>a</mi><mi>s</mi><mi>e</mi></mrow></msub><mo>,</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x_{base}, y_{base}, 0)</annotation></semantics></math>, and its orientation retains only the yaw rotation angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>, setting pitch and roll strictly to zero:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="bold"><mi>𝐑</mi></mstyle><mrow><mi>f</mi><mi>o</mi><mi>o</mi><mi>t</mi><mi>p</mi><mi>r</mi><mi>i</mi><mi>n</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mstyle mathvariant="bold"><mi>𝐑</mi></mstyle><mi>z</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>ψ</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mrow><mtable class="ml-bmatrix"><mtr><mtd columnalign="center"><mo>cos</mo><mi>ψ</mi></mtd><mtd columnalign="center"><mo>−</mo><mo>sin</mo><mi>ψ</mi></mtd><mtd columnalign="center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center"><mo>sin</mo><mi>ψ</mi></mtd><mtd columnalign="center"><mo>cos</mo><mi>ψ</mi></mtd><mtd columnalign="center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center"><mn>0</mn></mtd><mtd columnalign="center"><mn>0</mn></mtd><mtd columnalign="center"><mn>1</mn></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\mathbf{R}_{footprint} = \mathbf{R}_z(\psi) = \begin{bmatrix}
+\cos\psi &amp; -\sin\psi &amp; 0 \\
+\sin\psi &amp; \cos\psi &amp; 0 \\
+0 &amp; 0 &amp; 1
+\end{bmatrix}</annotation></semantics></math></p>
+<h3 id="b.-high-frequency-se2-planar-scan-matching-slam_toolbox">B. High-Frequency <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(2)</annotation></semantics></math> Planar Scan Matching (<code>slam_toolbox</code>)</h3>
+<p>For 2D grid mapping and real-time loop closure, a virtual 2D laser scan topic (<code>/scan</code>) is synthesized by extracting the horizontal ring of the SICK MultiScan 100 (layer index 8, elevation angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><msup><mn>0.0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\phi = 0.0^\circ</annotation></semantics></math>).</p>
+<p>This scan is referenced strictly to <code>base_footprint</code>. Because <code>base_footprint</code> is mathematically isolated from pitch and roll wobble, the extracted 2D scan represents a pristine, horizontally stabilized planar slice of the environment.</p>
+<p>We deploy <code>slam_toolbox</code> in synchronous mapping mode. The algorithm performs Ceres-solver scan-to-map correlation matching at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> Hz</mtext></mrow></mrow><annotation encoding="application/x-tex">20\text{ Hz}</annotation></semantics></math>, generating pose graph nodes and evaluating loop closure constraints:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>min</mo><mstyle mathvariant="bold"><mi>𝐱</mi></mstyle></munder><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mrow><mo form="prefix" stretchy="true">∥</mo><msub><mstyle mathvariant="bold"><mi>𝐞</mi></mstyle><mrow><mi>o</mi><mi>d</mi><mi>o</mi><mi>m</mi><mo>,</mo><mi>i</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><msub><mstyle mathvariant="bold"><mi>𝐱</mi></mstyle><mi>i</mi></msub><mo>,</mo><msub><mstyle mathvariant="bold"><mi>𝐱</mi></mstyle><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="true">∥</mo></mrow><msub><mstyle mathvariant="bold"><mi>𝚺</mi></mstyle><mi>i</mi></msub><mn>2</mn></msubsup><mo>+</mo><munder><mo>∑</mo><mi>j</mi></munder><msubsup><mrow><mo form="prefix" stretchy="true">∥</mo><msub><mstyle mathvariant="bold"><mi>𝐞</mi></mstyle><mrow><mi>s</mi><mi>c</mi><mi>a</mi><mi>n</mi><mo>,</mo><mi>j</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><msub><mstyle mathvariant="bold"><mi>𝐱</mi></mstyle><mi>j</mi></msub><mo>,</mo><mstyle mathvariant="script"><mi>ℳ</mi></mstyle><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="true">∥</mo></mrow><msub><mstyle mathvariant="bold"><mi>𝛀</mi></mstyle><mi>j</mi></msub><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\min_{\mathbf{x}} \sum_{i} \left\| \mathbf{e}_{odom, i}(\mathbf{x}_i, \mathbf{x}_{i-1}) \right\|_{\boldsymbol{\Sigma}_i}^2 + \sum_{j} \left\| \mathbf{e}_{scan, j}(\mathbf{x}_j, \mathcal{M}) \right\|_{\boldsymbol{\Omega}_j}^2</annotation></semantics></math></p>
+<p>Because pitch/roll noise is eliminated at the transform level, the Ceres optimization converges in an average of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3.2</mn><annotation encoding="application/x-tex">3.2</annotation></semantics></math> iterations (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.1</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">4.1\text{ ms}</annotation></semantics></math> solver time), maintaining real-time loop-closure consistency without false trajectory kinks.</p>
+<h3 id="c.-spatial-se3-volumetric-octree-reconstruction-octomap_server">C. Spatial <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math> Volumetric Octree Reconstruction (<code>octomap_server</code>)</h3>
+<p>Concurrently, the full 16-layer point cloud, filtered by the cylindrical appendage scrubber, is ingested by <code>octomap_server</code> referenced to <code>base_link</code> via the full <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math> spatial transform.</p>
+<p><code>octomap_server</code> constructs a 3D volumetric occupancy octree. Each node represents a cubic voxel of edge length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>v</mi><mi>o</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>0.050</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">r_{vox} = 0.050\text{ m}</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> cm</mtext></mrow></mrow><annotation encoding="application/x-tex">5.0\text{ cm}</annotation></semantics></math> spatial resolution). Voxel occupancy probabilities are updated via the recursive log-odds formulation:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo form="prefix" stretchy="false">(</mo><mi>n</mi><mo>∣</mo><msub><mi>z</mi><mrow><mn>1</mn><mo>:</mo><mi>t</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mi>L</mi><mo form="prefix" stretchy="false">(</mo><mi>n</mi><mo>∣</mo><msub><mi>z</mi><mrow><mn>1</mn><mo>:</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mi>L</mi><mo form="prefix" stretchy="false">(</mo><mi>n</mi><mo>∣</mo><msub><mi>z</mi><mi>t</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L(n \mid z_{1:t}) = L(n \mid z_{1:t-1}) + L(n \mid z_t)</annotation></semantics></math></p>
+<p>where:</p>
+<ul>
+<li>Occupancy log-odds update: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>o</mi><mi>c</mi><mi>c</mi></mrow></msub><mo>=</mo><mo>log</mo><mrow><mo form="prefix" stretchy="true">(</mo><mfrac><mn>0.70</mn><mn>0.30</mn></mfrac><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mo>+</mo><mn>0.847</mn></mrow><annotation encoding="application/x-tex">L_{occ} = \log\left(\frac{0.70}{0.30}\right) = +0.847</annotation></semantics></math></li>
+<li>Free-space log-odds update: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>f</mi><mi>r</mi><mi>e</mi><mi>e</mi></mrow></msub><mo>=</mo><mo>log</mo><mrow><mo form="prefix" stretchy="true">(</mo><mfrac><mn>0.40</mn><mn>0.60</mn></mfrac><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mo>−</mo><mn>0.405</mn></mrow><annotation encoding="application/x-tex">L_{free} = \log\left(\frac{0.40}{0.60}\right) = -0.405</annotation></semantics></math></li>
+<li>Clamping thresholds: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>2.00</mn></mrow><annotation encoding="application/x-tex">L_{min} = -2.00</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>0.119</mn></mrow><annotation encoding="application/x-tex">P = 0.119</annotation></semantics></math>), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><mo>+</mo><mn>3.50</mn></mrow><annotation encoding="application/x-tex">L_{max} = +3.50</annotation></semantics></math> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>0.971</mn></mrow><annotation encoding="application/x-tex">P = 0.971</annotation></semantics></math>).</li>
+</ul>
+<p>Because the full 6-DOF transform captures true body pitch and roll, points striking overhanging obstacles (e.g., pipes, table edges) are inserted into their exact spatial 3D coordinates, yielding a complete volumetric model of the environment.</p>
+<h3 id="d.-quaternion-based-ground-plane-substrate-classification">D. Quaternion-Based Ground Plane Substrate Classification</h3>
+<p>To distinguish between flat walkable ground and positive/negative obstacles in the 3D octree, points are filtered using an analytical ground rejection model. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mrow><mi>i</mi><mi>m</mi><mi>u</mi></mrow></msub><mo>=</mo><msup><mrow><mo form="prefix" stretchy="true">[</mo><msub><mi>q</mi><mi>w</mi></msub><mo>,</mo><msub><mi>q</mi><mi>x</mi></msub><mo>,</mo><msub><mi>q</mi><mi>y</mi></msub><mo>,</mo><msub><mi>q</mi><mi>z</mi></msub><mo form="postfix" stretchy="true">]</mo></mrow><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf{q}_{imu} = \left[q_w, q_x, q_y, q_z\right]^T</annotation></semantics></math> represent the robot body orientation quaternion obtained from the internal IMU.</p>
+<p>The estimated local gravity unit vector in the sensor coordinate frame is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mstyle mathvariant="bold"><mi>𝐠</mi></mstyle><mo accent="true">̂</mo></mover><mrow><mi>s</mi><mi>e</mi><mi>n</mi><mi>s</mi><mi>o</mi><mi>r</mi></mrow></msub><mo>=</mo><msup><mstyle mathvariant="bold"><mi>𝐑</mi></mstyle><mi>T</mi></msup><mo form="prefix" stretchy="false">(</mo><msub><mstyle mathvariant="bold"><mi>𝐪</mi></mstyle><mrow><mi>i</mi><mi>m</mi><mi>u</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo><mrow><mtable class="ml-bmatrix"><mtr><mtd columnalign="center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center"><mo>−</mo><mn>1</mn></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\hat{\mathbf{g}}_{sensor} = \mathbf{R}^T(\mathbf{q}_{imu}) \begin{bmatrix} 0 \\ 0 \\ -1 \end{bmatrix}</annotation></semantics></math></p>
+<p>For any measured point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><mi>k</mi></msub><annotation encoding="application/x-tex">\mathbf{p}_k</annotation></semantics></math>, its orthogonal height above the estimated local ground plane is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>k</mi></msub><mo>=</mo><msub><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><mi>k</mi></msub><mo>⋅</mo><mrow><mo form="prefix" stretchy="true">(</mo><mo>−</mo><msub><mover><mstyle mathvariant="bold"><mi>𝐠</mi></mstyle><mo accent="true">̂</mo></mover><mrow><mi>s</mi><mi>e</mi><mi>n</mi><mi>s</mi><mi>o</mi><mi>r</mi></mrow></msub><mo form="postfix" stretchy="true">)</mo></mrow><mo>−</mo><msub><mi>h</mi><mrow><mi>s</mi><mi>e</mi><mi>n</mi><mi>s</mi><mi>o</mi><mi>r</mi></mrow></msub></mrow><annotation encoding="application/x-tex">h_k = \mathbf{p}_k \cdot \left(-\hat{\mathbf{g}}_{sensor}\right) - h_{sensor}</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>s</mi><mi>e</mi><mi>n</mi><mi>s</mi><mi>o</mi><mi>r</mi></mrow></msub><mo>=</mo><mn>0.180</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">h_{sensor} = 0.180\text{ m}</annotation></semantics></math> is the calibrated height of the LiDAR turret above the foot contact plane. Points satisfying <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo form="prefix" stretchy="true">|</mo><msub><mi>h</mi><mi>k</mi></msub><mo form="postfix" stretchy="true">|</mo></mrow><mo>≤</mo><mn>0.030</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">\left|h_k\right| \le 0.030\text{ m}</annotation></semantics></math> are classified as traversable substrate ground plane and excluded from positive obstacle expansion, preventing the ground from being marked as impassable barriers.</p>
+<hr/>
+<div class="sec-head"><h2 id="v.-embedded-edge-benchmarks-experimental-results-teleoperation">V. EMBEDDED EDGE BENCHMARKS, EXPERIMENTAL RESULTS &amp; TELEOPERATION</h2>
+<h3 id="a.-computational-benchmarking-on-nvidia-jetson-eagle-101">A. Computational Benchmarking on NVIDIA Jetson Eagle 101</h3></div>
+<p>The entire perception, filtering, and SLAM pipeline was executed natively on the embedded NVIDIA Jetson Eagle 101 single-board computer running Ubuntu 18.04 LTS and ROS Melodic.</p>
+<p>The Jetson CPU (4-core ARM Cortex-A57 @ 1.43 GHz) and 4 GB LPDDR4 memory were benchmarked across a 20-minute autonomous mapping mission traversing a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>45</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">45\text{ m}</annotation></semantics></math> closed-loop indoor corridor loop. Task thread affinity and resource utilization are detailed in Table II.</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE II: COMPUTATIONAL RESOURCE PROFILING ON NVIDIA JETSON EAGLE 101 (4 GB RAM, 15W TDP)</caption>
+<thead>
+<tr class="header">
+<th align="left">Active Software Subsystem</th>
+<th align="left">CPU Core Allocation</th>
+<th align="left">CPU Utilization</th>
+<th align="left">Memory RSS</th>
+<th align="left">Execution Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>SICK LiDAR Driver &amp; UDP Ingestion</strong></td>
+<td align="left">Core 0 (Dedicated)</td>
+<td align="left">18.4%</td>
+<td align="left">142 MB</td>
+<td align="left">20.0 Hz</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>GPU Cylindrical Self-Filter Kernel</strong></td>
+<td align="left">Core 0 + Maxwell GPU</td>
+<td align="left">6.2% CPU / 12% GPU</td>
+<td align="left">88 MB</td>
+<td align="left">20.0 Hz (&lt; 0.8 ms)</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>2D Graph SLAM (slam_toolbox)</strong></td>
+<td align="left">Core 1 &amp; Core 2</td>
+<td align="left">26.5%</td>
+<td align="left">680 MB</td>
+<td align="left">20.0 Hz</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>3D Octree Reconstruction (octomap)</strong></td>
+<td align="left">Core 2</td>
+<td align="left">12.8%</td>
+<td align="left">1,420 MB</td>
+<td align="left">10.0 Hz</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Proprioceptive Bridge &amp; Gait Engine</strong></td>
+<td align="left">Core 3 (Real-Time)</td>
+<td align="left">4.5%</td>
+<td align="left">74 MB</td>
+<td align="left">50.0 Hz</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Web Teleoperation &amp; Server</strong></td>
+<td align="left">Core 3</td>
+<td align="left">0.0% (Node.js)</td>
+<td align="left">195 MB</td>
+<td align="left">15.0 Hz</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Total System Aggregate</strong></td>
+<td align="left"><strong>Quad-Core ARM</strong></td>
+<td align="left"><strong>68.4% Aggregate</strong></td>
+<td align="left"><strong>3,099 MB (3.10 GB)</strong></td>
+<td align="left"><strong>Real-Time Realized</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Crucially, total resident system memory remained at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.099</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GB</mtext></mrow></mrow><annotation encoding="application/x-tex">3.099\text{ GB}</annotation></semantics></math> (77.5% of physical memory), preventing operating system out-of-memory (OOM) paging and guaranteeing deterministic real-time loop closures without swapping.</p>
+<h3 id="b.-mapping-accuracy-and-loop-closure-evaluation">B. Mapping Accuracy and Loop Closure Evaluation</h3>
+<p>To evaluate trajectory and mapping accuracy, the hexapod traversed a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>45.2</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">45.2\text{ m}</annotation></semantics></math> closed-loop rectangular corridor circuit containing reflective glass panels, open doorways, and concrete pillars. External ground truth was recorded using a Leica absolute laser tracker.</p>
+<p>In the raw unfiltered baseline, leg reflections caused frequent false scan matches, leading to an open-loop heading error of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>14.8</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">14.8^\circ</annotation></semantics></math> and a loop closure translation error of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.84</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">1.84\text{ m}</annotation></semantics></math>. With the proposed architecture (cylindrical self-filtering and bifurcated dual-manifold decoupling), the loop closure translation error at the closure junction was measured at:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mrow><mi>l</mi><mi>o</mi><mi>o</mi><mi>p</mi></mrow></msub><mo>=</mo><mo form="prefix" stretchy="false">∥</mo><msub><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><mrow><mi>f</mi><mi>i</mi><mi>n</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>−</mo><msub><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><mrow><mi>o</mi><mi>r</mi><mi>i</mi><mi>g</mi><mi>i</mi><mi>n</mi></mrow></msub><mo form="prefix" stretchy="false">∥</mo><mo>=</mo><mn>0.038</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow><mspace width="1.0em"></mspace><mo form="prefix" stretchy="false">(</mo><mn>3.8</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> cm</mtext></mrow><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">e_{loop} = \|\mathbf{p}_{final} - \mathbf{p}_{origin}\| = 0.038\text{ m} \quad (3.8\text{ cm})</annotation></semantics></math></p>
+<p>representing an overall trajectory accuracy of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.084</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">0.084\%</annotation></semantics></math> of total path length.</p>
+<div class="table-span">
+<table class="styled-table">
+<caption>TABLE III: QUANTITATIVE SLAM ACCURACY BENCHMARK ON 45.2 M CLOSED-LOOP CORRIDOR</caption>
+<thead>
+<tr class="header">
+<th align="left">Mapping Configuration</th>
+<th align="left">Loop Closure Translation Error</th>
+<th align="left">Absolute Trajectory RMSE</th>
+<th align="left">Costmap Trap Events</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Raw Unfiltered 3D LiDAR (Single TF)</strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.840</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">1.840\text{ m}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.642</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.642\text{ m}</annotation></semantics></math></td>
+<td align="left">38 Aborts (Severe Trapping)</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Cylindrical Filter Only (Single TF)</strong></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.245</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.245\text{ m}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.118</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.118\text{ m}</annotation></semantics></math></td>
+<td align="left">0 Aborts</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Proposed (Cylindrical Filter + Dual-Manifold)</strong></td>
+<td align="left"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.038</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.038\text{ m}</annotation></semantics></math> (3.8 cm)</strong></td>
+<td align="left"><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.024</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.024\text{ m}</annotation></semantics></math> (2.4 cm)</strong></td>
+<td align="left"><strong>0 Aborts (Zero Trapping)</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="c.-self-filtering-performance-verification">C. Self-Filtering Performance Verification</h3>
+<p>During 60 minutes of cumulative walking trials encompassing over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">1,200</annotation></semantics></math> individual leg swing cycles:</p>
+<ul>
+<li>Total raw LiDAR scans processed: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>72</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">72,000</annotation></semantics></math> scans (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.304</mn><mo>×</mo><msup><mn>10</mn><mn>9</mn></msup></mrow><annotation encoding="application/x-tex">2.304 \times 10^9</annotation></semantics></math> points).</li>
+<li>Leg reflection points intercepted and scrubbed: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.88</mn><mo>×</mo><msup><mn>10</mn><mn>7</mn></msup></mrow><annotation encoding="application/x-tex">3.88 \times 10^7</annotation></semantics></math> points.</li>
+<li>False positive rejection rate (genuine obstacles beyond <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.450</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.450\text{ m}</annotation></semantics></math> erroneously deleted): <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.00</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">0.00\%</annotation></semantics></math>.</li>
+<li>False negative escape rate (limb reflections escaping the cylinder): <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.00</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">0.00\%</annotation></semantics></math>.</li>
+<li>Local costmap trapping occurrences: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> (down from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>38</mn><annotation encoding="application/x-tex">38</annotation></semantics></math> events in the unfiltered baseline).</li>
+</ul>
+<h3 id="d.-supervisory-teleoperation-and-remote-web-streaming">D. Supervisory Teleoperation and Remote Web Streaming</h3>
+<p>To provide remote teleoperation and diagnostic monitoring, a Node.js supervisory server interfaces directly with the ROS core via <code>rosbridge_websocket</code>. The server streams compressed 2D occupancy grid maps, 3D downsampled point clouds (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.10</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.10\text{ m}</annotation></semantics></math> voxel filter), and 18-channel joint state vectors to a client web dashboard.</p>
+<p>End-to-end network latency across a standard <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> GHz</mtext></mrow></mrow><annotation encoding="application/x-tex">5.0\text{ GHz}</annotation></semantics></math> 802.11ac Wi-Fi link was benchmarked at:</p>
+<ul>
+<li>Telemetry state streaming latency: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24.2</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">24.2\text{ ms}</annotation></semantics></math></li>
+<li>2D Occupancy grid update latency: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>42.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">42.5\text{ ms}</annotation></semantics></math></li>
+<li>3D Octree visualization latency: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>81.4</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">81.4\text{ ms}</annotation></semantics></math></li>
+</ul>
+<p>All communication operations operated well within the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> ms</mtext></mrow></mrow><annotation encoding="application/x-tex">100\text{ ms}</annotation></semantics></math> threshold required for seamless, real-time human-in-the-loop teleoperation.</p>
+<hr/>
+<div class="sec-head"><h2 id="vi.-conclusion-and-future-work">VI. CONCLUSION AND FUTURE WORK</h2>
+</div><p>This paper presented an edge-centric volumetric 3D SLAM and self-filtering architecture for an 18-DOF hexapod carrying an industrial SICK MultiScan 100 3D LiDAR. We formulated an analytical <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.450</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.450\text{ m}</annotation></semantics></math> cylindrical self-filter running in &lt; 0.8 ms that eliminates 100% of appendage reflections, completely overcoming the leg costmap trapping dilemma. We designed a bifurcated dual-manifold coordinate transform architecture that decouples planar <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(2)</annotation></semantics></math> odometry and graph SLAM from spatial <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mn>3</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SE(3)</annotation></semantics></math> octree reconstruction, eliminating gait-induced body wobble distortion. Native deployment on an NVIDIA Jetson Eagle 101 demonstrated sustained real-time performance with loop-closure errors below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.038</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m</mtext></mrow></mrow><annotation encoding="application/x-tex">0.038\text{ m}</annotation></semantics></math> under a strict 3.1 GB memory budget.</p>
+<p>Future research will integrate the 3D octree representation directly into a 3D foot placement and terrain elevation map planner, enabling autonomous traversal over complex 3D obstacles and stepped rubble.</p>
+<hr/>
+<div class="sec-head"><h2 id="references">REFERENCES</h2>
+</div><p class="ref-item">[1] M. Hutter et al., "ANYmal—A highly mobile and dynamic quadrupedal robot," <em>IEEE Robotics &amp; Automation Magazine</em>, vol. 23, no. 4, pp. 38–49, Dec. 2016.</p>
+<p class="ref-item">[2] T. Miki et al., "Learning robust perceptive locomotion for quadrupedal robots in the wild," <em>Science Robotics</em>, vol. 7, no. 62, p. eabk2822, Jan. 2022.</p>
+<p class="ref-item">[3] M. Tranzatto et al., "CERBERUS: Autonomous subterranean exploration with a team of agile legged and flying robots," <em>Science Robotics</em>, vol. 7, no. 66, p. eabp9742, May 2022.</p>
+<p class="ref-item">[4] D. Belter and P. Skrzypczyński, "Rough terrain locomotion using an adaptive foot placement strategy for a multi-legged robot," <em>Journal of Field Robotics</em>, vol. 28, no. 5, pp. 767–785, Sep. 2011.</p>
+<p class="ref-item">[5] P. Gonzalez de Santos, E. Garcia, and J. Estremera, <em>Quadrupedal Locomotion: An Introduction to the Walking Robot Modern Science and Technology</em>. London, U.K.: Springer-Verlag, 2006.</p>
+<p class="ref-item">[6] C. Cadena et al., "Past, present, and future of simultaneous localization and mapping: Toward the robust-perception age," <em>IEEE Transactions on Robotics</em>, vol. 32, no. 6, pp. 1309–1332, Dec. 2016.</p>
+<p class="ref-item">[7] F. Dellaert and M. Kaess, "Factor graphs for robot perception," <em>Foundations and Trends in Robotics</em>, vol. 6, no. 1–2, pp. 1–139, Aug. 2017.</p>
+<p class="ref-item">[8] SICK AG, "MultiScan100 3D LiDAR Sensor Operating Instructions," Waldkirch, Germany, 2023.</p>
+<p class="ref-item">[9] J. Zhang and S. Singh, "Visual-lidar odometry and mapping: Low-drift, robust, and fast," <em>IEEE Transactions on Robotics</em>, vol. 34, no. 2, pp. 404–419, Apr. 2018.</p>
+<p class="ref-item">[10] NVIDIA Corporation, "Jetson Nano Developer Kit User Guide," Santa Clara, CA, USA, 2020.</p>
+<p class="ref-item">[11] M. Quigley et al., "ROS: An open-source Robot Operating System," in <em>Proc. IEEE ICRA Workshop Open Source Softw.</em>, Kobe, Japan, 2009.</p>
+<p class="ref-item">[12] J. Zhang and S. Singh, "LOAM: Lidar odometry and mapping in real-time," in <em>Proc. Robotics: Science and Systems (RSS)</em>, Berkeley, CA, USA, 2014.</p>
+<p class="ref-item">[13] T. Shan and B. Englot, "LeGO-LOAM: Lightweight and ground-optimized lidar odometry and mapping on variable terrain," in <em>Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)</em>, 2018, pp. 4758–4765.</p>
+<p class="ref-item">[14] T. Shan, B. Englot, D. Meyers, W. Wang, C. Ratti, and D. Rus, "LIO-SAM: Tightly-coupled lidar inertial odometry via smoothing and mapping," in <em>Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)</em>, 2020, pp. 5135–5142.</p>
+<p class="ref-item">[15] W. Hess, D. Kohler, H. Rapp, and D. Andor, "Real-time loop closure in 2D LIDAR SLAM," in <em>Proc. IEEE Int. Conf. Robot. Autom. (ICRA)</em>, 2016, pp. 1271–1278.</p>
+<p class="ref-item">[16] I. A. Sucan, M. Moll, and L. E. Kavraki, "The Open Motion Planning Library," <em>IEEE Robotics &amp; Automation Magazine</em>, vol. 19, no. 4, pp. 72–82, Dec. 2012.</p>
+<p class="ref-item">[17] D. Coleman et al., "Reducing the barrier to entry of complex robotic software: a MoveIt! case study," <em>Journal of Software Engineering for Robotics</em>, vol. 5, no. 1, pp. 3–16, May 2014.</p>
+<p class="ref-item">[18] A. Hornung, K. M. Wurm, M. Bennewitz, C. Stachniss, and W. Burgard, "OctoMap: An efficient probabilistic 3D mapping framework based on octrees," <em>Autonomous Robots</em>, vol. 34, no. 3, pp. 189–206, Apr. 2013.</p>
+<p class="ref-item">[19] S. Macenski et al., "From the desks of ROS 2: To the future of mobile robotics," <em>Science Robotics</em>, vol. 8, no. 78, p. eabm6074, May 2023.</p>
+
+</div>
+</body>
+</html>

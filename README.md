@@ -448,6 +448,7 @@ catkin_ws/
 ├── assets/
 │   ├── hexapod_logo.png                # README emblem rendered from REV 3.0 URDF
 │   └── hexapod_urdf_views.png          # 3-view RViz URDF showcase banner
+├── docs/                               # Journals, articles, IEEE Papers 1-7, calculations, setup guides & figures (see docs/README.md)
 ├── spider_reinforcement_learning_data/
 │   └── experience_replay.jsonl         # Conversational RL replay log
 └── src/
