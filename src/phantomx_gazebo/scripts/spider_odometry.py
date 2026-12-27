@@ -30,6 +30,10 @@ class SpiderOdometry:
         self.imu_yaw_offset = 0.0
         self.imu_pitch_offset = 0.0
         self.imu_roll_offset = 0.0
+
+        # Set true when loading hexapod_spider_description (root link base_footprint -> base_link z=0.188862)
+        self.publish_base_footprint = rospy.get_param('~publish_base_footprint', False)
+        self.base_link_height = rospy.get_param('~base_link_height', 0.188862)
         
         self.last_time = rospy.Time.now()
         
@@ -99,18 +103,20 @@ class SpiderOdometry:
         
         # 1. SLAM Toolbox requires a strictly 2D odometry frame (Pitch=0, Roll=0).
         odom_quat_2d = tf.transformations.quaternion_from_euler(0.0, 0.0, self.th)
+        child_frame_2d = "base_footprint" if self.publish_base_footprint else "base_link"
         self.odom_broadcaster.sendTransform(
             (self.x, self.y, 0.0),
             odom_quat_2d,
             current_time,
-            "base_link",
+            child_frame_2d,
             "odom"
         )
         
         # 2. Octomap Server needs the TRUE 3D tilt of the robot to map the ceiling and floor!
         odom_quat_3d = tf.transformations.quaternion_from_euler(self.roll, self.pitch, self.th)
+        z_3d = self.base_link_height if self.publish_base_footprint else 0.0
         self.odom_broadcaster.sendTransform(
-            (self.x, self.y, 0.0),
+            (self.x, self.y, z_3d),
             odom_quat_3d,
             current_time,
             "base_link_3d",
@@ -120,7 +126,7 @@ class SpiderOdometry:
         odom = Odometry()
         odom.header.stamp = current_time
         odom.header.frame_id = "odom"
-        odom.child_frame_id = "base_link"
+        odom.child_frame_id = child_frame_2d
         
         odom.pose.pose = Pose(Point(self.x, self.y, 0.0), Quaternion(*odom_quat_2d))
         odom.twist.twist.linear.x = self.vx

@@ -1,19 +1,28 @@
 <launch>
-  <!-- 1. Load Robot URDF Description -->
-  <param name="robot_description" textfile="$(find phantomx_description)/urdf/phantomx.urdf" />
+  <!-- 1. Load Robot URDF Description (hexapod_spider_description REV 3.0) -->
+  <param name="robot_description" textfile="$(find hexapod_spider_description)/urdf/hexapod_spider_description.urdf" />
 
-  <!-- 2. Robot State Publisher (Converts joint states to TF for RViz) -->
-  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" output="screen" />
+  <!-- 2. Translate legacy feedback joint names to hexapod_spider_description names -->
+  <node name="joint_state_urdf_bridge" pkg="phantomx_gazebo" type="joint_state_urdf_bridge.py" output="screen">
+    <param name="direction" value="forward"/>
+    <param name="input_topic" value="/joint_states"/>
+    <param name="output_topic" value="/hexapod/urdf_joint_states"/>
+  </node>
 
-  <!-- 3. Real Hardware ADC Feedback Publisher -->
+  <!-- 3. Robot State Publisher (Converts joint states to TF for RViz) -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" output="screen">
+    <remap from="joint_states" to="/hexapod/urdf_joint_states"/>
+  </node>
+
+  <!-- 4. Real Hardware ADC Feedback Publisher -->
   <node name="real_feedback_publisher" pkg="phantomx_gazebo" type="real_feedback_publisher.py" output="screen">
-    <!-- Remap output directly to standard /joint_states so RViz sees it natively -->
+    <!-- Remap output directly to standard /joint_states -->
     <param name="feedback_topic" value="/joint_states" />
   </node>
 
-  <!-- 4. LSC-32 Hardware Bridge (Optional, starts the serial bridge if needed later) -->
+  <!-- 5. LSC-32 Hardware Bridge (Optional, starts the serial bridge if needed later) -->
   <node name="lsc32_hardware_bridge" pkg="phantomx_gazebo" type="lsc32_hardware_bridge.py" output="screen" />
 
-  <!-- 5. Launch RViz -->
-  <node name="rviz" pkg="rviz" type="rviz" output="screen" />
+  <!-- 6. Launch RViz -->
+  <node name="rviz" pkg="rviz" type="rviz" output="screen" args="-d $(find hexapod_spider_description)/rviz/hexapod.rviz" />
 </launch>

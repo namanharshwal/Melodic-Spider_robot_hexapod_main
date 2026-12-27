@@ -1,0 +1,25 @@
+<launch>
+  <arg name="paused" default="false"/>
+  <arg name="use_sim_time" default="true"/>
+  <arg name="gui" default="true"/>
+  <arg name="z" default="0.22"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="paused" value="$(arg paused)"/>
+    <arg name="use_sim_time" value="$(arg use_sim_time)"/>
+    <arg name="gui" value="$(arg gui)"/>
+  </include>
+
+  <param name="robot_description" command="$(find xacro)/xacro --inorder '$(find hexapod_spider_description)/urdf/hexapod_spider_description.xacro'"/>
+  <rosparam file="$(find hexapod_spider_description)/config/hexapod_controllers.yaml" command="load"/>
+
+  <node name="spawn_hexapod" pkg="gazebo_ros" type="spawn_model" output="screen"
+        args="-param robot_description -urdf -model hexapod_spider -z $(arg z)"/>
+
+  <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false"
+        output="screen" ns="/hexapod" args="joint_state_controller fl_coxa_joint_controller fl_femur_joint_controller fl_tibia_joint_controller ml_coxa_joint_controller ml_femur_joint_controller ml_tibia_joint_controller rl_coxa_joint_controller rl_femur_joint_controller rl_tibia_joint_controller fr_coxa_joint_controller fr_femur_joint_controller fr_tibia_joint_controller mr_coxa_joint_controller mr_femur_joint_controller mr_tibia_joint_controller rr_coxa_joint_controller rr_femur_joint_controller rr_tibia_joint_controller"/>
+
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher">
+    <remap from="/joint_states" to="/hexapod/joint_states"/>
+  </node>
+</launch>

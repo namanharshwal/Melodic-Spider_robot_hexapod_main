@@ -1,0 +1,45 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+  - Class: rviz/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz/Grid
+      Name: Grid
+      Enabled: true
+      Plane Cell Count: 20
+      Cell Size: 0.1
+    - Class: rviz/RobotModel
+      Name: RobotModel
+      Enabled: true
+      Robot Description: robot_description
+      Visual Enabled: true
+      Collision Enabled: false
+    - Class: rviz/TF
+      Name: TF
+      Enabled: true
+      Frame Timeout: 15
+      Show Arrows: true
+      Show Axes: true
+      Show Names: false
+      Marker Scale: 0.08
+    - Class: rviz/LaserScan
+      Name: MultiScan136
+      Enabled: true
+      Topic: /scan
+      Size (m): 0.02
+      Color Transformer: FlatColor
+      Color: 0; 255; 128
+  Global Options:
+    Background Color: 48; 48; 56
+    Fixed Frame: base_footprint
+    Frame Rate: 30
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 1.05
+      Focal Point: {X: 0.0, Y: 0.0, Z: 0.20}
+      Pitch: 0.45
+      Yaw: 0.75

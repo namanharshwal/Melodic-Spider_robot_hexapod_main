@@ -1,6 +1,6 @@
 <launch>
-  <!-- Load URDF -->
-  <param name="robot_description" command="$(find xacro)/xacro $(find phantomx_description)/urdf/phantomx.xacro" />
+  <!-- Load URDF (hexapod_spider_description REV 3.0) -->
+  <param name="robot_description" textfile="$(find hexapod_spider_description)/urdf/hexapod_spider_description.urdf" />
 
   <!-- Start the Hardware Bridge -->
   <node name="lsc32_hardware_bridge" pkg="phantomx_gazebo" type="lsc32_hardware_bridge.py" output="screen" respawn="true">
@@ -13,11 +13,20 @@
     <param name="sim_joint_states_topic" value="/phantomx/gui_commands" />
   </node>
 
+  <!-- Translate legacy joint names to hexapod_spider_description joint names for RViz -->
+  <node name="joint_state_urdf_bridge" pkg="phantomx_gazebo" type="joint_state_urdf_bridge.py" output="screen">
+    <param name="direction" value="forward"/>
+    <param name="input_topic" value="/joint_states"/>
+    <param name="output_topic" value="/hexapod/urdf_joint_states"/>
+  </node>
+
   <!-- Start the Robot State Publisher for RViz -->
-  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher">
+    <remap from="joint_states" to="/hexapod/urdf_joint_states" />
+  </node>
 
   <!-- Start RViz -->
-  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find phantomx_gazebo)/rviz/phantomx.rviz" />
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find hexapod_spider_description)/rviz/hexapod.rviz" />
 
   <!-- START THE NEW GAIT ENGINE -->
   <node name="spider_gait_engine" pkg="phantomx_gazebo" type="spider_gait_engine.py" output="screen" />

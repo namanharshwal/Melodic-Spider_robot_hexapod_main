@@ -7,24 +7,37 @@
 
   <group if="$(eval arg('mode') == 'hardware_only' or arg('mode') == 'both')">
     <param name="robot_description"
-           command="$(find xacro)/xacro $(find phantomx_description)/urdf/phantomx.xacro"/>
+           textfile="$(find hexapod_spider_description)/urdf/hexapod_spider_description.urdf"/>
 
-    <node pkg="robot_state_publisher"
+    <node if="$(eval arg('mode') == 'hardware_only')"
+          pkg="robot_state_publisher"
           type="robot_state_publisher"
           name="robot_state_publisher"
-          output="screen"/>
+          output="screen">
+      <remap from="joint_states" to="/hexapod/gui_joint_states"/>
+    </node>
 
     <node pkg="joint_state_publisher_gui"
           type="joint_state_publisher_gui"
           name="joint_state_publisher_gui"
           output="screen">
-      <remap from="joint_states" to="/phantomx/joint_states"/>
+      <remap from="joint_states" to="/hexapod/gui_joint_states"/>
+    </node>
+
+    <node pkg="phantomx_gazebo"
+          type="joint_state_urdf_bridge.py"
+          name="joint_state_urdf_bridge_rev"
+          output="screen">
+      <param name="direction" value="reverse"/>
+      <param name="input_topic" value="/hexapod/gui_joint_states"/>
+      <param name="output_topic" value="/phantomx/joint_states"/>
     </node>
 
     <node pkg="rviz"
           type="rviz"
           name="rviz"
-          output="screen"/>
+          output="screen"
+          args="-d $(find hexapod_spider_description)/rviz/hexapod.rviz"/>
   </group>
 
   <node pkg="phantomx_gazebo"

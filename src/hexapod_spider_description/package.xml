@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>hexapod_spider_description</name>
+  <version>1.0.0</version>
+  <description>
+    Complete ROS Melodic (Ubuntu 18.04) URDF description package for the 18-DOF
+    Hexapod Spider Robot (Jetson Nano 4GB + SICK multiScan136 + 18x RDS3115 MG).
+    Exported from SolidWorks 2024 with verified collision-free mates and joint limits.
+  </description>
+  <maintainer email="developer@example.com">Hexapod Developer</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>urdf</depend>
+  <depend>xacro</depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher_gui</exec_depend>
+  <exec_depend>rviz</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>joint_state_controller</exec_depend>
+  <exec_depend>position_controllers</exec_depend>
+
+  <export>
+    <architecture_independent/>
+  </export>
+</package>

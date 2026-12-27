@@ -1,7 +1,8 @@
 <launch>
   <arg name="use_gui" default="true"/>
   <arg name="use_rviz" default="true"/>
-  <arg name="gui_topic" default="/phantomx/gui_joint_states"/>
+  <arg name="gui_topic" default="/hexapod/gui_joint_states"/>
+  <arg name="legacy_gui_topic" default="/phantomx/gui_joint_states"/>
   <arg name="real_feedback_topic" default="/phantomx/real_joint_states"/>
 
   <include file="$(find phantomx_gazebo)/launch/phantomx_gazebo.launch"/>
@@ -15,10 +16,19 @@
   </node>
 
   <node pkg="phantomx_gazebo"
+        type="joint_state_urdf_bridge.py"
+        name="joint_state_urdf_bridge_rev"
+        output="screen">
+    <param name="direction" value="reverse"/>
+    <param name="input_topic" value="$(arg gui_topic)"/>
+    <param name="output_topic" value="$(arg legacy_gui_topic)"/>
+  </node>
+
+  <node pkg="phantomx_gazebo"
         type="jsp_to_gazebo_commands.py"
         name="jsp_to_gazebo_commands"
         output="screen">
-    <param name="input_joint_states_topic" value="$(arg gui_topic)"/>
+    <param name="input_joint_states_topic" value="$(arg legacy_gui_topic)"/>
   </node>
 
   <node pkg="phantomx_gazebo"
@@ -27,7 +37,7 @@
         output="screen"
         respawn="true"
         respawn_delay="3.0">
-    <param name="input_joint_states_topic" value="$(arg gui_topic)"/>
+    <param name="input_joint_states_topic" value="$(arg legacy_gui_topic)"/>
     <param name="publish_feedback" value="false"/>
   </node>
 
@@ -45,7 +55,8 @@
         pkg="rviz"
         type="rviz"
         name="rviz"
-        output="screen"/>
+        output="screen"
+        args="-d $(find hexapod_spider_description)/rviz/hexapod.rviz"/>
 
   <node name="teleop"
         pkg="teleop_twist_keyboard"

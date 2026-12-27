@@ -9,10 +9,15 @@
   <arg name="octomap_file" default="$(find hexapod)/../pointcloud/lab_505_marik_center.bt"/>
 
   <!-- 1. ROBOT DRIVERS & HARDWARE (Same as SLAM launch) -->
-  <param name="robot_description" command="$(find xacro)/xacro --inorder $(find phantomx_description)/urdf/phantomx.xacro" />  
+  <param name="robot_description" textfile="$(find hexapod_spider_description)/urdf/hexapod_spider_description.urdf" />
   <node name="spider_gait_engine" pkg="phantomx_gazebo" type="spider_gait_engine.py" output="screen" />
+  <node name="joint_state_urdf_bridge" pkg="phantomx_gazebo" type="joint_state_urdf_bridge.py" output="screen">
+    <param name="direction" value="forward"/>
+    <param name="input_topic" value="/phantomx/gui_commands"/>
+    <param name="output_topic" value="/hexapod/urdf_joint_states"/>
+  </node>
   <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" output="screen">
-    <remap from="joint_states" to="/phantomx/gui_commands" />
+    <remap from="joint_states" to="/hexapod/urdf_joint_states" />
   </node>
   <node name="lsc32_hardware_bridge" pkg="phantomx_gazebo" type="lsc32_hardware_bridge.py" output="screen">
     <param name="port" value="/dev/ttyUSB0"/>
@@ -26,10 +31,13 @@
     <arg name="udp_receiver_ip" value="192.168.0.10"/>
     <arg name="publish_frame_id" value="cloud"/>
   </include>
-  <node pkg="tf" type="static_transform_publisher" name="hexapod_to_lidar_3d" args="0 0 0.15 0 0 0 base_link_3d cloud 100" />
-  <node pkg="tf" type="static_transform_publisher" name="hexapod_to_lidar_2d" args="0 0 0.15 0 0 0 base_link cloud_flat 100" />
+  <node pkg="tf" type="static_transform_publisher" name="hexapod_to_lidar_3d" args="0 0 0.188755 0 0 0 base_link_3d cloud 100" />
+  <node pkg="tf" type="static_transform_publisher" name="hexapod_to_lidar_2d" args="0 0 0.188755 0 0 0 base_link cloud_flat 100" />
   
-  <node pkg="phantomx_gazebo" type="spider_odometry.py" name="spider_odometry" output="screen" />
+  <node pkg="phantomx_gazebo" type="spider_odometry.py" name="spider_odometry" output="screen">
+    <param name="publish_base_footprint" value="true"/>
+    <param name="base_link_height" value="0.188862"/>
+  </node>
   <node pkg="phantomx_gazebo" type="mapping_filter.py" name="mapping_filter" output="screen" />
 
   <!-- ==================================================================== -->
@@ -68,7 +76,6 @@
 
   <!-- ==================================================================== -->
   <!-- 6. RVIZ                                                              -->
-                                                              -->
   <!-- ==================================================================== -->
   <node if="$(arg use_rviz)" pkg="rviz" type="rviz" name="rviz" output="screen" 
         args="-d $(find hexapod)/rviz/spider.rviz"/>

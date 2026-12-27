@@ -34,6 +34,18 @@ Toolbars:
 Visualization Manager:
   Class: ''
   Displays:
+  - Alpha: 1
+    Class: rviz/RobotModel
+    Collision Enabled: false
+    Enabled: true
+    Links:
+      All Links Enabled: true
+    Name: RobotModel
+    Robot Description: robot_description
+    TF Prefix: ''
+    Update Interval: 0
+    Value: true
+    Visual Enabled: true
   - Alpha: 0.5
     Cell Size: 1
     Class: rviz/Grid

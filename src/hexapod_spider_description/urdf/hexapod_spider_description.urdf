@@ -1,0 +1,940 @@
+<?xml version="1.0" ?>
+<robot name="hexapod_spider_description">
+  <material name="cad_black_rubber_ball">
+    <color rgba="0.090 0.095 0.105 1.000"/>
+  </material>
+  <material name="cad_tibia_slate">
+    <color rgba="0.240 0.250 0.280 1.000"/>
+  </material>
+  <material name="cad_femur_black">
+    <color rgba="0.120 0.130 0.140 1.000"/>
+  </material>
+  <material name="cad_coxa_silver">
+    <color rgba="0.880 0.890 0.900 1.000"/>
+  </material>
+  <material name="cad_stainless_m3">
+    <color rgba="0.780 0.800 0.840 1.000"/>
+  </material>
+  <material name="cad_nameplate_gold">
+    <color rgba="0.960 0.780 0.250 1.000"/>
+  </material>
+  <material name="cad_nameplate_obsidian">
+    <color rgba="0.090 0.100 0.130 1.000"/>
+  </material>
+  <material name="cad_servo_black">
+    <color rgba="0.120 0.130 0.140 1.000"/>
+  </material>
+  <material name="cad_fan_black">
+    <color rgba="0.130 0.140 0.150 1.000"/>
+  </material>
+  <material name="cad_jetson_dark">
+    <color rgba="0.210 0.230 0.250 1.000"/>
+  </material>
+  <material name="cad_jetsoncase_slate">
+    <color rgba="0.280 0.300 0.330 1.000"/>
+  </material>
+  <material name="cad_clamp_silver">
+    <color rgba="0.720 0.740 0.770 1.000"/>
+  </material>
+  <material name="cad_bottom_graphite">
+    <color rgba="0.220 0.230 0.260 1.000"/>
+  </material>
+  <material name="cad_plate_gunmetal">
+    <color rgba="0.500 0.520 0.550 1.000"/>
+  </material>
+  <material name="cad_lidar_graphite">
+    <color rgba="0.190 0.200 0.220 1.000"/>
+  </material>
+  <material name="cad_cover_charcoal">
+    <color rgba="0.160 0.170 0.190 1.000"/>
+  </material>
+  <link name="base_footprint"/>
+  <joint name="base_footprint_to_base_link" type="fixed">
+    <origin xyz="0 0 0.188862" rpy="0 0 0"/>
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+  </joint>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.012582 0.000230 0.079521" rpy="0 0 0"/>
+      <mass value="2.064031"/>
+      <inertia ixx="0.01611536" ixy="0.00000000" ixz="0.00000000" iyy="0.01870733" iyz="0.00000000" izz="0.01351326"/>
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/base_link_collision.STL"/>
+      </geometry>
+    </collision>
+    <visual name="base_cover">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/base_cover.STL"/>
+      </geometry>
+      <material name="cad_cover_charcoal"/>
+    </visual>
+    <visual name="base_lidar">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/base_lidar.STL"/>
+      </geometry>
+      <material name="cad_lidar_graphite"/>
+    </visual>
+    <visual name="base_top_plate">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/base_top_plate.STL"/>
+      </geometry>
+      <material name="cad_plate_gunmetal"/>
+    </visual>
+    <visual name="base_bottom">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/base_bottom.STL"/>
+      </geometry>
+      <material name="cad_bottom_graphite"/>
+    </visual>
+    <visual name="base_clamps">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/base_clamps.STL"/>
+      </geometry>
+      <material name="cad_clamp_silver"/>
+    </visual>
+    <visual name="base_jetsoncase">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/base_jetsoncase.STL"/>
+      </geometry>
+      <material name="cad_jetsoncase_slate"/>
+    </visual>
+    <visual name="base_jetson">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/base_jetson.STL"/>
+      </geometry>
+      <material name="cad_jetson_dark"/>
+    </visual>
+    <visual name="base_fan80">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/base_fan80.STL"/>
+      </geometry>
+      <material name="cad_fan_black"/>
+    </visual>
+    <visual name="base_servos">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/base_servos.STL"/>
+      </geometry>
+      <material name="cad_servo_black"/>
+    </visual>
+    <visual name="nameplate_obsidian">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/nameplate_base_ros.STL"/>
+      </geometry>
+      <material name="cad_nameplate_obsidian"/>
+    </visual>
+    <visual name="nameplate_gold">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/nameplate_gold_ros.STL"/>
+      </geometry>
+      <material name="cad_nameplate_gold"/>
+    </visual>
+    <visual name="base_fasteners">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/base_link_fasteners.STL"/>
+      </geometry>
+      <material name="cad_stainless_m3"/>
+    </visual>
+  </link>
+  <link name="lidar_link"/>
+  <joint name="base_to_lidar_joint" type="fixed">
+    <origin xyz="0.000000 0.000000 0.188755" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+  </joint>
+  <link name="imu_link"/>
+  <joint name="base_to_imu_joint" type="fixed">
+    <origin xyz="0 0 0.025" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+  </joint>
+  <link name="fl_coxa_link">
+    <inertial>
+      <origin xyz="0.040497 0.000816 -0.001044" rpy="0 0 0"/>
+      <mass value="0.073395"/>
+      <inertia ixx="0.00002372" ixy="0.00000000" ixz="0.00000000" iyy="0.00003185" iyz="0.00000000" izz="0.00003185"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/fl_coxa_link.STL"/>
+      </geometry>
+      <material name="cad_coxa_silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/fl_coxa_link_collision.STL"/>
+      </geometry>
+    </collision>
+    <visual name="fl_coxa_link_fasteners">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/fl_coxa_link_fasteners.STL"/>
+      </geometry>
+      <material name="cad_stainless_m3"/>
+    </visual>
+  </link>
+  <joint name="fl_coxa_joint" type="revolute">
+    <origin xyz="0.120496 0.059496 0.001100" rpy="0 0 0.785398"/>
+    <parent link="base_link"/>
+    <child link="fl_coxa_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.349066" upper="0.349066" effort="1.471" velocity="6.280"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="fl_femur_link">
+    <inertial>
+      <origin xyz="0.077238 -0.000039 0.000000" rpy="0 0 0"/>
+      <mass value="0.065106"/>
+      <inertia ixx="0.00001128" ixy="0.00000000" ixz="0.00000000" iyy="0.00002979" iyz="0.00000000" izz="0.00003824"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/fl_femur_link.STL"/>
+      </geometry>
+      <material name="cad_femur_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/fl_femur_link_collision.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="fl_femur_joint" type="revolute">
+    <origin xyz="0.034000 0.000900 -0.001100" rpy="0 0 0"/>
+    <parent link="fl_coxa_link"/>
+    <child link="fl_femur_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.308997" upper="1.308997" effort="1.471" velocity="6.280"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="fl_tibia_link">
+    <inertial>
+      <origin xyz="0.041985 0.000002 0.000019" rpy="0 0 0"/>
+      <mass value="0.026855"/>
+      <inertia ixx="0.00001618" ixy="-0.00000000" ixz="-0.00000003" iyy="0.00006738" iyz="-0.00000000" izz="0.00007953"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/fl_tibia_link.STL"/>
+      </geometry>
+      <material name="cad_tibia_slate"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/fl_tibia_link_collision.STL"/>
+      </geometry>
+    </collision>
+    <visual name="fl_tibia_link_fasteners">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/fl_tibia_link_fasteners.STL"/>
+      </geometry>
+      <material name="cad_stainless_m3"/>
+    </visual>
+  </link>
+  <joint name="fl_tibia_joint" type="revolute">
+    <origin xyz="0.089400 -0.000000 0.000000" rpy="0 0 0"/>
+    <parent link="fl_femur_link"/>
+    <child link="fl_tibia_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.483530" upper="1.483530" effort="1.471" velocity="6.280"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="fl_foot_link"/>
+  <link name="ml_coxa_link">
+    <inertial>
+      <origin xyz="0.040497 -0.000994 -0.001044" rpy="0 0 0"/>
+      <mass value="0.073395"/>
+      <inertia ixx="0.00002372" ixy="0.00000000" ixz="0.00000000" iyy="0.00003185" iyz="0.00000000" izz="0.00003185"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/ml_coxa_link.STL"/>
+      </geometry>
+      <material name="cad_coxa_silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/ml_coxa_link_collision.STL"/>
+      </geometry>
+    </collision>
+    <visual name="ml_coxa_link_fasteners">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/ml_coxa_link_fasteners.STL"/>
+      </geometry>
+      <material name="cad_stainless_m3"/>
+    </visual>
+  </link>
+  <joint name="ml_coxa_joint" type="revolute">
+    <origin xyz="0.000000 0.101000 0.001100" rpy="0 0 1.570796"/>
+    <parent link="base_link"/>
+    <child link="ml_coxa_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.349066" upper="0.349066" effort="1.471" velocity="6.280"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="ml_femur_link">
+    <inertial>
+      <origin xyz="0.077238 0.000039 -0.000000" rpy="0 0 0"/>
+      <mass value="0.065106"/>
+      <inertia ixx="0.00001128" ixy="0.00000000" ixz="0.00000000" iyy="0.00002979" iyz="0.00000000" izz="0.00003824"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/ml_femur_link.STL"/>
+      </geometry>
+      <material name="cad_femur_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/ml_femur_link_collision.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="ml_femur_joint" type="revolute">
+    <origin xyz="0.034000 -0.001100 -0.001100" rpy="0 0 0"/>
+    <parent link="ml_coxa_link"/>
+    <child link="ml_femur_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.308997" upper="1.308997" effort="1.471" velocity="6.280"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="ml_tibia_link">
+    <inertial>
+      <origin xyz="0.041985 0.000002 0.000019" rpy="0 0 0"/>
+      <mass value="0.026855"/>
+      <inertia ixx="0.00001618" ixy="-0.00000000" ixz="-0.00000003" iyy="0.00006738" iyz="-0.00000000" izz="0.00007953"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/ml_tibia_link.STL"/>
+      </geometry>
+      <material name="cad_tibia_slate"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/ml_tibia_link_collision.STL"/>
+      </geometry>
+    </collision>
+    <visual name="ml_tibia_link_fasteners">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/ml_tibia_link_fasteners.STL"/>
+      </geometry>
+      <material name="cad_stainless_m3"/>
+    </visual>
+  </link>
+  <joint name="ml_tibia_joint" type="revolute">
+    <origin xyz="0.089400 0.000000 0.000000" rpy="0 0 0"/>
+    <parent link="ml_femur_link"/>
+    <child link="ml_tibia_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.483530" upper="1.483530" effort="1.471" velocity="6.280"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="ml_foot_link"/>
+  <link name="rl_coxa_link">
+    <inertial>
+      <origin xyz="0.040497 0.000816 -0.001044" rpy="0 0 0"/>
+      <mass value="0.073395"/>
+      <inertia ixx="0.00002372" ixy="0.00000000" ixz="0.00000000" iyy="0.00003185" iyz="0.00000000" izz="0.00003185"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/rl_coxa_link.STL"/>
+      </geometry>
+      <material name="cad_coxa_silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/rl_coxa_link_collision.STL"/>
+      </geometry>
+    </collision>
+    <visual name="rl_coxa_link_fasteners">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/rl_coxa_link_fasteners.STL"/>
+      </geometry>
+      <material name="cad_stainless_m3"/>
+    </visual>
+  </link>
+  <joint name="rl_coxa_joint" type="revolute">
+    <origin xyz="-0.120496 0.059496 0.001100" rpy="0 0 2.356194"/>
+    <parent link="base_link"/>
+    <child link="rl_coxa_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.349066" upper="0.349066" effort="1.471" velocity="6.280"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="rl_femur_link">
+    <inertial>
+      <origin xyz="0.077238 -0.000039 0.000000" rpy="0 0 0"/>
+      <mass value="0.065106"/>
+      <inertia ixx="0.00001128" ixy="0.00000000" ixz="0.00000000" iyy="0.00002979" iyz="0.00000000" izz="0.00003824"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/rl_femur_link.STL"/>
+      </geometry>
+      <material name="cad_femur_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/rl_femur_link_collision.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rl_femur_joint" type="revolute">
+    <origin xyz="0.034000 0.000900 -0.001100" rpy="0 0 0"/>
+    <parent link="rl_coxa_link"/>
+    <child link="rl_femur_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.308997" upper="1.308997" effort="1.471" velocity="6.280"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="rl_tibia_link">
+    <inertial>
+      <origin xyz="0.041985 0.000002 0.000019" rpy="0 0 0"/>
+      <mass value="0.026855"/>
+      <inertia ixx="0.00001618" ixy="-0.00000000" ixz="-0.00000003" iyy="0.00006738" iyz="-0.00000000" izz="0.00007953"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/rl_tibia_link.STL"/>
+      </geometry>
+      <material name="cad_tibia_slate"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/rl_tibia_link_collision.STL"/>
+      </geometry>
+    </collision>
+    <visual name="rl_tibia_link_fasteners">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/rl_tibia_link_fasteners.STL"/>
+      </geometry>
+      <material name="cad_stainless_m3"/>
+    </visual>
+  </link>
+  <joint name="rl_tibia_joint" type="revolute">
+    <origin xyz="0.089400 0.000000 0.000000" rpy="0 0 0"/>
+    <parent link="rl_femur_link"/>
+    <child link="rl_tibia_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.483530" upper="1.483530" effort="1.471" velocity="6.280"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="rl_foot_link"/>
+  <link name="fr_coxa_link">
+    <inertial>
+      <origin xyz="0.040497 -0.000900 -0.001044" rpy="0 0 0"/>
+      <mass value="0.073395"/>
+      <inertia ixx="0.00002372" ixy="0.00000000" ixz="0.00000000" iyy="0.00003185" iyz="0.00000000" izz="0.00003185"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/fr_coxa_link.STL"/>
+      </geometry>
+      <material name="cad_coxa_silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/fr_coxa_link_collision.STL"/>
+      </geometry>
+    </collision>
+    <visual name="fr_coxa_link_fasteners">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/fr_coxa_link_fasteners.STL"/>
+      </geometry>
+      <material name="cad_stainless_m3"/>
+    </visual>
+  </link>
+  <joint name="fr_coxa_joint" type="revolute">
+    <origin xyz="0.120496 -0.059496 0.001100" rpy="0 0 -0.785398"/>
+    <parent link="base_link"/>
+    <child link="fr_coxa_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.349066" upper="0.349066" effort="1.471" velocity="6.280"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="fr_femur_link">
+    <inertial>
+      <origin xyz="0.077238 -0.000039 0.000000" rpy="0 0 0"/>
+      <mass value="0.065106"/>
+      <inertia ixx="0.00001128" ixy="0.00000000" ixz="0.00000000" iyy="0.00002979" iyz="0.00000000" izz="0.00003824"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/fr_femur_link.STL"/>
+      </geometry>
+      <material name="cad_femur_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/fr_femur_link_collision.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="fr_femur_joint" type="revolute">
+    <origin xyz="0.034000 -0.000900 -0.001100" rpy="0 0 0"/>
+    <parent link="fr_coxa_link"/>
+    <child link="fr_femur_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.308997" upper="1.308997" effort="1.471" velocity="6.280"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="fr_tibia_link">
+    <inertial>
+      <origin xyz="0.041985 0.000002 0.000019" rpy="0 0 0"/>
+      <mass value="0.026855"/>
+      <inertia ixx="0.00001618" ixy="-0.00000000" ixz="-0.00000003" iyy="0.00006738" iyz="-0.00000000" izz="0.00007953"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/fr_tibia_link.STL"/>
+      </geometry>
+      <material name="cad_tibia_slate"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/fr_tibia_link_collision.STL"/>
+      </geometry>
+    </collision>
+    <visual name="fr_tibia_link_fasteners">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/fr_tibia_link_fasteners.STL"/>
+      </geometry>
+      <material name="cad_stainless_m3"/>
+    </visual>
+  </link>
+  <joint name="fr_tibia_joint" type="revolute">
+    <origin xyz="0.089400 -0.000000 0.000000" rpy="0 0 0"/>
+    <parent link="fr_femur_link"/>
+    <child link="fr_tibia_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.483530" upper="1.483530" effort="1.471" velocity="6.280"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="fr_foot_link"/>
+  <link name="mr_coxa_link">
+    <inertial>
+      <origin xyz="0.040497 0.001078 -0.001044" rpy="0 0 0"/>
+      <mass value="0.073395"/>
+      <inertia ixx="0.00002372" ixy="0.00000000" ixz="0.00000000" iyy="0.00003185" iyz="0.00000000" izz="0.00003185"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/mr_coxa_link.STL"/>
+      </geometry>
+      <material name="cad_coxa_silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/mr_coxa_link_collision.STL"/>
+      </geometry>
+    </collision>
+    <visual name="mr_coxa_link_fasteners">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/mr_coxa_link_fasteners.STL"/>
+      </geometry>
+      <material name="cad_stainless_m3"/>
+    </visual>
+  </link>
+  <joint name="mr_coxa_joint" type="revolute">
+    <origin xyz="0.000000 -0.101000 0.001100" rpy="0 0 -1.570796"/>
+    <parent link="base_link"/>
+    <child link="mr_coxa_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.349066" upper="0.349066" effort="1.471" velocity="6.280"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="mr_femur_link">
+    <inertial>
+      <origin xyz="0.077238 0.000039 -0.000000" rpy="0 0 0"/>
+      <mass value="0.065106"/>
+      <inertia ixx="0.00001128" ixy="0.00000000" ixz="0.00000000" iyy="0.00002979" iyz="0.00000000" izz="0.00003824"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/mr_femur_link.STL"/>
+      </geometry>
+      <material name="cad_femur_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/mr_femur_link_collision.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mr_femur_joint" type="revolute">
+    <origin xyz="0.034000 0.001100 -0.001100" rpy="0 0 0"/>
+    <parent link="mr_coxa_link"/>
+    <child link="mr_femur_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.308997" upper="1.308997" effort="1.471" velocity="6.280"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="mr_tibia_link">
+    <inertial>
+      <origin xyz="0.041985 0.000002 0.000019" rpy="0 0 0"/>
+      <mass value="0.026855"/>
+      <inertia ixx="0.00001618" ixy="-0.00000000" ixz="-0.00000003" iyy="0.00006738" iyz="-0.00000000" izz="0.00007953"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/mr_tibia_link.STL"/>
+      </geometry>
+      <material name="cad_tibia_slate"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/mr_tibia_link_collision.STL"/>
+      </geometry>
+    </collision>
+    <visual name="mr_tibia_link_fasteners">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/mr_tibia_link_fasteners.STL"/>
+      </geometry>
+      <material name="cad_stainless_m3"/>
+    </visual>
+  </link>
+  <joint name="mr_tibia_joint" type="revolute">
+    <origin xyz="0.089400 0.000000 0.000000" rpy="0 0 0"/>
+    <parent link="mr_femur_link"/>
+    <child link="mr_tibia_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.483530" upper="1.483530" effort="1.471" velocity="6.280"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="mr_foot_link"/>
+  <link name="rr_coxa_link">
+    <inertial>
+      <origin xyz="0.040497 -0.000900 -0.001044" rpy="0 0 0"/>
+      <mass value="0.073395"/>
+      <inertia ixx="0.00002372" ixy="0.00000000" ixz="0.00000000" iyy="0.00003185" iyz="0.00000000" izz="0.00003185"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/rr_coxa_link.STL"/>
+      </geometry>
+      <material name="cad_coxa_silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/rr_coxa_link_collision.STL"/>
+      </geometry>
+    </collision>
+    <visual name="rr_coxa_link_fasteners">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/rr_coxa_link_fasteners.STL"/>
+      </geometry>
+      <material name="cad_stainless_m3"/>
+    </visual>
+  </link>
+  <joint name="rr_coxa_joint" type="revolute">
+    <origin xyz="-0.120496 -0.059496 0.001100" rpy="0 0 -2.356194"/>
+    <parent link="base_link"/>
+    <child link="rr_coxa_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.349066" upper="0.349066" effort="1.471" velocity="6.280"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="rr_femur_link">
+    <inertial>
+      <origin xyz="0.077238 -0.000039 0.000000" rpy="0 0 0"/>
+      <mass value="0.065106"/>
+      <inertia ixx="0.00001128" ixy="0.00000000" ixz="0.00000000" iyy="0.00002979" iyz="0.00000000" izz="0.00003824"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/rr_femur_link.STL"/>
+      </geometry>
+      <material name="cad_femur_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/rr_femur_link_collision.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rr_femur_joint" type="revolute">
+    <origin xyz="0.034000 -0.000900 -0.001100" rpy="0 0 0"/>
+    <parent link="rr_coxa_link"/>
+    <child link="rr_femur_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.308997" upper="1.308997" effort="1.471" velocity="6.280"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="rr_tibia_link">
+    <inertial>
+      <origin xyz="0.041985 0.000002 0.000019" rpy="0 0 0"/>
+      <mass value="0.026855"/>
+      <inertia ixx="0.00001618" ixy="-0.00000000" ixz="-0.00000003" iyy="0.00006738" iyz="-0.00000000" izz="0.00007953"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/rr_tibia_link.STL"/>
+      </geometry>
+      <material name="cad_tibia_slate"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/rr_tibia_link_collision.STL"/>
+      </geometry>
+    </collision>
+    <visual name="rr_tibia_link_fasteners">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/rr_tibia_link_fasteners.STL"/>
+      </geometry>
+      <material name="cad_stainless_m3"/>
+    </visual>
+  </link>
+  <joint name="rr_tibia_joint" type="revolute">
+    <origin xyz="0.089400 -0.000000 0.000000" rpy="0 0 0"/>
+    <parent link="rr_femur_link"/>
+    <child link="rr_tibia_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.483530" upper="1.483530" effort="1.471" velocity="6.280"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <link name="rr_foot_link"/>
+  <link name="fl_foot_ball_link">
+    <inertial>
+      <origin xyz="0.004583 0.000000 -0.000000" rpy="0 0 0"/>
+      <mass value="0.027596"/>
+      <inertia ixx="0.00001894" ixy="0.00000000" ixz="0.00000000" iyy="0.00001824" iyz="-0.00000000" izz="0.00001534"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/black_tennis_ball_foot_shoe.STL"/>
+      </geometry>
+      <material name="cad_black_rubber_ball"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.03250"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="fl_foot_ball_joint" type="fixed">
+    <origin xyz="0.116580 0 0" rpy="0 0 0"/>
+    <parent link="fl_tibia_link"/>
+    <child link="fl_foot_ball_link"/>
+  </joint>
+  <joint name="fl_foot_joint" type="fixed">
+    <origin xyz="0.032500 0 0" rpy="0 0 0"/>
+    <parent link="fl_foot_ball_link"/>
+    <child link="fl_foot_link"/>
+  </joint>
+  <link name="ml_foot_ball_link">
+    <inertial>
+      <origin xyz="0.004583 0.000000 -0.000000" rpy="0 0 0"/>
+      <mass value="0.027596"/>
+      <inertia ixx="0.00001894" ixy="0.00000000" ixz="0.00000000" iyy="0.00001824" iyz="-0.00000000" izz="0.00001534"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/black_tennis_ball_foot_shoe.STL"/>
+      </geometry>
+      <material name="cad_black_rubber_ball"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.03250"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="ml_foot_ball_joint" type="fixed">
+    <origin xyz="0.116580 0 0" rpy="0 0 0"/>
+    <parent link="ml_tibia_link"/>
+    <child link="ml_foot_ball_link"/>
+  </joint>
+  <joint name="ml_foot_joint" type="fixed">
+    <origin xyz="0.032500 0 0" rpy="0 0 0"/>
+    <parent link="ml_foot_ball_link"/>
+    <child link="ml_foot_link"/>
+  </joint>
+  <link name="rl_foot_ball_link">
+    <inertial>
+      <origin xyz="0.004583 0.000000 -0.000000" rpy="0 0 0"/>
+      <mass value="0.027596"/>
+      <inertia ixx="0.00001894" ixy="0.00000000" ixz="0.00000000" iyy="0.00001824" iyz="-0.00000000" izz="0.00001534"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/black_tennis_ball_foot_shoe.STL"/>
+      </geometry>
+      <material name="cad_black_rubber_ball"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.03250"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rl_foot_ball_joint" type="fixed">
+    <origin xyz="0.116580 0 0" rpy="0 0 0"/>
+    <parent link="rl_tibia_link"/>
+    <child link="rl_foot_ball_link"/>
+  </joint>
+  <joint name="rl_foot_joint" type="fixed">
+    <origin xyz="0.032500 0 0" rpy="0 0 0"/>
+    <parent link="rl_foot_ball_link"/>
+    <child link="rl_foot_link"/>
+  </joint>
+  <link name="fr_foot_ball_link">
+    <inertial>
+      <origin xyz="0.004583 0.000000 -0.000000" rpy="0 0 0"/>
+      <mass value="0.027596"/>
+      <inertia ixx="0.00001894" ixy="0.00000000" ixz="0.00000000" iyy="0.00001824" iyz="-0.00000000" izz="0.00001534"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/black_tennis_ball_foot_shoe.STL"/>
+      </geometry>
+      <material name="cad_black_rubber_ball"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.03250"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="fr_foot_ball_joint" type="fixed">
+    <origin xyz="0.116580 0 0" rpy="0 0 0"/>
+    <parent link="fr_tibia_link"/>
+    <child link="fr_foot_ball_link"/>
+  </joint>
+  <joint name="fr_foot_joint" type="fixed">
+    <origin xyz="0.032500 0 0" rpy="0 0 0"/>
+    <parent link="fr_foot_ball_link"/>
+    <child link="fr_foot_link"/>
+  </joint>
+  <link name="mr_foot_ball_link">
+    <inertial>
+      <origin xyz="0.004583 0.000000 -0.000000" rpy="0 0 0"/>
+      <mass value="0.027596"/>
+      <inertia ixx="0.00001894" ixy="0.00000000" ixz="0.00000000" iyy="0.00001824" iyz="-0.00000000" izz="0.00001534"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/black_tennis_ball_foot_shoe.STL"/>
+      </geometry>
+      <material name="cad_black_rubber_ball"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.03250"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mr_foot_ball_joint" type="fixed">
+    <origin xyz="0.116580 0 0" rpy="0 0 0"/>
+    <parent link="mr_tibia_link"/>
+    <child link="mr_foot_ball_link"/>
+  </joint>
+  <joint name="mr_foot_joint" type="fixed">
+    <origin xyz="0.032500 0 0" rpy="0 0 0"/>
+    <parent link="mr_foot_ball_link"/>
+    <child link="mr_foot_link"/>
+  </joint>
+  <link name="rr_foot_ball_link">
+    <inertial>
+      <origin xyz="0.004583 0.000000 -0.000000" rpy="0 0 0"/>
+      <mass value="0.027596"/>
+      <inertia ixx="0.00001894" ixy="0.00000000" ixz="0.00000000" iyy="0.00001824" iyz="-0.00000000" izz="0.00001534"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hexapod_spider_description/meshes/black_tennis_ball_foot_shoe.STL"/>
+      </geometry>
+      <material name="cad_black_rubber_ball"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.03250"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rr_foot_ball_joint" type="fixed">
+    <origin xyz="0.116580 0 0" rpy="0 0 0"/>
+    <parent link="rr_tibia_link"/>
+    <child link="rr_foot_ball_link"/>
+  </joint>
+  <joint name="rr_foot_joint" type="fixed">
+    <origin xyz="0.032500 0 0" rpy="0 0 0"/>
+    <parent link="rr_foot_ball_link"/>
+    <child link="rr_foot_link"/>
+  </joint>
+</robot>

@@ -23,15 +23,27 @@
   <!-- 1. ROBOT MODEL & GAIT ENGINE                                         -->
   <!-- ==================================================================== -->
   
-  <!-- Load Robot URDF to param server (using xacro to generate correct URDF) -->
-  <param name="robot_description" command="$(find xacro)/xacro --inorder $(find phantomx_description)/urdf/phantomx.xacro" />  
+  <!-- Load Robot URDF (hexapod_spider_description REV 3.0) -->
+  <param name="robot_description" textfile="$(find hexapod_spider_description)/urdf/hexapod_spider_description.urdf" />
 
   <!-- Spider Gait Engine (Cartesian IK Tripod Gait - NO IMU on motors) -->
   <node name="spider_gait_engine" pkg="phantomx_gazebo" type="spider_gait_engine.py" output="screen" />
 
+  <!-- Translate legacy gait joint names <-> hexapod_spider_description URDF joint names -->
+  <node unless="$(arg use_gui_sliders)" name="joint_state_urdf_bridge" pkg="phantomx_gazebo" type="joint_state_urdf_bridge.py" output="screen">
+    <param name="direction" value="forward"/>
+    <param name="input_topic" value="/phantomx/gui_commands"/>
+    <param name="output_topic" value="/hexapod/urdf_joint_states"/>
+  </node>
+  <node if="$(arg use_gui_sliders)" name="joint_state_urdf_bridge" pkg="phantomx_gazebo" type="joint_state_urdf_bridge.py" output="screen">
+    <param name="direction" value="reverse"/>
+    <param name="input_topic" value="/phantomx/gui_joint_states"/>
+    <param name="output_topic" value="/phantomx/gui_commands_legacy"/>
+  </node>
+
   <!-- Robot State Publisher (Publishes TFs for the robot model in RViz) -->
   <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" output="screen">
-    <remap from="joint_states" to="/phantomx/gui_commands" unless="$(arg use_gui_sliders)"/>
+    <remap from="joint_states" to="/hexapod/urdf_joint_states" unless="$(arg use_gui_sliders)"/>
     <remap from="joint_states" to="/phantomx/gui_joint_states" if="$(arg use_gui_sliders)"/>
   </node>
 
@@ -52,7 +64,7 @@
     <param name="port" value="$(arg serial_port)"/>
     <param name="baud" value="$(arg serial_baud)"/>
     <param name="publish_feedback" value="false"/>
-    <param name="input_joint_states_topic" value="/phantomx/gui_joint_states" if="$(arg use_gui_sliders)"/>
+    <param name="input_joint_states_topic" value="/phantomx/gui_commands_legacy" if="$(arg use_gui_sliders)"/>
     <param name="input_joint_states_topic" value="/phantomx/gui_commands" unless="$(arg use_gui_sliders)"/>
   </node>
 
@@ -66,18 +78,21 @@
     <arg name="tf_publish_rate" value="0.0"/>
   </include>
 
-  <!-- Static transform publisher: base_link_3d to true 3D LiDAR cloud frame -->
-  <node pkg="tf" type="static_transform_publisher" name="hexapod_to_lidar_3d" args="0 0 0.15 0 0 0 base_link_3d cloud 100" />
+  <!-- Static transform publisher: base_link_3d to true 3D LiDAR cloud frame (matches lidar_link Z=0.188755) -->
+  <node pkg="tf" type="static_transform_publisher" name="hexapod_to_lidar_3d" args="0 0 0.188755 0 0 0 base_link_3d cloud 100" />
   
   <!-- Static transform publisher: base_link to flat 2D LiDAR cloud frame -->
-  <node pkg="tf" type="static_transform_publisher" name="hexapod_to_lidar_2d" args="0 0 0.15 0 0 0 base_link cloud_flat 100" />
+  <node pkg="tf" type="static_transform_publisher" name="hexapod_to_lidar_2d" args="0 0 0.188755 0 0 0 base_link cloud_flat 100" />
 
   <!-- ==================================================================== -->
   <!-- 5. ODOMETRY, SLAM & MAPPING PIPELINE                                 -->
   <!-- ==================================================================== -->
   
-  <!-- IMU + Kinematic Odometry Generator (Provides odom -> base_link TF) -->
-  <node pkg="phantomx_gazebo" type="spider_odometry.py" name="spider_odometry" output="screen" />
+  <!-- IMU + Kinematic Odometry Generator (Provides odom -> base_footprint TF; URDF supplies base_footprint -> base_link) -->
+  <node pkg="phantomx_gazebo" type="spider_odometry.py" name="spider_odometry" output="screen">
+    <param name="publish_base_footprint" value="true"/>
+    <param name="base_link_height" value="0.188862"/>
+  </node>
 
   <!-- Mapping Filter: Blocks LiDAR scans when not moving forward to prevent turning corruption -->
   <node pkg="phantomx_gazebo" type="mapping_filter.py" name="mapping_filter" output="screen" />
